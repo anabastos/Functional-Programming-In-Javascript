@@ -3,11 +3,10 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-        <title>Programação tacita · GitBook</title>
+        <title>Programação tácita (point-free) · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="GitBook 3.2.2">
+        <meta name="generator" content="HonKit 5.1.5">
         
         
         
@@ -17,7 +16,7 @@
     
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-highlight/website.css">
                 
             
                 
@@ -60,13 +59,13 @@
     <link rel="next" href="../12-combinators/12-combinators.html" />
     
     
-    <link rel="prev" href="../10-classes/10-classes.html" />
+    <link rel="prev" href="../08-composition-and-pipelines/08-composition-and-pipelines.html" />
     
 
     </head>
     <body>
         
-<div class="book">
+<div class="book honkit-cloak">
     <div class="book-summary">
         
             
@@ -104,9 +103,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
             
-                <a href="../00-introduction/00-introduction.html">
+                <span>
             
                     
                     Introdução
@@ -117,12 +116,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.3" data-path="../01-λ-calculus/01-λ-calculus.html">
+
+    
+        
+        <li class="header">Parte 1 — os fundamentos</li>
+        
+        
+    
+        <li class="chapter " data-level="2.1" data-path="../01-λ-calculus/01-λ-calculus.html">
             
                 <a href="../01-λ-calculus/01-λ-calculus.html">
             
                     
-                    Lambda Calculus
+                    Lambda calculus
             
                 </a>
             
@@ -130,7 +136,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="../02-pure-functions/02-pure-functions.html">
+        <li class="chapter " data-level="2.2" data-path="../02-pure-functions/02-pure-functions.html">
             
                 <a href="../02-pure-functions/02-pure-functions.html">
             
@@ -143,12 +149,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
+        <li class="chapter " data-level="2.3" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                 <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                     
-                    Currying & Parcial Application
+                    Currying & aplicação parcial
             
                 </a>
             
@@ -156,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="../04-immutability/04-immutability.html">
+        <li class="chapter " data-level="2.4" data-path="../04-immutability/04-immutability.html">
             
                 <a href="../04-immutability/04-immutability.html">
             
@@ -169,12 +175,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="../05-declarative/05-declarative.html">
+        <li class="chapter " data-level="2.5" data-path="../05-declarative/05-declarative.html">
             
                 <a href="../05-declarative/05-declarative.html">
             
                     
-                    Programação Declarativa
+                    Programação declarativa
             
                 </a>
             
@@ -182,12 +188,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="../06-higher-order-functions/06-higher-order-functions.html">
+
+    
+        
+        <li class="header">Parte 2 — funções como cidadãs de primeira classe</li>
+        
+        
+    
+        <li class="chapter " data-level="3.1" data-path="../06-higher-order-functions/06-higher-order-functions.html">
             
                 <a href="../06-higher-order-functions/06-higher-order-functions.html">
             
                     
-                    Funções de Primeira Classe
+                    Funções de ordem superior
             
                 </a>
             
@@ -195,7 +208,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="../07-recursion/07-recursion.html">
+        <li class="chapter " data-level="3.2" data-path="../07-recursion/07-recursion.html">
             
                 <a href="../07-recursion/07-recursion.html">
             
@@ -208,12 +221,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.10" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
+        <li class="chapter " data-level="3.3" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                 <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                     
-                    Composição de pipeline
+                    Composição e pipelines
             
                 </a>
             
@@ -221,38 +234,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.11" data-path="../09-modules-and-async/09-modules-and-async.html">
-            
-                <a href="../09-modules-and-async/09-modules-and-async.html">
-            
-                    
-                    Modulos, Async, contratos, error handling
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.12" data-path="../10-classes/10-classes.html">
-            
-                <a href="../10-classes/10-classes.html">
-            
-                    
-                    Não usando classes
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter active" data-level="1.13" data-path="11-tacit.html">
+        <li class="chapter active" data-level="3.4" data-path="11-tacit.html">
             
                 <a href="11-tacit.html">
             
                     
-                    Programação tacita
+                    Programação tácita (point-free)
             
                 </a>
             
@@ -260,7 +247,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.14" data-path="../12-combinators/12-combinators.html">
+        <li class="chapter " data-level="3.5" data-path="../12-combinators/12-combinators.html">
             
                 <a href="../12-combinators/12-combinators.html">
             
@@ -273,12 +260,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.15" data-path="../13-category-theory/13-category-theory.html">
+
+    
+        
+        <li class="header">Parte 3 — no mundo real</li>
+        
+        
+    
+        <li class="chapter " data-level="4.1" data-path="../09-modules-and-async/09-modules-and-async.html">
             
-                <a href="../13-category-theory/13-category-theory.html">
+                <a href="../09-modules-and-async/09-modules-and-async.html">
             
                     
-                    Teoria das categorias
+                    Módulos, async, contratos e erros
             
                 </a>
             
@@ -286,12 +280,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.16" data-path="../14-architecture/14-architecture.html">
+        <li class="chapter " data-level="4.2" data-path="../10-classes/10-classes.html">
+            
+                <a href="../10-classes/10-classes.html">
+            
+                    
+                    Não usando classes
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.3" data-path="../14-architecture/14-architecture.html">
             
                 <a href="../14-architecture/14-architecture.html">
             
                     
-                    Arquitetura Funcional
+                    Arquitetura funcional
             
                 </a>
             
@@ -299,12 +306,45 @@
             
         </li>
     
-        <li class="chapter " data-level="1.17" data-path="../15-langs/15-langs.html">
+        <li class="chapter " data-level="4.4" data-path="../15-langs/15-langs.html">
             
                 <a href="../15-langs/15-langs.html">
             
                     
-                    Linguagens que copilam para JS
+                    Linguagens que compilam para JS
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Referência</li>
+        
+        
+    
+        <li class="chapter " data-level="5.1" data-path="../13-category-theory/13-category-theory.html">
+            
+                <a href="../13-category-theory/13-category-theory.html">
+            
+                    
+                    Teoria das categorias (o mínimo)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="5.2" data-path="../16-glossario/glossario.html">
+            
+                <a href="../16-glossario/glossario.html">
+            
+                    
+                    Glossário de termos funcionais
             
                 </a>
             
@@ -318,8 +358,8 @@
     <li class="divider"></li>
 
     <li>
-        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
-            Published with GitBook
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
         </a>
     </li>
 </ul>
@@ -342,7 +382,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >Programação tacita</a>
+        <a href=".." >Programação tácita (point-free)</a>
     </h1>
 </div>
 
@@ -357,9 +397,115 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="tacit-programming">Tacit Programming</h1>
-<h2 id="defini&#xE7;&#xE3;o-e-contru&#xE7;&#xE3;o-p-omitir-argumentos">Defini&#xE7;&#xE3;o e contru&#xE7;&#xE3;o p/ omitir argumentos</h2>
-<h2 id="exemplos-com-ramda">Exemplos com ramda</h2>
+                                <h1 id="programação-tácita-point-free">Programação Tácita (Point-Free)</h1>
+<h2 id="o-que-é">O que é</h2>
+<p>Até agora escrevemos quase todas as nossas funções assim: <code>const dobro = x =&gt; x * 2</code>. Repare no <code>x</code>. Ele aparece duas vezes e, nas duas, só serve para ser repassado adiante: entra, é multiplicado por dois, sai. Não dizemos nada <em>sobre</em> o dado — descrevemos uma operação e, no caminho, damos um nome provisório para o que passa por ela.</p>
+<p>Programação tácita é o estilo em que definimos funções <strong>sem nomear esses argumentos</strong>. Em vez de descrever o dado, descrevemos a transformação:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> dobro = <span class="hljs-title function_">mult</span>(<span class="hljs-number">2</span>)
+</code></pre>
+<p>O nome vem daí: em linguagens funcionais, o argumento costuma ser chamado de <em>ponto</em>. <code>x =&gt; x * 2</code> tem um ponto; <code>mult(2)</code> não tem nenhum — daí <strong>point-free</strong>, "sem pontos". E <strong>tácito</strong> vem do latim <em>tacitus</em>, o que está subentendido: em <code>dobro = mult(2)</code> o argumento existe, mas não precisa ser dito.</p>
+<p>A ideia não é nova: aparece na lógica combinatória de Curry, nas "tacit definitions" de Iverson em APL/J e na linguagem FP de Backus, que chamava seu estilo de <em>function-level programming</em> por dispensar variáveis. Os combinadores que fazem isso funcionar são o assunto do <a href="../12-combinators/12-combinators.html">próximo capítulo</a>.</p>
+<h2 id="o-exemplo-mínimo">O exemplo mínimo</h2>
+<p>Para <code>mult(2)</code> devolver uma função, <code>mult</code> precisa ser curried:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">mult</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> a * b
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">comPontos</span> = xs =&gt; xs.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x * <span class="hljs-number">2</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">semPontoNoElemento</span> = xs =&gt; xs.<span class="hljs-title function_">map</span>(<span class="hljs-title function_">mult</span>(<span class="hljs-number">2</span>))
+
+<span class="hljs-title function_">comPontos</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>])          <span class="hljs-comment">// [2, 4, 6]</span>
+<span class="hljs-title function_">semPontoNoElemento</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]) <span class="hljs-comment">// [2, 4, 6]</span>
+</code></pre>
+<p>A diferença é o que cada uma <em>diz</em>. <code>map(x =&gt; x * 2)</code> diz "para cada <code>x</code>, faça <code>x * 2</code>" — fala do dado. <code>map(mult(2))</code> diz "mapeie a multiplicação por dois" — fala da operação. A segunda é a mesma frase que usaríamos em português, e é isso que o estilo persegue: nomear operações em vez de valores intermediários.</p>
+<p>Note que as duas ainda têm um ponto (<code>xs</code>). Point-free é uma questão de <strong>grau</strong>, não de tudo ou nada: o que interessa é eliminar os pontos que só existem para carregar um valor de uma função para outra. <code>xs =&gt; xs.map(mult(2))</code> ainda precisa de <code>xs</code> porque <code>Array.prototype.map</code> não é curried no JavaScript.</p>
+<h2 id="a-regra-que-faz-tudo-funcionar-eta">A regra que faz tudo funcionar: eta</h2>
+<p>O passo que elimina o ponto tem nome e vem do cálculo lambda. A <strong>conversão eta</strong> diz que <code>λx. f x ≡ f</code>: uma função que recebe <code>x</code> só para aplicar <code>f</code> em <code>x</code> é a própria <code>f</code>. Em JavaScript, <code>const dobro = x =&gt; mult(2)(x)</code> vira <code>const dobro = mult(2)</code>.</p>
+<p>Sempre que você vir <code>x =&gt; algumaCoisa(x)</code> — o argumento passado direto, sozinho, como último argumento — pode apagar o <code>x</code> e a seta. É uma transformação mecânica, e é ela que vamos usar no resto do capítulo. A teoria está no <a href="../01-λ-calculus/01-λ-calculus.html">capítulo de lambda calculus</a>.</p>
+<h2 id="o-que-torna-isso-possível-currying-e-ordem-dos-argumentos">O que torna isso possível: currying e ordem dos argumentos</h2>
+<p>Point-free só funciona quando <strong>as funções são curried</strong> — <code>mult(2)</code> devolve uma função em vez de <code>NaN</code>, como vimos em <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">Currying vs Partial Application</a> — e quando <strong>o dado é o último argumento</strong> (<em>data-last</em>), para que <code>mult(2)</code> fique esperando o número e não o contrário.</p>
+<p>Com essas peças, cada função vira um bloco que recebe dados e devolve dados, e a composição liga um bloco no outro sem declarar nada no meio. Por isso o estilo tácito aparece naturalmente junto de <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html"><code>pipe</code> e <code>compose</code></a>: composição <strong>é</strong> point-free por natureza. Em Ramda, <code>R.map(R.prop('nome'))</code> já é uma função de listas para listas — nenhum <code>x</code> no caminho.</p>
+<h2 id="um-pipeline-de-verdade">Um pipeline de verdade</h2>
+<p>Queremos o total dos pedidos pagos. Primeiro com pontos:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> pedidos = [
+  { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">cliente</span>: <span class="hljs-string">'ana'</span>,  <span class="hljs-attr">total</span>: <span class="hljs-number">120</span>, <span class="hljs-attr">status</span>: <span class="hljs-string">'pago'</span>     },
+  { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">cliente</span>: <span class="hljs-string">'bia'</span>,  <span class="hljs-attr">total</span>: <span class="hljs-number">40</span>,  <span class="hljs-attr">status</span>: <span class="hljs-string">'pendente'</span> },
+  { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">cliente</span>: <span class="hljs-string">'caio'</span>, <span class="hljs-attr">total</span>: <span class="hljs-number">260</span>, <span class="hljs-attr">status</span>: <span class="hljs-string">'pago'</span>     }
+]
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">totalDosPagos</span> = lista =&gt;
+  lista
+    .<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> p.<span class="hljs-property">status</span> === <span class="hljs-string">'pago'</span>)
+    .<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> p.<span class="hljs-property">total</span>)
+    .<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b, <span class="hljs-number">0</span>)   <span class="hljs-comment">// 380</span>
+</code></pre>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> R = <span class="hljs-built_in">require</span>(<span class="hljs-string">'ramda'</span>)
+<span class="hljs-comment">// tácito</span>
+<span class="hljs-keyword">const</span> totalDosPagos = R.<span class="hljs-title function_">pipe</span>(
+  R.<span class="hljs-title function_">filter</span>(R.<span class="hljs-title function_">whereEq</span>({ <span class="hljs-attr">status</span>: <span class="hljs-string">'pago'</span> })),
+  R.<span class="hljs-title function_">map</span>(R.<span class="hljs-title function_">prop</span>(<span class="hljs-string">'total'</span>)),
+  R.<span class="hljs-property">sum</span>
+)                                 <span class="hljs-comment">// 380</span>
+</code></pre>
+<p>A versão tácita não tem nenhum <code>p</code>. Ela lê como uma receita: filtre os pagos, pegue o total de cada um, some. Cada etapa é uma função pronta, e o pipeline é a própria documentação.</p>
+<h2 id="quando-ajuda">Quando ajuda</h2>
+<ul>
+<li><strong>Pipelines.</strong> Quando todas as etapas são <code>lista -&gt; lista</code>, não há nada para nomear no meio; um <code>x =&gt; x</code> só atrapalha a leitura.</li>
+<li><strong>Composição.</strong> <code>pipe(f, g, h)</code> já é uma função sem pontos. Escrever <code>x =&gt; h(g(f(x)))</code> é reescrever à mão o que a composição faz — e ainda inverte a ordem visual.</li>
+<li><strong>Reuso.</strong> <code>R.map(R.prop('total'))</code> é um valor: dá para guardar numa constante, passar como argumento, testar isolado. <code>R.map(R.prop('cliente'))</code> é outra etapa reutilizável, e nenhuma das duas precisa saber que existe uma lista.</li>
+<li><strong>Refatoração.</strong> Menos nomes significa menos nomes errados, menos <code>item</code>, <code>i</code>, <code>arr</code>, <code>data</code> espalhados. Se a função muda, não sobra parâmetro fantasma para limpar.</li>
+</ul>
+<h2 id="quando-atrapalha">Quando atrapalha</h2>
+<p>Point-free é ferramenta, não religião. Há casos em que insistir produz código pior.</p>
+<h3 id="legibilidade">Legibilidade</h3>
+<p>O estilo vira adivinhação quando você precisa de placeholders, combinadores de predicado e reordenação de argumentos no mesmo pipeline:</p>
+<pre><code class="lang-js"><span class="hljs-comment">// tácito demais</span>
+<span class="hljs-keyword">const</span> resultado = R.<span class="hljs-title function_">pipe</span>(
+  R.<span class="hljs-title function_">filter</span>(R.<span class="hljs-title function_">propSatisfies</span>(R.<span class="hljs-title function_">gt</span>(R.<span class="hljs-property">__</span>, <span class="hljs-number">100</span>), <span class="hljs-string">'total'</span>)),
+  R.<span class="hljs-title function_">groupBy</span>(R.<span class="hljs-title function_">prop</span>(<span class="hljs-string">'status'</span>)),
+  R.<span class="hljs-title function_">map</span>(R.<span class="hljs-title function_">map</span>(R.<span class="hljs-title function_">prop</span>(<span class="hljs-string">'cliente'</span>)))
+)
+</code></pre>
+<p>É mais curto, mas exige que o leitor reconstrua mentalmente o fluxo de dados a cada função. Quem escreveu sabe o que quis dizer; quem chega depois, não. Regra prática: <strong>se você precisa de <code>R.__</code> mais de uma vez, já passou do ponto.</strong> A versão com <code>p =&gt; p.total &gt; 100</code> e um <code>reduce</code> explícito é mais longa e infinitamente mais fácil de revisar.</p>
+<h3 id="this"><code>this</code></h3>
+<p>Funções que dependem de <code>this</code> não podem ser passadas soltas, porque o vínculo se perde no caminho:</p>
+<pre><code class="lang-js">[<span class="hljs-string">'a'</span>, <span class="hljs-string">'b'</span>].<span class="hljs-title function_">map</span>(<span class="hljs-title class_">String</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">toUpperCase</span>)
+<span class="hljs-comment">// TypeError: called on incompatible receiver</span>
+[<span class="hljs-string">'a'</span>, <span class="hljs-string">'b'</span>].<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">s</span> =&gt;</span> s.<span class="hljs-title function_">toUpperCase</span>()) <span class="hljs-comment">// ['A', 'B']</span>
+</code></pre>
+<p>O <code>map</code> chama o callback com <code>undefined</code> como <code>this</code>, e o método espera uma string ali. Bibliotecas funcionais escapam disso porque suas funções não usam <code>this</code> (<code>R.toUpper</code> funciona); o seu método de classe não. Nesse caso o lambda não é preguiça — é o que mantém a função ligada ao objeto certo.</p>
+<h3 id="aridade-variável-e-argumentos-extras">Aridade variável e argumentos extras</h3>
+<p><code>map</code> passa três argumentos ao callback: valor, índice e array. Se a função passada aceita mais de um parâmetro, o índice entra no lugar do segundo:</p>
+<pre><code class="lang-js">[<span class="hljs-string">'1'</span>, <span class="hljs-string">'2'</span>, <span class="hljs-string">'3'</span>].<span class="hljs-title function_">map</span>(<span class="hljs-built_in">parseInt</span>)  <span class="hljs-comment">// [1, NaN, NaN]  ← parseInt('2', 1), parseInt('3', 2)</span>
+[<span class="hljs-string">'1'</span>, <span class="hljs-string">'2'</span>, <span class="hljs-string">'3'</span>].<span class="hljs-title function_">map</span>(<span class="hljs-title class_">Number</span>)    <span class="hljs-comment">// [1, 2, 3]</span>
+</code></pre>
+<p>O mesmo vale para <code>filter</code>, <code>forEach</code> e <code>reduce</code>, cujo callback recebe até quatro argumentos. É a armadilha clássica do point-free em JavaScript: a assinatura da função de destino não bate com a que o método espera. <code>R.map</code>, por outro lado, chama <code>fn(value)</code> com um argumento só — e por isso é seguro. Funções variádicas (<code>console.log</code>, <code>Object.assign</code>, <code>Math.max</code>) também ficam de fora: não têm aridade fixa para o curry respeitar.</p>
+<h3 id="ordem-dos-argumentos">Ordem dos argumentos</h3>
+<p>O estilo só flui quando o dado é o último parâmetro. Se a sua função não segue essa convenção, o tácito inverte a conta sem avisar:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">divide</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> a / b
+
+R.<span class="hljs-title function_">map</span>(<span class="hljs-title function_">divide</span>(<span class="hljs-number">2</span>))([<span class="hljs-number">4</span>, <span class="hljs-number">8</span>]) <span class="hljs-comment">// [0.5, 0.25]  ← 2 / x, não x / 2</span>
+
+<span class="hljs-keyword">const</span> metade = R.<span class="hljs-title function_">flip</span>(divide)(<span class="hljs-number">2</span>)
+R.<span class="hljs-title function_">map</span>(metade)([<span class="hljs-number">4</span>, <span class="hljs-number">8</span>])    <span class="hljs-comment">// [2, 4]</span>
+</code></pre>
+<p>O erro não dá exceção: dá o número errado. Por isso <em>data-last</em> não é estética — é o que permite remover pontos com segurança.</p>
+<h3 id="debug">Debug</h3>
+<p>Sem pontos, não há valores intermediários nomeados para inspecionar: a stack trace aponta para dentro da biblioteca, em frames anônimos, e o <code>console.log</code> não tem onde ser pendurado. <code>R.tap(x =&gt; console.log('depois do map:', x))</code> serve como ponto de observação — executa o efeito e devolve o valor intacto —, mas a saída mais saudável é <strong>dar nome às etapas</strong> enquanto depura e só compor depois que cada uma estiver certa.</p>
+<h2 id="limites-práticos">Limites práticos</h2>
+<ul>
+<li><strong>Escreva com pontos primeiro.</strong> A versão explícita é mais fácil de acertar; depois, apagar pontos é uma transformação mecânica (eta) e você revisa o diff.</li>
+<li><strong>Nomeie as operações, não os valores.</strong> <code>const totalDoPedido = R.prop('total')</code> é point-free e legível. <code>const f = R.prop('total')</code> é point-free e inútil.</li>
+<li><strong>Pare quando precisar explicar.</strong> Se você tem que desenhar o fluxo no papel para entender o pipeline, ele já foi longe demais.</li>
+<li><strong>Mantenha lambdas onde há lógica.</strong> Condições, opcionais, índices, <code>this</code>, defaults: nada disso cabe num ponto tácito, e forçar só produz <code>R.ifElse</code> ilegível.</li>
+<li><strong>Lembre que o JS não é Haskell.</strong> <code>Array.prototype.map</code> não é curried e os métodos não são data-last; o estilo tácito aqui é uma escolha local apoiada em bibliotecas como Ramda.</li>
+</ul>
+<h2 id="resumo">Resumo</h2>
+<ul>
+<li>Programação tácita é definir funções <strong>sem nomear os argumentos</strong>; o argumento (o "ponto") fica implícito.</li>
+<li>O mecanismo é a <strong>conversão eta</strong>: <code>x =&gt; f(x)</code> vira <code>f</code>.</li>
+<li>Ela depende de <strong>currying</strong> e da convenção <strong>data-last</strong>; sem isso, a composição não fecha.</li>
+<li>Brilha em <strong>pipelines e composição</strong>, onde as etapas são funções prontas e nomes intermediários só criam ruído.</li>
+<li>Atrapalha com <strong>placeholders demais</strong>, <strong><code>this</code></strong>, <strong>aridade variável</strong> (<code>map(parseInt)</code>), <strong>ordem de argumentos trocada</strong> ou quando o <strong>debug</strong> precisa de valores intermediários.</li>
+<li>O critério não é "quanto point-free cabe", e sim "quanto o leitor precisa reconstruir de cabeça". Na dúvida, nomeie a etapa.</li>
+</ul>
 
                                 
                                 </section>
@@ -387,7 +533,7 @@
 
             
                 
-                <a href="../10-classes/10-classes.html" class="navigation navigation-prev " aria-label="Previous page: Não usando classes">
+                <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html" class="navigation navigation-prev " aria-label="Previous page: Composição e pipelines">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -403,12 +549,56 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Programação tacita","level":"1.13","depth":1,"next":{"title":"Combinators","level":"1.14","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"previous":{"title":"Não usando classes","level":"1.12","depth":1,"path":"10-classes/10-classes.md","ref":"10-classes/10-classes.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"11-tacit/11-tacit.md","mtime":"2019-02-03T18:24:51.319Z","type":"markdown"},"gitbook":{"version":"3.2.2","time":"2019-03-12T15:25:11.574Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Programação tácita (point-free)","level":"3.4","depth":1,"next":{"title":"Combinators","level":"3.5","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"previous":{"title":"Composição e pipelines","level":"3.3","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"11-tacit/11-tacit.md","mtime":"2026-12-04T17:26:28.474Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
 
         
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
     <script src="../gitbook/gitbook.js"></script>
     <script src="../gitbook/theme.js"></script>
     
@@ -426,10 +616,6 @@
     
         
         <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
         
     
         

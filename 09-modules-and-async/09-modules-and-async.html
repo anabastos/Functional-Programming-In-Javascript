@@ -3,11 +3,10 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-        <title>Modulos, Async, contratos, error handling · GitBook</title>
+        <title>Módulos, async, contratos e erros · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="GitBook 3.2.2">
+        <meta name="generator" content="HonKit 5.1.5">
         
         
         
@@ -17,7 +16,7 @@
     
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-highlight/website.css">
                 
             
                 
@@ -60,13 +59,13 @@
     <link rel="next" href="../10-classes/10-classes.html" />
     
     
-    <link rel="prev" href="../08-composition-and-pipelines/08-composition-and-pipelines.html" />
+    <link rel="prev" href="../12-combinators/12-combinators.html" />
     
 
     </head>
     <body>
         
-<div class="book">
+<div class="book honkit-cloak">
     <div class="book-summary">
         
             
@@ -104,9 +103,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
             
-                <a href="../00-introduction/00-introduction.html">
+                <span>
             
                     
                     Introdução
@@ -117,12 +116,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.3" data-path="../01-λ-calculus/01-λ-calculus.html">
+
+    
+        
+        <li class="header">Parte 1 — os fundamentos</li>
+        
+        
+    
+        <li class="chapter " data-level="2.1" data-path="../01-λ-calculus/01-λ-calculus.html">
             
                 <a href="../01-λ-calculus/01-λ-calculus.html">
             
                     
-                    Lambda Calculus
+                    Lambda calculus
             
                 </a>
             
@@ -130,7 +136,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="../02-pure-functions/02-pure-functions.html">
+        <li class="chapter " data-level="2.2" data-path="../02-pure-functions/02-pure-functions.html">
             
                 <a href="../02-pure-functions/02-pure-functions.html">
             
@@ -143,12 +149,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
+        <li class="chapter " data-level="2.3" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                 <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                     
-                    Currying & Parcial Application
+                    Currying & aplicação parcial
             
                 </a>
             
@@ -156,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="../04-immutability/04-immutability.html">
+        <li class="chapter " data-level="2.4" data-path="../04-immutability/04-immutability.html">
             
                 <a href="../04-immutability/04-immutability.html">
             
@@ -169,12 +175,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="../05-declarative/05-declarative.html">
+        <li class="chapter " data-level="2.5" data-path="../05-declarative/05-declarative.html">
             
                 <a href="../05-declarative/05-declarative.html">
             
                     
-                    Programação Declarativa
+                    Programação declarativa
             
                 </a>
             
@@ -182,12 +188,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="../06-higher-order-functions/06-higher-order-functions.html">
+
+    
+        
+        <li class="header">Parte 2 — funções como cidadãs de primeira classe</li>
+        
+        
+    
+        <li class="chapter " data-level="3.1" data-path="../06-higher-order-functions/06-higher-order-functions.html">
             
                 <a href="../06-higher-order-functions/06-higher-order-functions.html">
             
                     
-                    Funções de Primeira Classe
+                    Funções de ordem superior
             
                 </a>
             
@@ -195,7 +208,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="../07-recursion/07-recursion.html">
+        <li class="chapter " data-level="3.2" data-path="../07-recursion/07-recursion.html">
             
                 <a href="../07-recursion/07-recursion.html">
             
@@ -208,12 +221,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.10" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
+        <li class="chapter " data-level="3.3" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                 <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                     
-                    Composição de pipeline
+                    Composição e pipelines
             
                 </a>
             
@@ -221,38 +234,12 @@
             
         </li>
     
-        <li class="chapter active" data-level="1.11" data-path="09-modules-and-async.html">
-            
-                <a href="09-modules-and-async.html">
-            
-                    
-                    Modulos, Async, contratos, error handling
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.12" data-path="../10-classes/10-classes.html">
-            
-                <a href="../10-classes/10-classes.html">
-            
-                    
-                    Não usando classes
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.13" data-path="../11-tacit/11-tacit.html">
+        <li class="chapter " data-level="3.4" data-path="../11-tacit/11-tacit.html">
             
                 <a href="../11-tacit/11-tacit.html">
             
                     
-                    Programação tacita
+                    Programação tácita (point-free)
             
                 </a>
             
@@ -260,7 +247,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.14" data-path="../12-combinators/12-combinators.html">
+        <li class="chapter " data-level="3.5" data-path="../12-combinators/12-combinators.html">
             
                 <a href="../12-combinators/12-combinators.html">
             
@@ -273,12 +260,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.15" data-path="../13-category-theory/13-category-theory.html">
+
+    
+        
+        <li class="header">Parte 3 — no mundo real</li>
+        
+        
+    
+        <li class="chapter active" data-level="4.1" data-path="09-modules-and-async.html">
             
-                <a href="../13-category-theory/13-category-theory.html">
+                <a href="09-modules-and-async.html">
             
                     
-                    Teoria das categorias
+                    Módulos, async, contratos e erros
             
                 </a>
             
@@ -286,12 +280,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.16" data-path="../14-architecture/14-architecture.html">
+        <li class="chapter " data-level="4.2" data-path="../10-classes/10-classes.html">
+            
+                <a href="../10-classes/10-classes.html">
+            
+                    
+                    Não usando classes
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.3" data-path="../14-architecture/14-architecture.html">
             
                 <a href="../14-architecture/14-architecture.html">
             
                     
-                    Arquitetura Funcional
+                    Arquitetura funcional
             
                 </a>
             
@@ -299,12 +306,45 @@
             
         </li>
     
-        <li class="chapter " data-level="1.17" data-path="../15-langs/15-langs.html">
+        <li class="chapter " data-level="4.4" data-path="../15-langs/15-langs.html">
             
                 <a href="../15-langs/15-langs.html">
             
                     
-                    Linguagens que copilam para JS
+                    Linguagens que compilam para JS
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Referência</li>
+        
+        
+    
+        <li class="chapter " data-level="5.1" data-path="../13-category-theory/13-category-theory.html">
+            
+                <a href="../13-category-theory/13-category-theory.html">
+            
+                    
+                    Teoria das categorias (o mínimo)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="5.2" data-path="../16-glossario/glossario.html">
+            
+                <a href="../16-glossario/glossario.html">
+            
+                    
+                    Glossário de termos funcionais
             
                 </a>
             
@@ -318,8 +358,8 @@
     <li class="divider"></li>
 
     <li>
-        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
-            Published with GitBook
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
         </a>
     </li>
 </ul>
@@ -342,7 +382,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >Modulos, Async, contratos, error handling</a>
+        <a href=".." >Módulos, async, contratos e erros</a>
     </h1>
 </div>
 
@@ -357,16 +397,141 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="modulos-async-e-considera&#xE7;&#xF5;es">Modulos, Async e Considera&#xE7;&#xF5;es</h1>
-<p>TODO</p>
+                                <h1 id="módulos-async-contratos-e-erros">Módulos, Async, Contratos e Erros</h1>
+<p>Até aqui falamos de funções puras, composição e dados imutáveis como se o programa inteiro fosse um arquivo só. Não é. Programa real tem arquivo, rede, banco, usuário clicando em botão. Este capítulo é sobre a parte chata — e é justamente ela que decide se o resto do livro vira código de produção ou exercício de faculdade.</p>
+<p>A ideia central: <strong>empurre o impuro para as bordas e mantenha o meio puro</strong>. Módulos, promises, validação e tratamento de erro são formas de desenhar essa fronteira.</p>
+<h2 id="módulos-a-api-pública-é-um-contrato">Módulos: a API pública é um contrato</h2>
+<p>Um módulo ES é um escopo fechado com uma lista explícita do que sai dele. Só isso já é uma ferramenta funcional: se nada além do <code>export</code> é visível, ninguém de fora depende de detalhe interno, e você reescreve o miolo à vontade.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">TAXA</span> = <span class="hljs-number">0.1</span>;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">comTaxa</span> = (<span class="hljs-params">valor</span>) =&gt; valor * (<span class="hljs-number">1</span> + <span class="hljs-variable constant_">TAXA</span>);
+</code></pre>
+<p>Named exports são a forma padrão, prefira sempre eles. <code>export default</code> parece conveniente e é armadilha: o nome do import não é verificado por ninguém, o autocomplete vira chute e o módulo passa a ter "uma coisa só", o que empurra você a criar arquivos gordos com um objeto gigante dentro. Use <code>default</code> apenas quando o módulo é genuinamente uma coisa só — um componente React — e nunca quando exporta mais de uma função.</p>
+<h3 id="efeitos-colaterais-em-módulo">Efeitos colaterais em módulo</h3>
+<p>Todo módulo tem uma parte que roda na importação: as declarações de topo. Se essa parte faz I/O, ela é um efeito colateral escondido — o pior tipo, porque acontece sem ninguém pedir.</p>
+<pre><code class="lang-js"><span class="hljs-comment">// ruim: importar isso abre uma conexão</span>
+<span class="hljs-keyword">const</span> db = <span class="hljs-keyword">await</span> <span class="hljs-title function_">conectar</span>(process.<span class="hljs-property">env</span>.<span class="hljs-property">DATABASE_URL</span>);
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">buscarUsuario</span> = (<span class="hljs-params">id</span>) =&gt; db.<span class="hljs-title function_">query</span>(<span class="hljs-string">'...'</span>, [id]);
+</code></pre>
+<p>Quem importa <code>buscarUsuario</code> para testar uma regra de preço agora precisa de banco; o teste vira integração sem querer. A correção é injetar a dependência:</p>
+<pre><code class="lang-js"><span class="hljs-comment">// bom: nada acontece na importação</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">criarRepo</span> = (<span class="hljs-params">db</span>) =&gt; ({
+  <span class="hljs-attr">buscarUsuario</span>: <span class="hljs-function">(<span class="hljs-params">id</span>) =&gt;</span> db.<span class="hljs-title function_">query</span>(<span class="hljs-string">'...'</span>, [id]),
+});
+</code></pre>
+<p>O mesmo vale para <code>import './polyfills.js'</code> e <code>import './styles.css'</code>: são legítimos, mas são efeitos. Deixe-os no arquivo de entrada da aplicação, não no meio da árvore de módulos.</p>
+<p>Uma consequência de ESM: os bindings são <strong>vivos</strong>, não cópias. Se o módulo exporta <code>let total</code> e incrementa, quem importou vê o valor novo — estado compartilhado de graça, e exatamente por isso algo a evitar. Estado global mutável com nome bonito continua sendo estado global mutável.</p>
+<h2 id="async-é-uma-mônada-e-você-já-usa-uma">Async é uma mônada, e você já usa uma</h2>
+<p>Uma <code>Promise</code> não é "um valor que vai chegar". É um container: dentro dele mora um valor ou um erro. <code>then</code> aplica uma função ao valor de dentro e devolve outro container — <code>Promise.resolve(21).then((x) =&gt; x * 2)</code> dá <code>Promise&lt;42&gt;</code>. Isso é <code>map</code>.</p>
+<p>E quando a função passada ao <code>then</code> já devolve uma promise, o <code>then</code> não aninha containers: ele achata. Isso é <code>flatMap</code>, ou <code>chain</code>, em termos de mônada.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">buscarPedido</span> = (<span class="hljs-params">id</span>) =&gt; <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`/api/pedidos/<span class="hljs-subst">${id}</span>`</span>).<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">r</span>) =&gt;</span> r.<span class="hljs-title function_">json</span>());
+
+<span class="hljs-comment">// Promise&lt;Pedido&gt;, e não Promise&lt;Promise&lt;Pedido&gt;&gt;</span>
+<span class="hljs-title function_">buscarPedido</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">pedido</span>) =&gt;</span> <span class="hljs-title function_">buscarCliente</span>(pedido.<span class="hljs-property">clienteId</span>));
+</code></pre>
+<p><code>async/await</code> não acrescenta nada semanticamente: é sintaxe para o mesmo <code>then</code>. A diferença é de leitura — dentro de uma função <code>async</code>, <code>await</code> parece atribuição e o <code>try/catch</code> volta a parecer controle de fluxo imperativo.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">carregar</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-keyword">const</span> pedido = <span class="hljs-keyword">await</span> <span class="hljs-title function_">buscarPedido</span>(id);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">buscarCliente</span>(pedido.<span class="hljs-property">clienteId</span>);
+}
+</code></pre>
+<p>A versão equivalente com <code>then</code> é <code>buscarPedido(id).then((p) =&gt; buscarCliente(p.clienteId))</code>. Use <code>await</code> quando a leitura sequencial importa: é mais fácil de depurar e o stack trace é melhor. Use <code>then</code> quando está compondo um pipeline de funções pequenas num ponto só. Não misture os dois no mesmo bloco sem motivo.</p>
+<h3 id="sequencial-x-paralelo">Sequencial x paralelo</h3>
+<p><code>await</code> em série é o erro de performance mais comum em código async. Chamadas independentes não devem esperar uma à outra.</p>
+<pre><code class="lang-js"><span class="hljs-comment">// 2x o tempo do mais lento</span>
+<span class="hljs-keyword">const</span> usuario = <span class="hljs-keyword">await</span> <span class="hljs-title function_">buscarUsuario</span>(id);
+<span class="hljs-keyword">const</span> pedidos = <span class="hljs-keyword">await</span> <span class="hljs-title function_">buscarPedidos</span>(id);
+
+<span class="hljs-comment">// o tempo do mais lento, só</span>
+<span class="hljs-keyword">const</span> [usuario, pedidos] = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>([<span class="hljs-title function_">buscarUsuario</span>(id), <span class="hljs-title function_">buscarPedidos</span>(id)]);
+</code></pre>
+<p><code>Promise.all</code> é o <code>traverse</code> das promises: transforma <code>Array&lt;Promise&lt;A&gt;&gt;</code> em <code>Promise&lt;Array&lt;A&gt;&gt;</code>. Ele rejeita no primeiro erro, o que quase sempre é o que você quer. Quando um item quebrado não deve derrubar o relatório, use <code>Promise.allSettled</code> e filtre por <code>status === 'rejected'</code>. E cuidado com o clássico <code>forEach</code> + <code>async</code>: ele não espera nada e devolve <code>undefined</code>. Paralelo é <code>map</code> + <code>Promise.all</code>; série é <code>for...of</code> com <code>await</code>.</p>
+<h2 id="erros-promise-já-é-o-seu-either">Erros: <code>Promise</code> já é o seu <code>Either</code></h2>
+<p>Uma promise rejeitada é, na prática, um <code>Left</code>: carrega um valor ou um erro, nunca os dois, e o <code>catch</code> só roda no caminho de erro. O problema é que <code>try/catch</code> em volta de tudo não compõe — você perde o tipo do erro, o fluxo feliz fica indentado, e o <code>catch</code> genérico engole o <code>TypeError</code> de um bug seu junto com o <code>404</code> esperado.</p>
+<p>A alternativa funcional é um <code>Result</code> explícito. Em TypeScript ou JSDoc fica melhor, mas dá para fazer em JS puro:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">ok</span> = (<span class="hljs-params">valor</span>) =&gt; ({ <span class="hljs-attr">ok</span>: <span class="hljs-literal">true</span>, valor });
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">err</span> = (<span class="hljs-params">erro</span>) =&gt; ({ <span class="hljs-attr">ok</span>: <span class="hljs-literal">false</span>, erro });
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">map</span> = (<span class="hljs-params">r, f</span>) =&gt; (r.<span class="hljs-property">ok</span> ? <span class="hljs-title function_">ok</span>(<span class="hljs-title function_">f</span>(r.<span class="hljs-property">valor</span>)) : r);
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">chain</span> = (<span class="hljs-params">r, f</span>) =&gt; (r.<span class="hljs-property">ok</span> ? <span class="hljs-title function_">f</span>(r.<span class="hljs-property">valor</span>) : r);
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">match</span> = (<span class="hljs-params">r, { sucesso, falha }</span>) =&gt; (r.<span class="hljs-property">ok</span> ? <span class="hljs-title function_">sucesso</span>(r.<span class="hljs-property">valor</span>) : <span class="hljs-title function_">falha</span>(r.<span class="hljs-property">erro</span>));
+</code></pre>
+<p>Repare que é a mesma estrutura da promise, só que síncrona e sem açúcar. Com ela, uma sequência de passos que podem falhar vira composição:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">validar</span> = (<span class="hljs-params">input</span>) =&gt;
+  input.<span class="hljs-property">email</span>?.<span class="hljs-title function_">includes</span>(<span class="hljs-string">'@'</span>) ? <span class="hljs-title function_">ok</span>(input) : <span class="hljs-title function_">err</span>({ <span class="hljs-attr">tipo</span>: <span class="hljs-string">'email_invalido'</span> });
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">salvar</span> = (<span class="hljs-params">dados</span>) =&gt;
+  dados.<span class="hljs-property">email</span> === <span class="hljs-string">'spam@x.com'</span> ? <span class="hljs-title function_">err</span>({ <span class="hljs-attr">tipo</span>: <span class="hljs-string">'bloqueado'</span> }) : <span class="hljs-title function_">ok</span>({ <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, ...dados });
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">criarUsuario</span> = (<span class="hljs-params">input</span>) =&gt; <span class="hljs-title function_">chain</span>(<span class="hljs-title function_">validar</span>(input), salvar);
+
+<span class="hljs-title function_">match</span>(<span class="hljs-title function_">criarUsuario</span>({ <span class="hljs-attr">email</span>: <span class="hljs-string">'a@b.com'</span> }), {
+  <span class="hljs-attr">sucesso</span>: <span class="hljs-function">(<span class="hljs-params">u</span>) =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">'criado'</span>, u.<span class="hljs-property">id</span>),
+  <span class="hljs-attr">falha</span>: <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">'falhou'</span>, e.<span class="hljs-property">tipo</span>),
+});
+</code></pre>
+<p>Nenhum <code>try</code> no meio, nenhum <code>throw</code> para controle de fluxo, e o chamador é obrigado a decidir o que fazer com a falha — porque <code>Result</code> não tem atalho que ignore o <code>err</code>.</p>
+<h3 id="o-trycatch-não-desaparece-ele-muda-de-lugar">O <code>try/catch</code> não desaparece, ele muda de lugar</h3>
+<p>I/O de verdade lança exceção. <code>JSON.parse</code> lança. <code>fetch</code> rejeita. Então a regra não é "nunca use try/catch", é: <strong>try/catch só na borda, convertendo exceção em valor</strong>.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">lerJson</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params">caminho</span>) =&gt; {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">ok</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-keyword">await</span> fs.<span class="hljs-title function_">readFile</span>(caminho, <span class="hljs-string">'utf8'</span>)));
+  } <span class="hljs-keyword">catch</span> (e) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">err</span>({ <span class="hljs-attr">tipo</span>: <span class="hljs-string">'leitura_falhou'</span>, <span class="hljs-attr">causa</span>: e });
+  }
+};
+</code></pre>
+<p>Daí para dentro tudo trabalha com <code>Result</code> e é testável sem mock de filesystem. A borda é o único lugar que conhece <code>throw</code>. E a regra que não tem exceção: <strong>nunca engula erro</strong>.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">try</span> { <span class="hljs-keyword">await</span> <span class="hljs-title function_">salvar</span>(dados); } <span class="hljs-keyword">catch</span> (e) {} <span class="hljs-comment">// nunca</span>
+<span class="hljs-title function_">salvar</span>(dados).<span class="hljs-title function_">catch</span>(<span class="hljs-function">() =&gt;</span> {});             <span class="hljs-comment">// nunca também</span>
+</code></pre>
+<p>Um <code>catch</code> vazio transforma um bug em dado corrompido silencioso. Se não sabe o que fazer com o erro, deixe subir — ou registre e propague com contexto: <code>err({ tipo: 'salvar_pedido', causa: e })</code>. Um erro que ninguém vê custa horas de debug; um erro barulhento custa cinco minutos.</p>
+<h2 id="contratos-validar-na-borda-confiar-no-meio">Contratos: validar na borda, confiar no meio</h2>
+<p>O interior do programa deveria poder assumir que os dados são válidos. Se toda função precisa checar <code>if (!user) return</code>, metade do código é defensiva e a outra metade é o problema de verdade.</p>
+<p>O padrão é <strong>parse, don't validate</strong>: a borda recebe <code>unknown</code> e devolve um tipo concreto — ou um erro. Depois disso ninguém recheca.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">import</span> { z } <span class="hljs-keyword">from</span> <span class="hljs-string">'zod'</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">PedidoSchema</span> = z.<span class="hljs-title function_">object</span>({
+  <span class="hljs-attr">clienteId</span>: z.<span class="hljs-title function_">string</span>().<span class="hljs-title function_">uuid</span>(),
+  <span class="hljs-attr">itens</span>: z.<span class="hljs-title function_">array</span>(z.<span class="hljs-title function_">object</span>({ <span class="hljs-attr">sku</span>: z.<span class="hljs-title function_">string</span>(), <span class="hljs-attr">qtd</span>: z.<span class="hljs-title function_">number</span>().<span class="hljs-title function_">int</span>().<span class="hljs-title function_">positive</span>() })).<span class="hljs-title function_">min</span>(<span class="hljs-number">1</span>),
+});
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">parsePedido</span> = (<span class="hljs-params">bruto</span>) =&gt; {
+  <span class="hljs-keyword">const</span> r = <span class="hljs-title class_">PedidoSchema</span>.<span class="hljs-title function_">safeParse</span>(bruto);
+  <span class="hljs-keyword">return</span> r.<span class="hljs-property">success</span> ? <span class="hljs-title function_">ok</span>(r.<span class="hljs-property">data</span>) : <span class="hljs-title function_">err</span>({ <span class="hljs-attr">tipo</span>: <span class="hljs-string">'payload_invalido'</span>, <span class="hljs-attr">detalhes</span>: r.<span class="hljs-property">error</span>.<span class="hljs-property">issues</span> });
+};
+</code></pre>
+<p><code>safeParse</code> em vez de <code>parse</code> é deliberado: queremos um valor de erro, não uma exceção. Isso mantém a borda coerente com o <code>Result</code> do resto do código.</p>
+<p>Para o núcleo puro, contrato pode ser só asserção — pré-condição, pós-condição e invariante, na tradição de Design by Contract:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">dividir</span> = (<span class="hljs-params">a, b</span>) =&gt; {
+  <span class="hljs-keyword">if</span> (b === <span class="hljs-number">0</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RangeError</span>(<span class="hljs-string">'divisor não pode ser zero'</span>); <span class="hljs-comment">// pré-condição</span>
+  <span class="hljs-keyword">return</span> a / b;
+};
+</code></pre>
+<p>Aqui <code>throw</code> é aceitável porque é violação de contrato, não erro esperado. Erro esperado é <code>Result</code>; erro de programação é exceção — e deve derrubar o teste, não virar <code>err</code> silencioso.</p>
+<h2 id="cancelamento-e-timeout">Cancelamento e timeout</h2>
+<p>Toda operação async precisa de um limite. Sem isso, um servidor lento pendura a promise para sempre e o usuário fica olhando um spinner.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">buscarComTimeout</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params">url, ms = <span class="hljs-number">5000</span></span>) =&gt; {
+  <span class="hljs-keyword">const</span> ctrl = <span class="hljs-keyword">new</span> <span class="hljs-title class_">AbortController</span>();
+  <span class="hljs-keyword">const</span> t = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> ctrl.<span class="hljs-title function_">abort</span>(), ms);
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">ok</span>(<span class="hljs-keyword">await</span> (<span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url, { <span class="hljs-attr">signal</span>: ctrl.<span class="hljs-property">signal</span> })).<span class="hljs-title function_">json</span>());
+  } <span class="hljs-keyword">catch</span> (e) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">err</span>({ <span class="hljs-attr">tipo</span>: e.<span class="hljs-property">name</span> === <span class="hljs-string">'AbortError'</span> ? <span class="hljs-string">'timeout'</span> : <span class="hljs-string">'rede'</span>, <span class="hljs-attr">causa</span>: e });
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-built_in">clearTimeout</span>(t);
+  }
+};
+</code></pre>
+<p>O <code>finally</code> importa: sem ele o timer continua vivo e mantém o processo acordado no Node. E note que o cancelamento vira um <code>err</code> tipado — o chamador decide se mostra "tente de novo" ou segue com um valor padrão.</p>
+<p><code>Promise.race</code> com um timer é a versão antiga do mesmo truque, mas não cancela nada de verdade: a promise perdedora continua rodando e consumindo rede. Prefira <code>AbortSignal.timeout(ms)</code>, que faz as duas coisas — <code>fetch(url, { signal: AbortSignal.timeout(5000) })</code>.</p>
+<h2 id="fechando">Fechando</h2>
+<p>As quatro ideias do capítulo são a mesma ideia em lugares diferentes:</p>
 <ul>
-<li>[ ] Organizar modulos exportanto fun&#xE7;&#xF5;es</li>
-<li>[ ] Promises ou futures ao inv&#xE9;s de callbacks</li>
-<li>[ ] Predicados</li>
-<li>[ ] Contratos de fun&#xE7;&#xF5;es(matematica)</li>
-<li>[ ] Utilizar promises ou monads ao inv&#xE9;s de try catchs.</li>
-<li>[ ] Maybe monad para lidar com nulls e undefineds.</li>
+<li><strong>Módulo</strong> é a fronteira do que é público. Exporte funções pequenas, esconda o resto, nada de efeito na importação.</li>
+<li><strong>Promise</strong> é um container; <code>then</code> é <code>map</code>, <code>await</code> é conveniência. Não bloqueie o que é independente.</li>
+<li><strong>Result</strong> troca <code>throw</code> por valor, e valor compõe. <code>try/catch</code> fica na borda, convertendo exceção em dado.</li>
+<li><strong>Contrato</strong> é o que permite o meio do programa ser puro: valide uma vez, na entrada, e confie.</li>
 </ul>
+<p>Se seguir só uma regra deste capítulo, seja esta: o código impuro deve ser pequeno, explícito e morar nas pontas. O resto — a parte que você testa rápido e reusa em qualquer projeto — fica puro, e é lá que a programação funcional paga a conta.</p>
 
                                 
                                 </section>
@@ -394,7 +559,7 @@
 
             
                 
-                <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html" class="navigation navigation-prev " aria-label="Previous page: Composição de pipeline">
+                <a href="../12-combinators/12-combinators.html" class="navigation navigation-prev " aria-label="Previous page: Combinators">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -410,12 +575,56 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Modulos, Async, contratos, error handling","level":"1.11","depth":1,"next":{"title":"Não usando classes","level":"1.12","depth":1,"path":"10-classes/10-classes.md","ref":"10-classes/10-classes.md","articles":[]},"previous":{"title":"Composição de pipeline","level":"1.10","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"09-modules-and-async/09-modules-and-async.md","mtime":"2019-02-03T18:34:25.704Z","type":"markdown"},"gitbook":{"version":"3.2.2","time":"2019-03-12T15:25:11.574Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Módulos, async, contratos e erros","level":"4.1","depth":1,"next":{"title":"Não usando classes","level":"4.2","depth":1,"path":"10-classes/10-classes.md","ref":"10-classes/10-classes.md","articles":[]},"previous":{"title":"Combinators","level":"3.5","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"09-modules-and-async/09-modules-and-async.md","mtime":"2026-12-04T17:25:26.523Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
 
         
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
     <script src="../gitbook/gitbook.js"></script>
     <script src="../gitbook/theme.js"></script>
     
@@ -433,10 +642,6 @@
     
         
         <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
         
     
         
