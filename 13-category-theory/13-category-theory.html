@@ -3,11 +3,10 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-        <title>Teoria das categorias · GitBook</title>
+        <title>Teoria das categorias (o mínimo) · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="GitBook 3.2.2">
+        <meta name="generator" content="HonKit 5.1.5">
         
         
         
@@ -17,7 +16,7 @@
     
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-highlight/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-highlight/website.css">
                 
             
                 
@@ -57,16 +56,16 @@
     <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
 
     
-    <link rel="next" href="../14-architecture/14-architecture.html" />
+    <link rel="next" href="../16-glossario/glossario.html" />
     
     
-    <link rel="prev" href="../12-combinators/12-combinators.html" />
+    <link rel="prev" href="../15-langs/15-langs.html" />
     
 
     </head>
     <body>
         
-<div class="book">
+<div class="book honkit-cloak">
     <div class="book-summary">
         
             
@@ -104,9 +103,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
             
-                <a href="../00-introduction/00-introduction.html">
+                <span>
             
                     
                     Introdução
@@ -117,12 +116,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.3" data-path="../01-λ-calculus/01-λ-calculus.html">
+
+    
+        
+        <li class="header">Parte 1 — os fundamentos</li>
+        
+        
+    
+        <li class="chapter " data-level="2.1" data-path="../01-λ-calculus/01-λ-calculus.html">
             
                 <a href="../01-λ-calculus/01-λ-calculus.html">
             
                     
-                    Lambda Calculus
+                    Lambda calculus
             
                 </a>
             
@@ -130,7 +136,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="../02-pure-functions/02-pure-functions.html">
+        <li class="chapter " data-level="2.2" data-path="../02-pure-functions/02-pure-functions.html">
             
                 <a href="../02-pure-functions/02-pure-functions.html">
             
@@ -143,12 +149,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
+        <li class="chapter " data-level="2.3" data-path="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                 <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">
             
                     
-                    Currying & Parcial Application
+                    Currying & aplicação parcial
             
                 </a>
             
@@ -156,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="../04-immutability/04-immutability.html">
+        <li class="chapter " data-level="2.4" data-path="../04-immutability/04-immutability.html">
             
                 <a href="../04-immutability/04-immutability.html">
             
@@ -169,12 +175,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="../05-declarative/05-declarative.html">
+        <li class="chapter " data-level="2.5" data-path="../05-declarative/05-declarative.html">
             
                 <a href="../05-declarative/05-declarative.html">
             
                     
-                    Programação Declarativa
+                    Programação declarativa
             
                 </a>
             
@@ -182,12 +188,19 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="../06-higher-order-functions/06-higher-order-functions.html">
+
+    
+        
+        <li class="header">Parte 2 — funções como cidadãs de primeira classe</li>
+        
+        
+    
+        <li class="chapter " data-level="3.1" data-path="../06-higher-order-functions/06-higher-order-functions.html">
             
                 <a href="../06-higher-order-functions/06-higher-order-functions.html">
             
                     
-                    Funções de Primeira Classe
+                    Funções de ordem superior
             
                 </a>
             
@@ -195,7 +208,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="../07-recursion/07-recursion.html">
+        <li class="chapter " data-level="3.2" data-path="../07-recursion/07-recursion.html">
             
                 <a href="../07-recursion/07-recursion.html">
             
@@ -208,12 +221,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.10" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
+        <li class="chapter " data-level="3.3" data-path="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                 <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html">
             
                     
-                    Composição de pipeline
+                    Composição e pipelines
             
                 </a>
             
@@ -221,38 +234,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.11" data-path="../09-modules-and-async/09-modules-and-async.html">
-            
-                <a href="../09-modules-and-async/09-modules-and-async.html">
-            
-                    
-                    Modulos, Async, contratos, error handling
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.12" data-path="../10-classes/10-classes.html">
-            
-                <a href="../10-classes/10-classes.html">
-            
-                    
-                    Não usando classes
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.13" data-path="../11-tacit/11-tacit.html">
+        <li class="chapter " data-level="3.4" data-path="../11-tacit/11-tacit.html">
             
                 <a href="../11-tacit/11-tacit.html">
             
                     
-                    Programação tacita
+                    Programação tácita (point-free)
             
                 </a>
             
@@ -260,7 +247,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.14" data-path="../12-combinators/12-combinators.html">
+        <li class="chapter " data-level="3.5" data-path="../12-combinators/12-combinators.html">
             
                 <a href="../12-combinators/12-combinators.html">
             
@@ -273,12 +260,19 @@
             
         </li>
     
-        <li class="chapter active" data-level="1.15" data-path="13-category-theory.html">
+
+    
+        
+        <li class="header">Parte 3 — no mundo real</li>
+        
+        
+    
+        <li class="chapter " data-level="4.1" data-path="../09-modules-and-async/09-modules-and-async.html">
             
-                <a href="13-category-theory.html">
+                <a href="../09-modules-and-async/09-modules-and-async.html">
             
                     
-                    Teoria das categorias
+                    Módulos, async, contratos e erros
             
                 </a>
             
@@ -286,12 +280,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.16" data-path="../14-architecture/14-architecture.html">
+        <li class="chapter " data-level="4.2" data-path="../10-classes/10-classes.html">
+            
+                <a href="../10-classes/10-classes.html">
+            
+                    
+                    Não usando classes
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.3" data-path="../14-architecture/14-architecture.html">
             
                 <a href="../14-architecture/14-architecture.html">
             
                     
-                    Arquitetura Funcional
+                    Arquitetura funcional
             
                 </a>
             
@@ -299,12 +306,45 @@
             
         </li>
     
-        <li class="chapter " data-level="1.17" data-path="../15-langs/15-langs.html">
+        <li class="chapter " data-level="4.4" data-path="../15-langs/15-langs.html">
             
                 <a href="../15-langs/15-langs.html">
             
                     
-                    Linguagens que copilam para JS
+                    Linguagens que compilam para JS
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Referência</li>
+        
+        
+    
+        <li class="chapter active" data-level="5.1" data-path="13-category-theory.html">
+            
+                <a href="13-category-theory.html">
+            
+                    
+                    Teoria das categorias (o mínimo)
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="5.2" data-path="../16-glossario/glossario.html">
+            
+                <a href="../16-glossario/glossario.html">
+            
+                    
+                    Glossário de termos funcionais
             
                 </a>
             
@@ -318,8 +358,8 @@
     <li class="divider"></li>
 
     <li>
-        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
-            Published with GitBook
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
         </a>
     </li>
 </ul>
@@ -342,7 +382,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >Teoria das categorias</a>
+        <a href=".." >Teoria das categorias (o mínimo)</a>
     </h1>
 </div>
 
@@ -358,34 +398,189 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="teoria-das-categorias">Teoria das Categorias</h1>
-<p>Teoria das categorias &#xE9; um ramo da matematica abstrata que unifica outros campos da matematica,tal conceito teorico empondera a composi&#xE7;&#xE3;o de fun&#xE7;&#xF5;es, promove a modularidade, abstra&#xE7;&#xE3;o, reusabilidade e componentibilidade de fun&#xE7;&#xF5;es por possibilitar dividir problemas grandes em problemas menores.
-Uma defini&#xE7;&#xE3;o academica de teoria das categorias expressa categorias como uma cole&#xE7;&#xE3;o de dados que satisfazem algumas propriedades particulares:
-Uma categoria esta sujeita e satisfaz os seguintes axiomas:</p>
+<p>Teoria das categorias é um ramo da matemática abstrata que estuda estruturas e as relações entre elas. O nome assusta, e a fama é merecida: a maior parte do assunto não muda uma linha de código JavaScript. Mas uma fatia pequena dele — objeto, morfismo, composição, functor, monoide e mônada — dá nome exato ao que você já faz quando compõe funções puras e chama <code>map</code>. É só nessa fatia que este capítulo entra.</p>
+<p>A ideia central cabe numa frase: <strong>teoria das categorias é sobre conectar pontos</strong>. Você tem pontos (tipos) e setas entre eles (funções). O que interessa não é o que cada ponto "é por dentro", mas quais setas existem e como elas se encaixam. É a mesma mudança de perspectiva do capítulo de composição: paramos de olhar o corpo da função e passamos a olhar o seu tipo.</p>
+<h2 id="o-mínimo-objeto-morfismo-composição">O mínimo: objeto, morfismo, composição</h2>
+<p>Uma categoria tem três coisas, e só essas importam aqui:</p>
 <ul>
-<li>Uma cole&#xE7;&#xE3;o de coisas chamadas de objetos por exemplo A,B,C... variando sobre o objeto.</li>
-<li>Uma cole&#xE7;&#xE3;o de coisas chamadas morfismos, as vezes chamadas de flechas por padrao f,g,h,... mais tarde &#x3B1;,&#x3B2;,&#x3C6;,&#x3C8;,&#x3C7; variando sobre o morfismo.</li>
-<li>Uma rela&#xE7;&#xE3;o sobre morfismos e pares de objetos, comumente chamado de digitacao dos morfismos. A defini&#xE7;&#xF5;a padrao expressa como uma rela&#xE7;&#xE3;o de f:a &#x2192; b , para morfismo <em>f</em> e objetos <em>a</em> e <em>b</em>, tambem representado por a &#x2192; b &#xE9; o tipo de f, em que <em>f</em> &#xE9; u morfismo de A para B.
-fonte <em>f</em> = A e o alvo <em>f</em> = B   sempre <em>f</em>: A &#x2192; B.</li>
-<li>Uma opera&#xE7;&#xE3;o binaria parcial em morfismos chamada de composi&#xE7;&#xE3;o. Onde <em>f</em>:<em>g</em> &#xE9; a nota&#xE7;&#xE3;o de composi&#xE7;&#xE3;o dos morfismos  f e g tambem representado por g o f , ou ainda <em>gf</em> , segundo a conven&#xE7;&#xE3;o f=g =g o f= gf.</li>
-<li>Para cada objeto A existe um morfismo distinto chamado de identidade em A. Por padrao idA, ou  id quando A esta limpa a partir do contexto, denota a identidade no objeto A.
-De uma forma mais suscinta Teoria das categorias &#xE9; sobre como nosso cerebro trabalha com informa&#xE7;&#xF5;es, &quot;teoria das categorias &#xE9; sobre conectar pontos&quot;</li>
+<li><strong>Objetos</strong> — os pontos. Em JavaScript, tipos: <code>number</code>, <code>string</code>, <code>User</code>, <code>Array&lt;User&gt;</code>.</li>
+<li><strong>Morfismos</strong> (ou setas) — funções de um objeto para outro, escritos <code>f: A → B</code>. Em JavaScript, funções puras com tipo de entrada e de saída.</li>
+<li><strong>Composição</strong> — se <code>f: A → B</code> e <code>g: B → C</code>, existe <code>g ∘ f: A → C</code>. Repare que o tipo do meio precisa bater: é o mesmo motivo pelo qual <code>compose</code> só funciona quando a saída de uma função é a entrada da outra.</li>
 </ul>
-<h2 id="terminologia">Terminologia</h2>
-<p>Categorias ainda sao conjuntos com o mesmo tipo. Em javascript eles sao arrays ou objetos que contem variaveis que sao explicitamente declaradas como numbers, strings, booleans, Dates, N&#xF3;s.</p>
-<p><strong><em>Morfismos</em></strong> s&#xE3;o fun&#xE7;&#xF5;es puras, que dada uma entrada sempre retornam a mesma saida.</p>
-<p><strong><em>Opera&#xE7;&#xF5;es Homomorficas</em></strong> podem operar sobre varias categorias.</p>
-<p>Teoria das categorias nos diz que quando temos 2 morfismos onde a categoria da primeira fun&#xE7;&#xE3;o &#xE9; a entrada esperada de outra entao elas podem ser compostas. Teoria das categorias possui necessariamente 2 coisas:</p>
+<pre><code class="lang-js"><span class="hljs-comment">// f: number → number</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">f</span> = x =&gt; x + <span class="hljs-number">1</span>;
+<span class="hljs-comment">// g: number → number</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">g</span> = x =&gt; x * <span class="hljs-number">2</span>;
+<span class="hljs-comment">// g ∘ f: number → number</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">h</span> = x =&gt; <span class="hljs-title function_">g</span>(<span class="hljs-title function_">f</span>(x)); <span class="hljs-comment">// (x + 1) * 2</span>
+</code></pre>
+<p>Duas leis governam essa composição. <strong>Associatividade</strong> — agrupar os parênteses de outro jeito não muda o resultado:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">compose</span> = (<span class="hljs-params">f, g</span>) =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">g</span>(x));
+
+<span class="hljs-title function_">compose</span>(h, <span class="hljs-title function_">compose</span>(g, f))(<span class="hljs-number">3</span>) === <span class="hljs-title function_">compose</span>(<span class="hljs-title function_">compose</span>(h, g), f)(<span class="hljs-number">3</span>); <span class="hljs-comment">// true</span>
+</code></pre>
+<p><strong>Identidade</strong> — para cada objeto <code>A</code> existe <code>idA: A → A</code> que não faz nada, e compor com ela não altera ninguém: <code>idA ∘ f = f</code> e <code>g ∘ idA = g</code>. Em JavaScript, <code>x =&gt; x</code>.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">id</span> = x =&gt; x;
+
+<span class="hljs-title function_">compose</span>(id, f)(<span class="hljs-number">3</span>) === <span class="hljs-title function_">compose</span>(f, id)(<span class="hljs-number">3</span>); <span class="hljs-comment">// true, ambos 4</span>
+</code></pre>
+<p>Associatividade parece trivia, mas é o que autoriza você a reagrupar um pipeline sem medo: <code>pipe(a, b, c)</code> e <code>pipe(a, pipe(b, c))</code> têm que dar o mesmo. É também o que permite ao motor escolher a ordem de avaliação que quiser.</p>
+<h2 id="functor-map-é-a-assinatura">Functor: <code>map</code> é a assinatura</h2>
+<p>Um functor é um mapa entre categorias: leva objetos em objetos e morfismos em morfismos, preservando composição e identidade. Traduzindo para JavaScript: <strong>functor é uma "caixa" com <code>map</code> que obedece a duas leis.</strong></p>
+<p>As leis são:</p>
+<ol>
+<li><strong>Identidade:</strong> <code>caixa.map(id)</code> devolve a mesma coisa que <code>caixa</code> — mesmos valores, não a mesma referência.</li>
+<li><strong>Composição:</strong> <code>caixa.map(x =&gt; f(g(x)))</code> é o mesmo que <code>caixa.map(g).map(f)</code>.</li>
+</ol>
+<p>Array é functor porque <code>map</code> cumpre as duas: não muda tamanho nem ordem, e dois <code>map</code> seguidos podem ser agrupados num só.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> box = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">id</span> = x =&gt; x;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">inc</span> = x =&gt; x + <span class="hljs-number">1</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">dbl</span> = x =&gt; x * <span class="hljs-number">2</span>;
+
+box.<span class="hljs-title function_">map</span>(id);                 <span class="hljs-comment">// [1, 2, 3]</span>
+box.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">inc</span>(<span class="hljs-title function_">dbl</span>(x)));   <span class="hljs-comment">// [5, 7, 9]</span>
+box.<span class="hljs-title function_">map</span>(dbl).<span class="hljs-title function_">map</span>(inc);       <span class="hljs-comment">// [5, 7, 9]</span>
+</code></pre>
+<p>O ganho não é o array — é o <strong>contrato</strong>. Qualquer coisa com <code>map</code> que obedeça às leis entra num pipeline e é tratada igual: <code>Maybe.map</code>, <code>Either.map</code>, <code>Task.map</code>. Você escreve <code>map(f)</code> sem saber se dentro há um valor, zero valores (array vazio) ou um erro (<code>Either</code>). O código para de perguntar "que tipo é esse?" e passa a perguntar "isso tem <code>map</code>?".</p>
+<p>Um aviso honesto: <code>Promise.prototype.then</code> se comporta como <code>map</code> na maioria dos casos, mas achata promises aninhadas e também faz o papel de <code>flatMap</code>. Para intuição, serve; para provar lei, não.</p>
+<h2 id="monoide-o-formato-de-reduce">Monoide: o formato de <code>reduce</code></h2>
+<p>Monoide é a estrutura mais simples desta lista: um conjunto, uma operação binária <strong>associativa</strong> e um <strong>elemento neutro</strong>.</p>
 <ul>
-<li>1 Objetos(em Javascript sao conhecidos como Tipos)</li>
-<li><p>2 Morfismos(em Javascript sao fun&#xE7;&#xF5;es puras que so trabalham com tipos).
-Porem &#xE9; necessario uma definicao mais precisa.</p>
-<p><em>Objetos</em> em teorias das categorias sao mais como variaveis com tipos explicitos de dados e nao como cole&#xE7;&#xF5;es de propriedades como define Javascript</p>
-<p><em>Morfismos</em> s&#xE3;o fun&#xE7;&#xF5;es puras que usam esses tipos.
-Usar teoria das categorias em javascript significa trabalhar um certo tipo por categoria. Tipos de dados sao numeros</p>
-</li>
+<li><code>number</code> com <code>+</code>/<code>0</code> e com <code>*</code>/<code>1</code></li>
+<li><code>string</code> com <code>+</code> e <code>''</code></li>
+<li><code>Array</code> com <code>concat</code> e <code>[]</code></li>
+<li><code>boolean</code> com <code>&amp;&amp;</code> e <code>true</code></li>
 </ul>
-<h2 id="funtores">Funtores</h2>
-<h2 id="monadas">Monadas</h2>
+<pre><code class="lang-js">[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, x</span>) =&gt;</span> acc + x, <span class="hljs-number">0</span>);          <span class="hljs-comment">// 6</span>
+[<span class="hljs-string">'a'</span>, <span class="hljs-string">'b'</span>].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, x</span>) =&gt;</span> acc + x, <span class="hljs-string">''</span>);        <span class="hljs-comment">// 'ab'</span>
+[[<span class="hljs-number">1</span>], [<span class="hljs-number">2</span>]].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">acc, x</span>) =&gt;</span> acc.<span class="hljs-title function_">concat</span>(x), []);  <span class="hljs-comment">// [1, 2]</span>
+</code></pre>
+<p>O <code>0</code>, o <code>''</code> e o <code>[]</code> são o neutro: somar zero ou concatenar vazio não muda nada. A associatividade é o que permite ao <code>reduce</code> agrupar como quiser — e é por isso que <code>reduce</code> sem valor inicial é armadilha: <code>[].reduce((a, b) =&gt; a + b)</code> estoura, porque o neutro é justamente o que falta para começar.</p>
+<pre><code class="lang-js">[].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b);    <span class="hljs-comment">// TypeError: Reduce of empty array with no initial value</span>
+[].<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a + b, <span class="hljs-number">0</span>); <span class="hljs-comment">// 0</span>
+</code></pre>
+<p>Sempre que você vê "valor inicial + função que combina dois", está vendo um monoide — inclusive fora de arrays, em acumuladores.</p>
+<h2 id="mônada-functor-com-flatmap">Mônada: functor com <code>flatMap</code></h2>
+<p>Se functor é uma caixa com <code>map</code>, mônada é uma caixa com <code>map</code> <strong>e</strong> um jeito de achatar: <code>flatMap</code> (também chamado <code>chain</code>, <code>bind</code>, <code>&gt;&gt;=</code>). No JavaScript, <code>Array.prototype.flatMap</code> e <code>Promise.prototype.then</code> fazem esse papel.</p>
+<p>O problema que ela resolve: quando a função passada para <code>map</code> <strong>também devolve uma caixa</strong>, você fica com caixa dentro de caixa. Veja com um <code>Maybe</code> mínimo:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">Some</span> = value =&gt; ({
+  <span class="hljs-attr">map</span>:     <span class="hljs-function"><span class="hljs-params">fn</span> =&gt;</span> <span class="hljs-title class_">Some</span>(<span class="hljs-title function_">fn</span>(value)),
+  <span class="hljs-attr">flatMap</span>: <span class="hljs-function"><span class="hljs-params">fn</span> =&gt;</span> <span class="hljs-title function_">fn</span>(value),
+  <span class="hljs-attr">toString</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">`Some(<span class="hljs-subst">${value}</span>)`</span>
+});
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">None</span> = (<span class="hljs-params"></span>) =&gt; ({
+  <span class="hljs-attr">map</span>:     <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">None</span>(),
+  <span class="hljs-attr">flatMap</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">None</span>(),
+  <span class="hljs-attr">toString</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">'None'</span>
+});
+</code></pre>
+<p>Um accessor seguro precisa devolver <code>Maybe</code>, e aí <code>map</code> já não basta para encadear:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">safeProp</span> = key =&gt; <span class="hljs-function"><span class="hljs-params">obj</span> =&gt;</span> obj == <span class="hljs-literal">null</span> ? <span class="hljs-title class_">None</span>() : <span class="hljs-title class_">Some</span>(obj[key]);
+
+<span class="hljs-title class_">Some</span>({ <span class="hljs-attr">address</span>: { <span class="hljs-attr">city</span>: <span class="hljs-string">'Recife'</span> } })
+  .<span class="hljs-title function_">flatMap</span>(<span class="hljs-title function_">safeProp</span>(<span class="hljs-string">'address'</span>))  <span class="hljs-comment">// Some({ city: 'Recife' })</span>
+  .<span class="hljs-title function_">flatMap</span>(<span class="hljs-title function_">safeProp</span>(<span class="hljs-string">'city'</span>));    <span class="hljs-comment">// Some('Recife')</span>
+
+<span class="hljs-title class_">Some</span>({})
+  .<span class="hljs-title function_">flatMap</span>(<span class="hljs-title function_">safeProp</span>(<span class="hljs-string">'address'</span>))  <span class="hljs-comment">// Some(undefined)</span>
+  .<span class="hljs-title function_">flatMap</span>(<span class="hljs-title function_">safeProp</span>(<span class="hljs-string">'city'</span>));    <span class="hljs-comment">// None — safeProp barra o undefined</span>
+</code></pre>
+<p>Repare que <code>map</code> não protege nada: <code>Some({}).map(u =&gt; u.address).map(a =&gt; a.city)</code> estoura com <code>TypeError</code>, porque <code>Some(undefined)</code> é uma caixa com valor inválido dentro. Quem decide o que conta como falha é o <code>safeProp</code>; o <code>map</code> só carrega o valor adiante.</p>
+<p>O que <code>flatMap</code> resolve fica nítido quando a função que você quer encadear já devolve <code>Maybe</code> — com <code>map</code>, o resultado é caixa dentro de caixa:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">getUser</span>   = id  =&gt; id &gt; <span class="hljs-number">0</span> ? <span class="hljs-title class_">Some</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">'Ana'</span> }) : <span class="hljs-title class_">None</span>();
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">getOrders</span> = user =&gt; <span class="hljs-title class_">Some</span>([{ <span class="hljs-attr">id</span>: <span class="hljs-number">10</span> }, { <span class="hljs-attr">id</span>: <span class="hljs-number">11</span> }]);
+
+<span class="hljs-title function_">getUser</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">map</span>(getOrders);        <span class="hljs-comment">// Some(Some([...]))  ← caixa dentro de caixa</span>
+<span class="hljs-title function_">getUser</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">flatMap</span>(getOrders);    <span class="hljs-comment">// Some([...])        ← achatado</span>
+</code></pre>
+<p><code>flatMap</code> é a operação que "desembrulha um nível" — e é por isso que ele, e não <code>map</code>, é o que caracteriza a mônada.</p>
+<h3 id="a-frase-clássica">A frase clássica</h3>
+<blockquote>
+<p>"A monad is just a monoid in the category of endofunctors, what's the problem?"</p>
+</blockquote>
+<p>A frase, sem o deboche, é de Saunders Mac Lane, em <em>Categories for the Working Mathematician</em>; o "what's the problem?" é de James Iry. Ela é literalmente verdadeira e completamente inútil como definição. Traduzindo:</p>
+<ul>
+<li>Um <strong>endofunctor</strong> é um functor de uma categoria para ela mesma. Em JavaScript, um tipo que embrulha valores do mesmo tipo: <code>Array&lt;T&gt;</code>, <code>Maybe&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>.</li>
+<li>Na "categoria de endofunctors", os objetos são esses embrulhos e as setas são composição de functores.</li>
+<li>Um <strong>monoide</strong> nessa categoria é: um embrulho <code>T</code>, uma operação que combina dois níveis em um (<code>T&lt;T&lt;A&gt;&gt; → T&lt;A&gt;</code>, que é o <code>flatMap</code>/<code>join</code>) e um neutro que põe um valor puro dentro do embrulho (<code>A → T&lt;A&gt;</code>, que é o <code>pure</code>/<code>Some</code>/<code>Promise.resolve</code>).</li>
+</ul>
+<p>Ou seja, a frase só diz: <strong>mônada tem <code>pure</code> e <code>flatMap</code>, e esses dois obedecem às leis de monoide</strong> (associatividade e neutro). É uma piada interna sobre o quanto a definição formal é circular para quem só quer programar. As três leis, em JavaScript:</p>
+<pre><code class="lang-js"><span class="hljs-comment">// identidade à esquerda: pure(a).flatMap(f) ≡ f(a)</span>
+<span class="hljs-title class_">Some</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">flatMap</span>(getUser).<span class="hljs-title function_">toString</span>() === <span class="hljs-title function_">getUser</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">toString</span>(); <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// identidade à direita: m.flatMap(pure) ≡ m</span>
+<span class="hljs-title class_">Some</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">flatMap</span>(<span class="hljs-title class_">Some</span>).<span class="hljs-title function_">toString</span>() === <span class="hljs-title class_">Some</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_">toString</span>();       <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// associatividade: m.flatMap(f).flatMap(g) ≡ m.flatMap(x =&gt; f(x).flatMap(g))</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">half</span> = x =&gt; x % <span class="hljs-number">2</span> ? <span class="hljs-title class_">None</span>() : <span class="hljs-title class_">Some</span>(x / <span class="hljs-number">2</span>);
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">log2</span> = x =&gt; x &gt; <span class="hljs-number">0</span> ? <span class="hljs-title class_">Some</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">log2</span>(x)) : <span class="hljs-title class_">None</span>();
+
+<span class="hljs-title class_">Some</span>(<span class="hljs-number">8</span>).<span class="hljs-title function_">flatMap</span>(half).<span class="hljs-title function_">flatMap</span>(log2).<span class="hljs-title function_">toString</span>();                 <span class="hljs-comment">// Some(2)</span>
+<span class="hljs-title class_">Some</span>(<span class="hljs-number">8</span>).<span class="hljs-title function_">flatMap</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">half</span>(x).<span class="hljs-title function_">flatMap</span>(log2)).<span class="hljs-title function_">toString</span>();         <span class="hljs-comment">// Some(2)</span>
+</code></pre>
+<p>Elas são o que garante que encadear <code>flatMap</code> não depende de onde você coloca os parênteses — a mesma promessa da composição de funções, um nível acima.</p>
+<h2 id="por-que-isso-importa-pra-quem-escreve-js">Por que isso importa pra quem escreve JS</h2>
+<ul>
+<li><strong>Vocabulário compartilhado.</strong> <code>map</code>, <code>chain</code>, <code>ap</code> e <code>alt</code> significam a mesma coisa em Ramda, fp-ts, Effect e em qualquer biblioteca funcional. Saber os nomes economiza horas de documentação.</li>
+<li><strong>Contratos em vez de classes.</strong> Você programa contra "algo que tem <code>map</code>", não contra <code>Array</code>. A mesma função serve para lista, valor opcional e resultado de erro.</li>
+<li><strong>Refatoração segura.</strong> As leis são o que garante que trocar <code>map(f).map(g)</code> por <code>map(x =&gt; g(f(x)))</code> não muda nada. Sem elas, é fé; com elas, é álgebra.</li>
+<li><strong>Erros e assincronia.</strong> <code>Either</code> e <code>Promise</code> são as mônadas que você já usa sem saber. Entender <code>flatMap</code> é entender por que <code>async/await</code> não devolve <code>Promise&lt;Promise&lt;T&gt;&gt;</code>.</li>
+<li><strong>Menos casos especiais.</strong> Uma função genérica cobre array, <code>null</code> e falha, em vez de três <code>if</code>s diferentes.</li>
+</ul>
+<h2 id="o-que-ignorar">O que ignorar</h2>
+<ul>
+<li><strong>A matemática de verdade:</strong> limites, colimites, adjunções, lema de Yoneda, categorias enriquecidas, 2-categorias. Nada disso muda seu código.</li>
+<li><strong>Provar as leis formalmente.</strong> Use-as como teste de sanidade — <code>box.map(id)</code> tem que devolver <code>box</code> —, não como tese de mestrado.</li>
+<li><strong>A notação grega</strong> (<code>μ</code>, <code>η</code>, <code>∘</code>). É só <code>flatMap</code>, <code>pure</code> e <code>compose</code> com outro alfabeto.</li>
+<li><strong>A frase do monoide em endofunctors como resposta pronta</strong> para "o que é mônada?". Você vai parecer que decorou — porque decorou.</li>
+<li><strong>A ideia de que "categoria = tipo" é rigorosa em JavaScript.</strong> É uma aproximação útil: JS não tem tipos em tempo de execução e <code>null</code> existe.</li>
+</ul>
+<h2 id="fechando">Fechando</h2>
+<p>Você já compõe funções desde o capítulo 8 e já usa <code>map</code> desde o capítulo 6; teoria das categorias só batiza o padrão e diz quais leis preservar para que a composição continue funcionando. Se ficarem três coisas, que sejam estas:</p>
+<table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Em JavaScript</th>
+<th>Lei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objeto</td>
+<td>tipo</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Morfismo</td>
+<td>função pura</td>
+<td>compõe quando os tipos encaixam</td>
+</tr>
+<tr>
+<td>Composição</td>
+<td><code>compose</code>/<code>pipe</code></td>
+<td>associativa + identidade</td>
+</tr>
+<tr>
+<td>Functor</td>
+<td><code>.map</code></td>
+<td><code>map(id) = id</code> e <code>map(f∘g) = map(f)∘map(g)</code></td>
+</tr>
+<tr>
+<td>Monoide</td>
+<td><code>reduce</code> com neutro</td>
+<td>associativa + elemento neutro</td>
+</tr>
+<tr>
+<td>Mônada</td>
+<td><code>.flatMap</code> / <code>then</code></td>
+<td>identidade + associatividade</td>
+</tr>
+</tbody>
+</table>
+<p>O resto é matemática — bonita, mas não é código.</p>
 
                                 
                                 </section>
@@ -413,12 +608,12 @@ Usar teoria das categorias em javascript significa trabalhar um certo tipo por c
 
             
                 
-                <a href="../12-combinators/12-combinators.html" class="navigation navigation-prev " aria-label="Previous page: Combinators">
+                <a href="../15-langs/15-langs.html" class="navigation navigation-prev " aria-label="Previous page: Linguagens que compilam para JS">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
                 
-                <a href="../14-architecture/14-architecture.html" class="navigation navigation-next " aria-label="Next page: Arquitetura Funcional">
+                <a href="../16-glossario/glossario.html" class="navigation navigation-next " aria-label="Next page: Glossário de termos funcionais">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -429,12 +624,56 @@ Usar teoria das categorias em javascript significa trabalhar um certo tipo por c
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Teoria das categorias","level":"1.15","depth":1,"next":{"title":"Arquitetura Funcional","level":"1.16","depth":1,"path":"14-architecture/14-architecture.md","ref":"14-architecture/14-architecture.md","articles":[]},"previous":{"title":"Combinators","level":"1.14","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"sharing":{"facebook":true,"twitter":true,"google":false,"weibo":false,"instapaper":false,"vk":false,"all":["facebook","google","twitter","weibo","instapaper"]},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56}},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"13-category-theory/13-category-theory.md","mtime":"2019-02-03T18:24:51.320Z","type":"markdown"},"gitbook":{"version":"3.2.2","time":"2019-03-12T15:25:11.574Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Teoria das categorias (o mínimo)","level":"5.1","depth":1,"next":{"title":"Glossário de termos funcionais","level":"5.2","depth":1,"path":"16-glossario/glossario.md","ref":"16-glossario/glossario.md","articles":[]},"previous":{"title":"Linguagens que compilam para JS","level":"4.4","depth":1,"path":"15-langs/15-langs.md","ref":"15-langs/15-langs.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"13-category-theory/13-category-theory.md","mtime":"2026-12-04T17:26:08.599Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
 
         
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
     <script src="../gitbook/gitbook.js"></script>
     <script src="../gitbook/theme.js"></script>
     
@@ -452,10 +691,6 @@ Usar teoria das categorias em javascript significa trabalhar um certo tipo por c
     
         
         <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-sharing/buttons.js"></script>
         
     
         
