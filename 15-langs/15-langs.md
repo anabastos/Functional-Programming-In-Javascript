@@ -43,7 +43,7 @@ atualizar Incrementar modelo =
 
 Prima próxima do Haskell, estrita e com type classes de verdade, row types para records e um sistema de efeitos explícito. Compila para JS limpo, com eliminação de código morto agressiva.
 
-```purescript
+```haskell
 soma :: Int -> Int -> Int
 soma a b = a + b
 
@@ -73,7 +73,7 @@ Dialeto de Clojure que compila para JS via Google Closure Compiler. A ênfase é
 
 ReasonML é uma sintaxe alternativa para OCaml, e o ReScript é o sucessor prático: o mesmo sistema de tipos do OCaml compilado para JS, com foco em interoperar bem com o ecossistema JavaScript e React.
 
-```rescript
+```ocaml
 type forma = Circulo(float) | Retangulo(float, float)
 
 let area = forma =>

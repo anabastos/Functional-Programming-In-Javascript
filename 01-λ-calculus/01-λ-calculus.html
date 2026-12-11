@@ -6,7 +6,7 @@
         <title>Lambda calculus · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 5.1.5">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -20,11 +20,7 @@
                 
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -59,13 +55,13 @@
     <link rel="next" href="../02-pure-functions/02-pure-functions.html" />
     
     
-    <link rel="prev" href="../00-introduction/00-introduction.md" />
+    <link rel="prev" href="../00-introduction/00-introduction.html" />
     
 
     </head>
     <body>
         
-<div class="book honkit-cloak">
+<div class="book honkit-cloak font-size-2 font-family-1">
     <div class="book-summary">
         
             
@@ -103,9 +99,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
             
-                <span>
+                <a href="../00-introduction/00-introduction.html">
             
                     
                     Introdução
@@ -429,7 +425,8 @@ A maioria das linguagens da programação funcional são semelhantes e diferem s
 <pre><code>  λx   .   x + 1   (a)
 (head)    (body)  (outra expressao)
          expressão
-</code></pre><p>Sendo a cabeça <code>λx</code> consistindo no lambda, definindo a função, os seus parametros formais(<code>x</code>) e o corpo a expressão <code>x + y</code>
+</code></pre>
+<p>Sendo a cabeça <code>λx</code> consistindo no lambda, definindo a função, os seus parametros formais(<code>x</code>) e o corpo a expressão <code>x + y</code>
 Tal exeplo pode ser lido como "Função que recebe <code>x</code> a qual adiciona x a 1".</p>
 <p>Uma expressão lambda representa um programa, um algoritmo, um proedimento para produzir um resultado
 Considere x + y, ela pode ser formalizada na notação matematica casualmente atravez de funcoes de um unico paramento</p>
@@ -462,11 +459,13 @@ calculo lambda recebe apenas um único parametro.</p>
 <p>Em que ao aplicamos "a" temos:</p>
 <pre><code>h(a) = (λx.(λy.(x + y))(a) 
      = λy.(a + y)
-</code></pre><p>E aplicando o par "a" e "b" temos:</p>
+</code></pre>
+<p>E aplicando o par "a" e "b" temos:</p>
 <pre><code>(h(a))(b) = ((λx.(λy.(x + y))(a))(b)
           = (λy.(a + y))(b)
           = a − b
-</code></pre><p> Em javascript podemos representar a aplicação parcial de argumentos usando o curry da biblioteca <em>RamdaJS</em>, lembrando que vamos ver mais profundamente sobre currying e ramda com o passar do livro:</p>
+</code></pre>
+<p> Em javascript podemos representar a aplicação parcial de argumentos usando o curry da biblioteca <em>RamdaJS</em>, lembrando que vamos ver mais profundamente sobre currying e ramda com o passar do livro:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> h =  <span class="hljs-title function_">curry</span>((x, y) -&gt; x + y)
 <span class="hljs-title function_">h</span>(a)(b) <span class="hljs-comment">// a + b</span>
 </code></pre>
@@ -504,13 +503,13 @@ No nosso exemplo, um booleano é uma função, mas como fariamos uma negação?<
 <span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(<span class="hljs-title function_">and</span>(t)(<span class="hljs-title function_">or</span>(t)(f)))) <span class="hljs-comment">//false</span>
 </code></pre>
 <p>E em Scheme, o dialeto LISP criado por Guy Steele ficamos mais próximo ainda da sintaxe do cálculo lambda:</p>
-<pre><code class="lang-s">(define T (lambda (a b) a))
-(define F (lambda (a b) b))
-(define NOT (lambda (x) (x F T)))
-(define AND (lambda (b1 b2) (b1 b2 F)))
-(define OR (lambda (b1 b2) (b1 T b2)))
+<pre><code class="lang-scheme">(<span class="hljs-name"><span class="hljs-built_in">define</span></span> T (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (a b) a))
+(<span class="hljs-name"><span class="hljs-built_in">define</span></span> F (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (a b) b))
+(<span class="hljs-name"><span class="hljs-built_in">define</span></span> NOT (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (x) (<span class="hljs-name">x</span> F T)))
+(<span class="hljs-name"><span class="hljs-built_in">define</span></span> AND (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (b1 b2) (<span class="hljs-name">b1</span> b2 F)))
+(<span class="hljs-name"><span class="hljs-built_in">define</span></span> OR (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (b1 b2) (<span class="hljs-name">b1</span> T b2)))
 </code></pre>
-<p>Exemplo sensacional pego (daqui)[<a href="http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/" target="_blank">http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/</a>] e transformado em JS</p>
+<p>Exemplo sensacional pego <a href="http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/" target="_blank">daqui</a> e transformado em JS</p>
 <h2 id="funções-computáveis">Funções Computáveis</h2>
 <p>No Cálulo Lambda, diz-se que uma função F : N → N é computável se e somente se existir uma expressão-lambda f tal que:</p>
 <p><code>∀x, y ∈ N, F(x) = y ⇔ f x = β y</code></p>
@@ -553,7 +552,7 @@ contido em Q, Q contém P ou P é subtermo de Q) é definida de forma indutiva:<
 <li>Se P oorre em M ou em N , então P ocorre em (MN);</li>
 <li>Se P ocorre em M ou P ≡ x então P oorre em (λx.M).</li>
 </ul>
-<h3 id="exemplo">Exemplo</h3>
+<h3 id="exemplo-1">Exemplo</h3>
 <p>No termo ((xy)(λx.(xy))) existem duas ocorrênias de (xy) e três de x.</p>
 <p>As ocorrênias de xy em λxy.xy são λxy.xy ≡ (λx.(λy.( xy ))).</p>
 <p>Para uma paticular ocorrênia de λx.M em P, a ocorrênia de M é chamada de escopo da ocorrênia de λx à esquerda.</p>
@@ -566,17 +565,22 @@ contido em Q, Q contém P ou P é subtermo de Q) é definida de forma indutiva:<
 <h2 id="variaveis-livre-e-ligadas">Variaveis Livre e Ligadas</h2>
 <p>A ocorrênia de uma variável x em um termo P é dita:</p>
 <ul>
-<li>Ligada se ela está no escopo de um λx em P ;</li>
-<li>Ligada e ligadora se e somente se ela é o x em λx;</li>
+<li><p>Ligada se ela está no escopo de um λx em P ;</p>
+</li>
+<li><p>Ligada e ligadora se e somente se ela é o x em λx;</p>
+</li>
 <li><p>Livre caso contrário.</p>
 </li>
 <li><p>Se x tem pelo menos uma ocorrênia ligadora em P , x é chamada de variável ligada de P ;</p>
 </li>
-<li>Se x tem pelo menos uma ocorrênia livre em P , x é chamada variável livre de P ;</li>
-<li>O conjunto de todas as variáveis livres de P chamado FV (P);</li>
-<li>Um termo que não contém variáveis livres é chamado fechado.</li>
+<li><p>Se x tem pelo menos uma ocorrênia livre em P , x é chamada variável livre de P ;</p>
+</li>
+<li><p>O conjunto de todas as variáveis livres de P chamado FV (P);</p>
+</li>
+<li><p>Um termo que não contém variáveis livres é chamado fechado.</p>
+</li>
 </ul>
-<h3 id="exemplo">Exemplo</h3>
+<h3 id="exemplo-2">Exemplo</h3>
 <p>Dada a expressão:</p>
 <p><code>(λx.x + y)(4)</code></p>
 <p>Para avalia-lá é necessário saber o valor de y, não é necessário se preocupar com o valor de x pois ele é um parametro formal da expressão. x ocorre ligado ao λx, e será substituido assim que o argumento 4 for aplicado ao argumento. Já o y, não é ligado a nada e assim fica livre na expressão.</p>
@@ -601,20 +605,23 @@ Agora considere o termo:</p>
 λy.(λy.(xy))([λy.(xy)/x](λx.x)) (Aplicação da regra)
 λy.((λy.(xy))(λx.x)) (Aplicação da regra)
 λy.(λy.xy)(λx.x) (Remoção dos parênteses desnecessários)
-</code></pre><h3 id="conversão-α-renomeação">Conversão α (renomeação)</h3>
+</code></pre>
+<h3 id="conversão-α-renomeação">Conversão α (renomeação)</h3>
 <p>A conversão-a é o nome dado à operação de mudança de nome (consistente) de um parâmetro formal.</p>
 <p>Seja P um termo que contém uma ocorrênia de λx.M e suponha que y /∈ FV(M).<em>(/∈ = Simbolo de não contem)</em>
 A substituição de: λx.M por λy.[y/x]M é chamada de troca de variável livre, ou conversão alpha em P. Se P pode ser tranformado em Q por meio de uma série finita de conversões alpha, diz-se que P e Q são congruentes e então que P é α-conversível para Q</p>
 <pre><code>P = (λx.x + 1) 
 Q = (λx.y + 1)
-</code></pre><p>As duas abstrações são equivalentes e a conversão α-conversão nos permite mudar o nome do parâmetro formal de uma abstração lambda.
+</code></pre>
+<p>As duas abstrações são equivalentes e a conversão α-conversão nos permite mudar o nome do parâmetro formal de uma abstração lambda.
 sendo denotado como:</p>
 <p><code>P ≡α Q</code></p>
 <pre><code>λxy.x(xy) ≡ λx.(λy.x(xy))
           ≡ α λx.(λv.x(xv))
           ≡ α λu.(λv.u(uv))
           ≡ λuv.u(uv))
-</code></pre><p>Para todos P, Q e R:</p>
+</code></pre>
+<p>Para todos P, Q e R:</p>
 <ul>
 <li>(reflexividade) P ≡α P ;</li>
 <li>(transitividade) P ≡α Q, Q ≡α R ⇒ P ≡α R;</li>
@@ -662,12 +669,12 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 </code></pre>
 <p>TODO:</p>
 <ul>
-<li>[ ] História</li>
-<li>[ ] Definição</li>
-<li>[ ] Aplicação de função</li>
-<li>[ ] Redução beta</li>
-<li>[ ] Anonymous functions</li>
-<li>[ ] Langs FP</li>
+<li><input disabled="" type="checkbox"> História</li>
+<li><input disabled="" type="checkbox"> Definição</li>
+<li><input disabled="" type="checkbox"> Aplicação de função</li>
+<li><input disabled="" type="checkbox"> Redução beta</li>
+<li><input disabled="" type="checkbox"> Anonymous functions</li>
+<li><input disabled="" type="checkbox"> Langs FP</li>
 </ul>
 
                                 
@@ -696,7 +703,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 
             
                 
-                <a href="../00-introduction/00-introduction.md" class="navigation navigation-prev " aria-label="Previous page: Introdução">
+                <a href="../00-introduction/00-introduction.html" class="navigation navigation-prev " aria-label="Previous page: Introdução">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -709,80 +716,34 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
         
     </div>
 
-    <script>
-        var gitbook = gitbook || [];
-        gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-04T17:09:47.521Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
-        });
-    </script>
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-11T21:21:48.411Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-11T21:21:50.863Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
     <noscript>
-        <style>
-            .honkit-cloak {
-                display: block !important;
-            }
-        </style>
+        <link rel="stylesheet" href="../gitbook/noscript.css">
     </noscript>
-    <script>
-        // Restore sidebar state as critical path for prevent layout shift
-        function __init__getSidebarState(defaultValue){
-            var baseKey = "";
-            var key = baseKey + ":sidebar";
-            try {
-                var value = localStorage[key];
-                if (value === undefined) {
-                    return defaultValue;
-                }
-                var parsed = JSON.parse(value);
-                return parsed == null ? defaultValue : parsed;
-            } catch (e) {
-                return defaultValue;
-            }
-        }
-        function __init__restoreLastSidebarState() {
-            var isMobile = window.matchMedia("(max-width: 600px)").matches;
-            if (isMobile) {
-                // Init last state if not mobile
-                return;
-            }
-            var sidebarState = __init__getSidebarState(true);
-            var book = document.querySelector(".book");
-            // Show sidebar if it enabled
-            if (sidebarState && book) {
-                book.classList.add("without-animation", "with-summary");
-            }
-        }
-
-        try {
-            __init__restoreLastSidebarState();
-        } finally {
-            var book = document.querySelector(".book");
-            book.classList.remove("honkit-cloak");
-        }
-    </script>
-    <script src="../gitbook/gitbook.js"></script>
-    <script src="../gitbook/theme.js"></script>
+    
+    <script src="../gitbook/boot.js"></script>
+    
+    <script src="../gitbook/gitbook.js" defer></script>
+    <script src="../gitbook/theme.js" defer></script>
     
         
-        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
         
     
 

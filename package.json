@@ -1,0 +1,13 @@
+{
+  "name": "functional-programming-in-javascript",
+  "private": true,
+  "description": "Livro aberto sobre programação funcional em JavaScript",
+  "scripts": {
+    "serve": "honkit serve",
+    "build": "honkit build",
+    "publish": "honkit build && cp -R _book/* . && rm -rf _book"
+  },
+  "devDependencies": {
+    "honkit": "^8.1.0"
+  }
+}
