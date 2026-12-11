@@ -6,7 +6,7 @@
         <title>Programação tácita (point-free) · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 5.1.5">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -20,11 +20,7 @@
                 
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -65,7 +61,7 @@
     </head>
     <body>
         
-<div class="book honkit-cloak">
+<div class="book honkit-cloak font-size-2 font-family-1">
     <div class="book-summary">
         
             
@@ -103,9 +99,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
             
-                <span>
+                <a href="../00-introduction/00-introduction.html">
             
                     
                     Introdução
@@ -418,7 +414,7 @@
 <p>Note que as duas ainda têm um ponto (<code>xs</code>). Point-free é uma questão de <strong>grau</strong>, não de tudo ou nada: o que interessa é eliminar os pontos que só existem para carregar um valor de uma função para outra. <code>xs =&gt; xs.map(mult(2))</code> ainda precisa de <code>xs</code> porque <code>Array.prototype.map</code> não é curried no JavaScript.</p>
 <h2 id="a-regra-que-faz-tudo-funcionar-eta">A regra que faz tudo funcionar: eta</h2>
 <p>O passo que elimina o ponto tem nome e vem do cálculo lambda. A <strong>conversão eta</strong> diz que <code>λx. f x ≡ f</code>: uma função que recebe <code>x</code> só para aplicar <code>f</code> em <code>x</code> é a própria <code>f</code>. Em JavaScript, <code>const dobro = x =&gt; mult(2)(x)</code> vira <code>const dobro = mult(2)</code>.</p>
-<p>Sempre que você vir <code>x =&gt; algumaCoisa(x)</code> — o argumento passado direto, sozinho, como último argumento — pode apagar o <code>x</code> e a seta. É uma transformação mecânica, e é ela que vamos usar no resto do capítulo. A teoria está no <a href="../01-λ-calculus/01-λ-calculus.html">capítulo de lambda calculus</a>.</p>
+<p>Sempre que você vir <code>x =&gt; algumaCoisa(x)</code> — o argumento passado direto, sozinho, como último argumento — pode apagar o <code>x</code> e a seta. É uma transformação mecânica, e é ela que vamos usar no resto do capítulo. A teoria está no <a href="../01-%CE%BB-calculus/01-%CE%BB-calculus.html">capítulo de lambda calculus</a>.</p>
 <h2 id="o-que-torna-isso-possível-currying-e-ordem-dos-argumentos">O que torna isso possível: currying e ordem dos argumentos</h2>
 <p>Point-free só funciona quando <strong>as funções são curried</strong> — <code>mult(2)</code> devolve uma função em vez de <code>NaN</code>, como vimos em <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">Currying vs Partial Application</a> — e quando <strong>o dado é o último argumento</strong> (<em>data-last</em>), para que <code>mult(2)</code> fique esperando o número e não o contrário.</p>
 <p>Com essas peças, cada função vira um bloco que recebe dados e devolve dados, e a composição liga um bloco no outro sem declarar nada no meio. Por isso o estilo tácito aparece naturalmente junto de <a href="../08-composition-and-pipelines/08-composition-and-pipelines.html"><code>pipe</code> e <code>compose</code></a>: composição <strong>é</strong> point-free por natureza. Em Ramda, <code>R.map(R.prop('nome'))</code> já é uma função de listas para listas — nenhum <code>x</code> no caminho.</p>
@@ -546,80 +542,34 @@ R.<span class="hljs-title function_">map</span>(metade)([<span class="hljs-numbe
         
     </div>
 
-    <script>
-        var gitbook = gitbook || [];
-        gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Programação tácita (point-free)","level":"3.4","depth":1,"next":{"title":"Combinators","level":"3.5","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"previous":{"title":"Composição e pipelines","level":"3.3","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"11-tacit/11-tacit.md","mtime":"2026-12-04T17:26:28.474Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
-        });
-    </script>
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Programação tácita (point-free)","level":"3.4","depth":1,"next":{"title":"Combinators","level":"3.5","depth":1,"path":"12-combinators/12-combinators.md","ref":"12-combinators/12-combinators.md","articles":[]},"previous":{"title":"Composição e pipelines","level":"3.3","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"11-tacit/11-tacit.md","mtime":"2026-12-11T21:21:43.703Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-11T21:21:50.863Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
     <noscript>
-        <style>
-            .honkit-cloak {
-                display: block !important;
-            }
-        </style>
+        <link rel="stylesheet" href="../gitbook/noscript.css">
     </noscript>
-    <script>
-        // Restore sidebar state as critical path for prevent layout shift
-        function __init__getSidebarState(defaultValue){
-            var baseKey = "";
-            var key = baseKey + ":sidebar";
-            try {
-                var value = localStorage[key];
-                if (value === undefined) {
-                    return defaultValue;
-                }
-                var parsed = JSON.parse(value);
-                return parsed == null ? defaultValue : parsed;
-            } catch (e) {
-                return defaultValue;
-            }
-        }
-        function __init__restoreLastSidebarState() {
-            var isMobile = window.matchMedia("(max-width: 600px)").matches;
-            if (isMobile) {
-                // Init last state if not mobile
-                return;
-            }
-            var sidebarState = __init__getSidebarState(true);
-            var book = document.querySelector(".book");
-            // Show sidebar if it enabled
-            if (sidebarState && book) {
-                book.classList.add("without-animation", "with-summary");
-            }
-        }
-
-        try {
-            __init__restoreLastSidebarState();
-        } finally {
-            var book = document.querySelector(".book");
-            book.classList.remove("honkit-cloak");
-        }
-    </script>
-    <script src="../gitbook/gitbook.js"></script>
-    <script src="../gitbook/theme.js"></script>
+    
+    <script src="../gitbook/boot.js"></script>
+    
+    <script src="../gitbook/gitbook.js" defer></script>
+    <script src="../gitbook/theme.js" defer></script>
     
         
-        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
         
     
 

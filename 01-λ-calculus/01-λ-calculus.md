@@ -158,7 +158,7 @@ display(not(and(t)(or(t)(f)))) //false
 
 E em Scheme, o dialeto LISP criado por Guy Steele ficamos mais próximo ainda da sintaxe do cálculo lambda:
 
-```s
+```scheme
 (define T (lambda (a b) a))
 (define F (lambda (a b) b))
 (define NOT (lambda (x) (x F T)))
@@ -166,7 +166,7 @@ E em Scheme, o dialeto LISP criado por Guy Steele ficamos mais próximo ainda da
 (define OR (lambda (b1 b2) (b1 T b2)))
 ``` 
 
-Exemplo sensacional pego (daqui)[http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/] e transformado em JS
+Exemplo sensacional pego [daqui](http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/) e transformado em JS
 
 ## Funções Computáveis
 

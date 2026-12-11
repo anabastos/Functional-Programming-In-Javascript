@@ -6,7 +6,7 @@
         <title>Linguagens que compilam para JS · HonKit</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
-        <meta name="generator" content="HonKit 5.1.5">
+        <meta name="generator" content="HonKit 8.1.0">
         
         
         
@@ -20,11 +20,7 @@
                 
             
                 
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-fontsettings/website.css">
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-search/search.css">
                 
             
         
@@ -65,7 +61,7 @@
     </head>
     <body>
         
-<div class="book honkit-cloak">
+<div class="book honkit-cloak font-size-2 font-family-1">
     <div class="book-summary">
         
             
@@ -103,9 +99,9 @@
             
         </li>
     
-        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.md">
+        <li class="chapter " data-level="1.2" data-path="../00-introduction/00-introduction.html">
             
-                <span>
+                <a href="../00-introduction/00-introduction.html">
             
                     
                     Introdução
@@ -432,11 +428,11 @@
 </ul>
 <h2 id="purescript">PureScript</h2>
 <p>Prima próxima do Haskell, estrita e com type classes de verdade, row types para records e um sistema de efeitos explícito. Compila para JS limpo, com eliminação de código morto agressiva.</p>
-<pre><code class="lang-purescript">soma :: Int -&gt; Int -&gt; Int
-soma a b = a + b
+<pre><code class="lang-haskell"><span class="hljs-title">soma</span> :: <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Int</span>
+<span class="hljs-title">soma</span> a b = a + b
 
-dobrar :: Array Int -&gt; Array Int
-dobrar = map (_ * 2)
+<span class="hljs-title">dobrar</span> :: <span class="hljs-type">Array</span> <span class="hljs-type">Int</span> -&gt; <span class="hljs-type">Array</span> <span class="hljs-type">Int</span>
+<span class="hljs-title">dobrar</span> = map (_ * <span class="hljs-number">2</span>)
 </code></pre>
 <ul>
 <li><strong>Ganha:</strong> o sistema de tipos mais expressivo da lista, type classes, imutabilidade e pureza garantidas, e liberdade de FFI para o JS que você quiser.</li>
@@ -456,12 +452,12 @@ dobrar = map (_ * 2)
 </ul>
 <h2 id="reasonml-e-rescript">ReasonML e ReScript</h2>
 <p>ReasonML é uma sintaxe alternativa para OCaml, e o ReScript é o sucessor prático: o mesmo sistema de tipos do OCaml compilado para JS, com foco em interoperar bem com o ecossistema JavaScript e React.</p>
-<pre><code class="lang-rescript">type forma = Circulo(float) | Retangulo(float, float)
+<pre><code class="lang-ocaml"><span class="hljs-keyword">type</span> forma = <span class="hljs-type">Circulo</span>(<span class="hljs-built_in">float</span>) | <span class="hljs-type">Retangulo</span>(<span class="hljs-built_in">float</span>, <span class="hljs-built_in">float</span>)
 
-let area = forma =&gt;
+<span class="hljs-keyword">let</span> area = forma =&gt;
   switch forma {
-  | Circulo(r) =&gt; 3.14 *. r *. r
-  | Retangulo(l, a) =&gt; l *. a
+  | <span class="hljs-type">Circulo</span>(r) =&gt; <span class="hljs-number">3.14</span> *. r *. r
+  | <span class="hljs-type">Retangulo</span>(l, a) =&gt; l *. a
   }
 </code></pre>
 <ul>
@@ -555,80 +551,34 @@ let area = forma =&gt;
         
     </div>
 
-    <script>
-        var gitbook = gitbook || [];
-        gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Linguagens que compilam para JS","level":"4.4","depth":1,"next":{"title":"Teoria das categorias (o mínimo)","level":"5.1","depth":1,"path":"13-category-theory/13-category-theory.md","ref":"13-category-theory/13-category-theory.md","articles":[]},"previous":{"title":"Arquitetura funcional","level":"4.3","depth":1,"path":"14-architecture/14-architecture.md","ref":"14-architecture/14-architecture.md","articles":[]},"dir":"ltr"},"config":{"gitbook":"*","theme":"default","variables":{},"plugins":[],"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"}},"file":{"path":"15-langs/15-langs.md","mtime":"2026-12-04T17:24:39.432Z","type":"markdown"},"gitbook":{"version":"5.1.5","time":"2026-12-04T17:31:27.397Z"},"basePath":"..","book":{"language":""}});
-        });
-    </script>
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linguagens que compilam para JS","level":"4.4","depth":1,"next":{"title":"Teoria das categorias (o mínimo)","level":"5.1","depth":1,"path":"13-category-theory/13-category-theory.md","ref":"13-category-theory/13-category-theory.md","articles":[]},"previous":{"title":"Arquitetura funcional","level":"4.3","depth":1,"path":"14-architecture/14-architecture.md","ref":"14-architecture/14-architecture.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"15-langs/15-langs.md","mtime":"2026-12-11T21:21:48.411Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-11T21:21:50.863Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
     <noscript>
-        <style>
-            .honkit-cloak {
-                display: block !important;
-            }
-        </style>
+        <link rel="stylesheet" href="../gitbook/noscript.css">
     </noscript>
-    <script>
-        // Restore sidebar state as critical path for prevent layout shift
-        function __init__getSidebarState(defaultValue){
-            var baseKey = "";
-            var key = baseKey + ":sidebar";
-            try {
-                var value = localStorage[key];
-                if (value === undefined) {
-                    return defaultValue;
-                }
-                var parsed = JSON.parse(value);
-                return parsed == null ? defaultValue : parsed;
-            } catch (e) {
-                return defaultValue;
-            }
-        }
-        function __init__restoreLastSidebarState() {
-            var isMobile = window.matchMedia("(max-width: 600px)").matches;
-            if (isMobile) {
-                // Init last state if not mobile
-                return;
-            }
-            var sidebarState = __init__getSidebarState(true);
-            var book = document.querySelector(".book");
-            // Show sidebar if it enabled
-            if (sidebarState && book) {
-                book.classList.add("without-animation", "with-summary");
-            }
-        }
-
-        try {
-            __init__restoreLastSidebarState();
-        } finally {
-            var book = document.querySelector(".book");
-            book.classList.remove("honkit-cloak");
-        }
-    </script>
-    <script src="../gitbook/gitbook.js"></script>
-    <script src="../gitbook/theme.js"></script>
+    
+    <script src="../gitbook/boot.js"></script>
+    
+    <script src="../gitbook/gitbook.js" defer></script>
+    <script src="../gitbook/theme.js" defer></script>
     
         
-        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
         
     
         
-        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
         
     
 
