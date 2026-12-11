@@ -378,3 +378,11 @@ TODO:
 - [ ] Redução beta
 - [ ] Anonymous functions
 - [ ] Langs FP
+
+## Pra ir além
+
+- [A Taste of the λ Calculus](http://www.flyingmachinestudios.com/programming/a-taste-of-the-lambda-calculus/) — introdução leve, com exemplos
+- [Alligator Eggs](http://worrydream.com/AlligatorEggs/) — o cálculo lambda como jogo de crocodilos (redução beta vira "comer ovos")
+- [Programming With Nothing](http://rubymanor.org/3/videos/programming_with_nothing/) — Tom Stuart constrói FizzBuzz só com lambdas
+- [church](https://github.com/benji6/church) — Church encoding em JavaScript, pra brincar com o que este capítulo mostra
+- [SICP em várias linguagens](https://github.com/lambda-study-group/sicp) — o grupo resolvendo os exercícios do SICP, com links pro livro e as aulas do MIT

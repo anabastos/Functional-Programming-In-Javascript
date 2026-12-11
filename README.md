@@ -39,6 +39,21 @@ Um livro aberto sobre programação funcional em JavaScript — do porquê ao c�
 Quem já escreve JavaScript e quer entender por que o código funcional é mais fácil de testar e de
 mudar — sem virar matemático. Todo capítulo tem exemplo executável e fecha com resumo e próximo passo.
 
+## Pra continuar estudando
+
+Este livro nasceu junto do [λ study group](https://github.com/lambda-study-group), um grupo de estudos de
+programação funcional em português. Tudo isso complementa a leitura:
+
+- **Comunidade:** [grupo no Telegram](https://t.me/lambdastudygroup), onde dá pra tirar dúvidas e trocar ideia
+- **Leitura:** [Functional-Light JavaScript em português](https://github.com/lambda-study-group/Functional-Light-JS),
+  tradução feita pelo grupo, e a lista [awesome-functional-studies](https://github.com/lambda-study-group/awesome-functional-studies)
+- **Prática:** [desafios](https://github.com/lambda-study-group/desafios), [trilha funcional do HackerRank](https://github.com/lambda-study-group/hacker-rank),
+  [Exercism](https://github.com/lambda-study-group/exercism) e [SICP](https://github.com/lambda-study-group/sicp), com soluções em várias linguagens
+- **Talks:** [Lambda Meetup](https://github.com/lambda-study-group/lambda-meetup), o histórico dos encontros e lives do grupo
+- **Tradução de termos:** [dicionário de termos funcionais](https://github.com/lambda-study-group/dicionario-termos-funcionais), base do [glossário](16-glossario/glossario.md)
+
+Cada capítulo também fecha com uma seção **Pra ir além**, com leituras e vídeos sobre o assunto.
+
 ## Contribuindo
 
 O livro é escrito em Markdown ([GitBook](https://www.gitbook.com/)) e o site é o build publicado na

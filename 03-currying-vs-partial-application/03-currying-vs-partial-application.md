@@ -126,3 +126,9 @@ TODO:
 - [ ] Curry do ramda
 - [ ] Bons exemplos, reaproveitamento de codigo
 - [ ] Citar capitulo de architecture(injeção de dependencia etc)
+
+## Pra ir além
+
+- [Why Curry Helps](https://hughfdjackson.com/javascript/why-curry-helps/) — o argumento clássico a favor do curry em JS
+- [Thinking in Ramda](http://randycoulman.com/blog/2016/07/19/thinking-in-ramda-wrap-up/) — série que mostra curry e aplicação parcial na prática com Ramda
+- [Functional-Light JS, cap. 3 — Lidando com entradas de funções](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch3.md)

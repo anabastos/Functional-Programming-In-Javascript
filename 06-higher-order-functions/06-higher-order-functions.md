@@ -253,3 +253,8 @@ console.log( idades.some( x => x >= 18 ) ); // true
 ```
 
 [Fonte](https://gist.github.com/lukkaslt/1c2514d4e241498bf81d24ac2da97986)
+
+## Pra ir além
+
+- [Functional Programming in JavaScript — Fun Fun Function](https://www.youtube.com/playlist?list=PL0zVEGEvSaeEd9hlmCXrk5yUyqUag-n84) — a série do MPJ começa justamente por higher-order functions, `map`, `filter` e `reduce`
+- [Functional-Light JS, cap. 9 — Operações em lista](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch9.md)

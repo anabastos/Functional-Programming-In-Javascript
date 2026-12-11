@@ -145,3 +145,9 @@ TODO:
 - [ ] Isolamento de funcionalidade para cada função
 - [ ] Use parametros para dados substituiveis ao invés de hardcoding
 - [ ] Testing
+
+## Pra ir além
+
+- [Pure JavaScript — Christian Johansen](https://vimeo.com/49384334)
+- [Master the JavaScript Interview: What is Functional Programming?](https://medium.com/javascript-scene/master-the-javascript-interview-what-is-functional-programming-7f218c68b3a0) — Eric Elliott
+- [Functional-Light JS, cap. 2 — A natureza das funções](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch2.md) e [cap. 5 — Reduzindo efeitos colaterais](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch5.md)
