@@ -197,3 +197,8 @@ console.log(novo.getIn(['tarefas', 0, 'feita']));   // true
 - **Estado imutável dá single source of truth**, histórico de graça e comparação por referência — a base de React e Redux.
 - **Tem custo** (cópia O(n), GC): em laços quentes e dados pesados, mute localmente, desde que nada escape da função.
 - **Immer** deixa você "mutar" um draft; **Immutable.js** traz estruturas persistentes rápidas, ao custo de não serem objetos comuns.
+
+## Pra ir além
+
+- [Anjana Vakil — Immutable data structures for functional JS](https://www.youtube.com/watch?v=Wo0qiGPSV-s) (JSConf EU 2017) — como funcionam as estruturas persistentes por trás do Immutable.js
+- [Functional-Light JS, cap. 6 — Imutabilidade de valores](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch6.md)

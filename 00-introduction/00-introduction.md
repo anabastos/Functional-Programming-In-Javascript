@@ -64,3 +64,10 @@ Uma das maiores vantagens são a sua mantenabilidade
 Neste livro, aprenderemos grande parte do necessário sobre a programação funcional com JavaScript, a emponderarmos aplicações web mediante o uso de "JavaScript Funcional", a desbloquear seus poderes secretos permitindo-nos escrever programas mais curtos e poderosos, mais rápidos, pois num piscar de olhos são transmitidos pela camada TCP devido ao ínfimo tamanho. Veremos a ideia central do paradigma funcional e como aplicá-lo com o auxílio do JavaScript, um passo-a-passo de problemas e precauções que podem surgir, e juntamente, a programação orientada a objetos que será o nosso auxílio - "auxílio do auxílio".
 
 Este exemplo não nos apresentou, mas nem de longe, o que a programação funcional com JavaScript tem a oferecer. Veremos exemplos ainda mais poderosos da abordagem funcional.
+
+## Pra ir além
+
+- [Functional-Light JavaScript em português](https://github.com/lambda-study-group/Functional-Light-JS) — tradução do livro do Kyle Simpson feita pelo λ study group; um ótimo companheiro deste livro
+- [Mostly Adequate Guide to Functional Programming](https://github.com/MostlyAdequate/mostly-adequate-guide) — o "Prof. Frisby", gratuito e com exercícios
+- [Anjana Vakil — Learning Functional Programming with JavaScript](https://www.youtube.com/watch?v=e-5obm1G_FY) (JSUnconf 2016), a introdução em vídeo mais gentil que existe
+- [awesome-functional-studies](https://github.com/lambda-study-group/awesome-functional-studies) — lista curada de cursos, livros e talks de FP, por linguagem

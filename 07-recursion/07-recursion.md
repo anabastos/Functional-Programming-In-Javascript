@@ -196,3 +196,9 @@ mesma, a função devolve uma função que um laço externo executa, mantendo a 
 - Estrutura recursiva (árvore, JSON, AST) → recursão. Lista plana ou profundidade variável →
   `reduce` ou laço.
 - Precisa de profundidade grande sem perder a elegância? Trampoline ou pilha explícita.
+
+## Pra ir além
+
+- [Functional-Light JS, cap. 8 — Recursão](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch8.md) — inclui trampolines e CPS
+- [Desafios do λ study group](https://github.com/lambda-study-group/desafios) — reverse number e teste de primalidade são ótimos pra treinar recursão, e dá pra comparar soluções em JS, Clojure, Elixir e Haskell
+- [Trilha funcional do HackerRank](https://github.com/lambda-study-group/hacker-rank) — resoluções do grupo em várias linguagens

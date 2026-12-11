@@ -80,3 +80,8 @@ Closures portanto são uma forma sucinta de modularizar sem a necessidade de cri
 Sendo assim, closures são mais do que criar funções dentro de outras funções. É uma tecnica usada para criar variaveis que são protegidas de mudanças externas, isoladas do resto da aplicação e com estado persistente.
 
 ## Lenses
+
+## Pra ir além
+
+- [Functional-Light JS, cap. 7 — Closure vs objeto](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch7.md) — a mesma discussão deste capítulo, mais a fundo
+- [Lambda Meetup](https://github.com/lambda-study-group/lambda-meetup) — a talk "Lentes: referências funcionais do zero" (Pedro Castilho, Setembro Funcional 2020) complementa a seção de lenses

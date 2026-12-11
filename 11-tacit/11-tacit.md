@@ -157,3 +157,8 @@ Sem pontos, não há valores intermediários nomeados para inspecionar: a stack 
 - Brilha em **pipelines e composição**, onde as etapas são funções prontas e nomes intermediários só criam ruído.
 - Atrapalha com **placeholders demais**, **`this`**, **aridade variável** (`map(parseInt)`), **ordem de argumentos trocada** ou quando o **debug** precisa de valores intermediários.
 - O critério não é "quanto point-free cabe", e sim "quanto o leitor precisa reconstruir de cabeça". Na dúvida, nomeie a etapa.
+
+## Pra ir além
+
+- [Thinking in Ramda: Pointfree Style](http://randycoulman.com/blog/2016/06/21/thinking-in-ramda-pointfree-style/)
+- [Functional-Light JS, cap. 3 — Lidando com entradas de funções](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch3.md) — a seção "No Points" discute quando point-free ajuda e quando atrapalha

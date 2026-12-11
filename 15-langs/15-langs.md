@@ -140,3 +140,9 @@ Duas perguntas decidem quase tudo: *quanto do ecossistema npm eu preciso?* e *qu
 - **Elm** é o mais seguro e o mais fechado; **PureScript**, o mais expressivo; **ClojureScript**, o mais dinâmico; **ReScript**, o mais equilibrado para React; **Scala.js**, o mais poderoso e o mais pesado.
 - **TypeScript** não é FP puro, mas é o caminho realista para a maioria dos projetos — e nada impede escrever estilo funcional nele.
 - Comece pelo custo de integração, não pelo brilho da linguagem. A linguagem que o time consegue manter vence a que tem o sistema de tipos mais bonito.
+
+## Pra ir além
+
+- [Lambda Meetup](https://github.com/lambda-study-group/lambda-meetup) — talks e workshops do grupo: Reagent (React + ClojureScript), Web Haskell com Yesod, ClojureScript fullstack
+- [A Trindade ReasonML, React e GraphQL](https://github.com/fakenickels/reweb-graphql-fullstack) — material do workshop do fakenickels no Lambda Meetup
+- [Exercism do λ study group](https://github.com/lambda-study-group/exercism) — exercícios resolvidos em Elm, Clojure, Haskell, OCaml, Scala e outras

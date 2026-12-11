@@ -177,3 +177,10 @@ totalEmEstoque([{ estoque: 2, preco: 10 }]); // 10
 * **curry** transforma N argumentos em N funções de um argumento e **uncurry** desfaz; **alt** fica com o primeiro resultado verdadeiro; **flip** inverte os dois primeiros argumentos; **tap** espia o fluxo sem alterá-lo.
 * **ap** (o **S** do SKI) combina dois resultados do mesmo valor, e `lift2` é a versão que você vai usar de fato.
 * Bibliotecas como Ramda são, em boa parte, esses combinadores com nomes bonitos. Ler `R.pipe(...)` é seguir o valor de cima pra baixo, sabendo que cada etapa recebe o anterior como último argumento.
+
+## Pra ir além
+
+- [Common combinators in JavaScript](https://gist.github.com/Avaq/1f0636ec5c8d6aed2e45) — tabela com nome, "pássaro" e implementação de cada combinador
+- [combinators-js](https://github.com/benji6/combinators-js) — os combinadores como biblioteca
+- [SKI combinator calculus](https://en.wikipedia.org/wiki/SKI_combinator_calculus) e [sistema B, C, K, W](https://en.wikipedia.org/wiki/B,_C,_K,_W_system) na Wikipédia
+- *To Mock a Mockingbird*, de Raymond Smullyan — o livro de quebra-cabeças lógicos que deu nome de pássaro aos combinadores

@@ -59,3 +59,9 @@ Isso acaba se tornando muito mais legivel visto que temos uma visão sequencial 
 ### Either
 
 ### Side Effects
+
+## Pra ir além
+
+- [Composing Software](https://medium.com/javascript-scene/composing-software-an-introduction-27b72500d6ea) — a série do Eric Elliott sobre composição
+- [Lazy, composable, and modular JavaScript](https://codewords.recurse.com/issues/four/lazy-composable-and-modular-javascript)
+- [Functional-Light JS, cap. 4 — Compondo funções](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch4.md)

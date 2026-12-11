@@ -196,3 +196,11 @@ Você já compõe funções desde o capítulo 8 e já usa `map` desde o capítul
 | Mônada | `.flatMap` / `then` | identidade + associatividade |
 
 O resto é matemática — bonita, mas não é código.
+
+## Pra ir além
+
+- [Category Theory for Programmers](https://bartoszmilewski.com/2014/10/28/category-theory-for-programmers-the-preface/) — o livro online do Bartosz Milewski, e as [aulas em vídeo](https://www.youtube.com/playlist?list=PLbgaMIhjbmEnaH_LTkxLI7FMa2HsnawM_)
+- [Functors, Applicatives, And Monads In Pictures](http://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.html)
+- [Don't fear the Monad — Brian Beckman](https://www.youtube.com/watch?v=ZhuHCtR3xq8)
+- [Fantasy Land](https://github.com/fantasyland/fantasy-land) — a especificação das estruturas algébricas em JS; [Crocks](https://github.com/evilsoft/crocks) e [Folktale](https://github.com/origamitower/folktale) a implementam
+- [Functional-Light JS, apêndice B — A humilde mônada](https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/apB.md)
