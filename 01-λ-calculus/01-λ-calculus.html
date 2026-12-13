@@ -433,8 +433,8 @@ Considere x + y, ela pode ser formalizada na notação matematica casualmente at
 <p><code>f(x) = x + y</code> ou
 <code>g(y) = x + y</code></p>
 <p>Em javascript:</p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> f =  x -&gt; x + y
-<span class="hljs-keyword">const</span> g = y -&gt; x + y
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">f</span> = x =&gt; x + y
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">g</span> = y =&gt; x + y
 </code></pre>
 <p>Exemplo:</p>
 <p><code>f(0): 0 + y</code>
@@ -466,7 +466,7 @@ calculo lambda recebe apenas um único parametro.</p>
           = a − b
 </code></pre>
 <p> Em javascript podemos representar a aplicação parcial de argumentos usando o curry da biblioteca <em>RamdaJS</em>, lembrando que vamos ver mais profundamente sobre currying e ramda com o passar do livro:</p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> h =  <span class="hljs-title function_">curry</span>((x, y) -&gt; x + y)
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> h =  <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">x, y</span>) =&gt;</span> x + y)
 <span class="hljs-title function_">h</span>(a)(b) <span class="hljs-comment">// a + b</span>
 </code></pre>
 <h3 id="exemplo">Exemplo</h3>
@@ -486,7 +486,7 @@ calculo lambda recebe apenas um único parametro.</p>
 No nosso exemplo, um booleano é uma função, mas como fariamos uma negação?</p>
 <p><code>NOT ≡ λx.xFT</code></p>
 <p>NOT é uma função que recebe um booleano e retorna a aplicação do booleano nos parametros F e T.</p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">not</span> = x =&gt; <span class="hljs-title function_">x</span>(F, T)
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">not</span> = x =&gt; <span class="hljs-title function_">x</span>(f, t)
 
 <span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(t))
 </code></pre>
@@ -644,29 +644,108 @@ um resultado. Podemos interpretar no javascript como a aplicação de um argumen
 passível de novas simplificações ou elaborações. Um termo Q que não possui nenhuma redução-β é chamado de forma normal-β. Sendo similar ao valor já avaliado de funções.
 Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos até retornarem um valor então diz-se que Q é uma formal normal-β de P.</p>
 <h3 id="fazendo-mais-churches-">Fazendo mais churches :)</h3>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">id</span> = x =&gt; x
+<p>Até aqui usamos o <code>curry</code> do Ramda para escrever funções de dois argumentos. Daqui pra frente vamos ser mais puristas: <strong>só funções de um argumento</strong>, exatamente como no cálculo lambda, e nomes em maiúsculas, como aparecem na literatura. Esse jeito de representar dados usando apenas funções se chama <strong>Church encoding</strong>, em homenagem a Alonzo Church.</p>
+<p>Todo o código desta seção está em <a href="church.js"><code>church.js</code></a>, com testes em <a href="church.test.js"><code>church.test.js</code></a>. Rode <code>npm test</code> na raiz do repositório para conferir que tudo funciona.</p>
+<h4 id="booleanos-de-novo">Booleanos, de novo</h4>
+<p>Os mesmos booleanos de antes, agora sem <code>curry</code>:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">TRUE</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> a
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">FALSE</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> b
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">IF</span> = cond =&gt; <span class="hljs-function"><span class="hljs-params">then</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">otherwise</span> =&gt;</span> <span class="hljs-title function_">cond</span>(then)(otherwise)
 
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">zero</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">one</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(x)
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">two</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(x))
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">three</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(x)))
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">four</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(<span class="hljs-title function_">f</span>(x))))
-<span class="hljs-keyword">const</span> four2 =&gt; <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">succ</span>(three)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">NOT</span> = p =&gt; <span class="hljs-title function_">p</span>(<span class="hljs-variable constant_">FALSE</span>)(<span class="hljs-variable constant_">TRUE</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">AND</span> = p =&gt; <span class="hljs-function"><span class="hljs-params">q</span> =&gt;</span> <span class="hljs-title function_">p</span>(q)(p)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">OR</span> = p =&gt; <span class="hljs-function"><span class="hljs-params">q</span> =&gt;</span> <span class="hljs-title function_">p</span>(p)(q)
 
-<span class="hljs-comment">// recursao =&gt; explicar bem pq eu apanhei p/ entender</span>
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">Y</span> = f =&gt; (<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">x</span>(x))(<span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">y</span>(y)(x)));
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">toBool</span> = p =&gt; <span class="hljs-title function_">p</span>(<span class="hljs-literal">true</span>)(<span class="hljs-literal">false</span>)
 
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">succ</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">n</span>(f)(x))
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">pred</span> = n =&gt; <span class="hljs-title function_">n</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">z</span> =&gt;</span> <span class="hljs-title function_">z</span>(<span class="hljs-title function_">succ</span>(<span class="hljs-title function_">p</span>(<span class="hljs-variable constant_">TRUE</span>)))(<span class="hljs-title function_">p</span>(<span class="hljs-variable constant_">TRUE</span>)))(<span class="hljs-function"><span class="hljs-params">z</span> =&gt;</span> <span class="hljs-title function_">z</span>(<span class="hljs-variable constant_">ZERO</span>)(<span class="hljs-variable constant_">ZERO</span>))(<span class="hljs-variable constant_">FALSE</span>)
-<span class="hljs-comment">// const succ_pair = p =&gt; pair(SECOND(p))(succ(SECOND(p)))</span>
-<span class="hljs-comment">// const pred = n =&gt; FIRST(n(succ_pair)(pair(ZERO)(ZERO)))</span>
-
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">add</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">m</span> =&gt;</span> <span class="hljs-title function_">m</span>(succ)(n)
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">sub</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">m</span> =&gt;</span> <span class="hljs-title function_">m</span>(pred)(n)
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">mult</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">m</span> =&gt;</span> <span class="hljs-title function_">m</span>(<span class="hljs-title function_">add</span>(n))(<span class="hljs-variable constant_">ZERO</span>)
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">exp</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">m</span> =&gt;</span> <span class="hljs-title function_">m</span>(n)
-<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FIVE</span> = <span class="hljs-title function_">add</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">THREE</span>)
+<span class="hljs-title function_">toBool</span>(<span class="hljs-title function_">AND</span>(<span class="hljs-variable constant_">TRUE</span>)(<span class="hljs-title function_">NOT</span>(<span class="hljs-variable constant_">FALSE</span>))) <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">IF</span>(<span class="hljs-title function_">OR</span>(<span class="hljs-variable constant_">FALSE</span>)(<span class="hljs-variable constant_">TRUE</span>))(<span class="hljs-string">'sim'</span>)(<span class="hljs-string">'não'</span>) <span class="hljs-comment">// 'sim'</span>
 </code></pre>
+<p>Repare que o <code>IF</code> nem precisava existir: o booleano <strong>já é</strong> a escolha entre dois caminhos. <code>IF</code> só deixa isso mais legível.</p>
+<h4 id="numerais-de-church">Numerais de Church</h4>
+<p>Se não temos números, como contamos? A ideia de Church é que o número <em>n</em> é <strong>"aplicar uma função <em>n</em> vezes"</strong>:</p>
+<p><code>0 ≡ λf.λx.x</code>
+<code>1 ≡ λf.λx.f x</code>
+<code>2 ≡ λf.λx.f (f x)</code></p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">ZERO</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">SUCC</span> = n =&gt; <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">n</span>(f)(x))
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ONE</span> = <span class="hljs-title function_">SUCC</span>(<span class="hljs-variable constant_">ZERO</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">TWO</span> = <span class="hljs-title function_">SUCC</span>(<span class="hljs-variable constant_">ONE</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">THREE</span> = <span class="hljs-title function_">SUCC</span>(<span class="hljs-variable constant_">TWO</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FOUR</span> = <span class="hljs-title function_">SUCC</span>(<span class="hljs-variable constant_">THREE</span>)
+</code></pre>
+<p>O sucessor <code>SUCC</code> recebe um número <code>n</code>, aplica <code>f</code> as <code>n</code> vezes e depois aplica <strong>mais uma</strong>. Para enxergar o resultado, basta escolher um <code>f</code> e um <code>x</code> de JavaScript: "somar 1", começando do 0.</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">toInt</span> = n =&gt; <span class="hljs-title function_">n</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x + <span class="hljs-number">1</span>)(<span class="hljs-number">0</span>)
+
+<span class="hljs-title function_">toInt</span>(<span class="hljs-variable constant_">THREE</span>) <span class="hljs-comment">// 3</span>
+</code></pre>
+<h4 id="aritmética">Aritmética</h4>
+<p>Com números sendo "repetições", as operações aparecem quase de graça:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">ADD</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">m</span>(f)(<span class="hljs-title function_">n</span>(f)(x)) <span class="hljs-comment">// aplica f n vezes, depois mais m vezes</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">MULT</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-title function_">m</span>(<span class="hljs-title function_">n</span>(f))           <span class="hljs-comment">// repete "aplicar f n vezes", m vezes</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">EXP</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-title function_">n</span>(m)                    <span class="hljs-comment">// aplica "multiplicar por m", n vezes</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FIVE</span> = <span class="hljs-title function_">ADD</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">THREE</span>)
+
+<span class="hljs-title function_">toInt</span>(<span class="hljs-variable constant_">FIVE</span>)             <span class="hljs-comment">// 5</span>
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">MULT</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>))  <span class="hljs-comment">// 8</span>
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">EXP</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">THREE</span>))  <span class="hljs-comment">// 8</span>
+</code></pre>
+<h4 id="pares-e-o-predecessor">Pares e o predecessor</h4>
+<p>Somar é fácil, mas <strong>subtrair</strong> é surpreendentemente difícil: um numeral só sabe aplicar <code>f</code> mais vezes, nunca "desaplicar". O próprio Church levou um tempo nesse problema, e quem resolveu foi seu aluno Stephen Kleene, no dentista, segundo a lenda.</p>
+<p>O truque é usar um <strong>par</strong> como memória. Primeiro, pares também são funções:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">PAIR</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-title function_">f</span>(a)(b)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">FIRST</span> = p =&gt; <span class="hljs-title function_">p</span>(<span class="hljs-variable constant_">TRUE</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">SECOND</span> = p =&gt; <span class="hljs-title function_">p</span>(<span class="hljs-variable constant_">FALSE</span>)
+</code></pre>
+<p>Agora, começamos com o par <code>(0, 0)</code> e aplicamos <em>n</em> vezes um passo que transforma <code>(a, b)</code> em <code>(b, b + 1)</code>. Depois de <em>n</em> passos o par vale <code>(n - 1, n)</code>, e o primeiro elemento é o predecessor:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">SHIFT</span> = p =&gt; <span class="hljs-title function_">PAIR</span>(<span class="hljs-title function_">SECOND</span>(p))(<span class="hljs-title function_">SUCC</span>(<span class="hljs-title function_">SECOND</span>(p)))
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">PRED</span> = n =&gt; <span class="hljs-title function_">FIRST</span>(<span class="hljs-title function_">n</span>(<span class="hljs-variable constant_">SHIFT</span>)(<span class="hljs-title function_">PAIR</span>(<span class="hljs-variable constant_">ZERO</span>)(<span class="hljs-variable constant_">ZERO</span>)))
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">SUB</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-title function_">n</span>(<span class="hljs-variable constant_">PRED</span>)(m) <span class="hljs-comment">// aplica PRED em m, n vezes</span>
+
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">PRED</span>(<span class="hljs-variable constant_">FIVE</span>))        <span class="hljs-comment">// 4</span>
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">SUB</span>(<span class="hljs-variable constant_">FIVE</span>)(<span class="hljs-variable constant_">TWO</span>))    <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">SUB</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FIVE</span>))    <span class="hljs-comment">// 0: não existem negativos, a subtração para no zero</span>
+</code></pre>
+<h4 id="comparações">Comparações</h4>
+<p>Com subtração "travada no zero", comparar vira perguntar se sobrou alguma coisa:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">IS_ZERO</span> = n =&gt; <span class="hljs-title function_">n</span>(<span class="hljs-function"><span class="hljs-params">_</span> =&gt;</span> <span class="hljs-variable constant_">FALSE</span>)(<span class="hljs-variable constant_">TRUE</span>) <span class="hljs-comment">// qualquer aplicação de f vira FALSE</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">LEQ</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-title function_">IS_ZERO</span>(<span class="hljs-title function_">SUB</span>(m)(n)) <span class="hljs-comment">// m &lt;= n se m - n == 0</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">EQ</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-title function_">AND</span>(<span class="hljs-title function_">LEQ</span>(m)(n))(<span class="hljs-title function_">LEQ</span>(n)(m))
+
+<span class="hljs-title function_">toBool</span>(<span class="hljs-title function_">LEQ</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>)) <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">toBool</span>(<span class="hljs-title function_">EQ</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>))  <span class="hljs-comment">// false</span>
+</code></pre>
+<h4 id="recursão-sem-nome-o-combinador-y">Recursão sem nome: o combinador Y</h4>
+<p>Falta uma peça: no cálculo lambda as funções não têm nome, então uma função não pode chamar a si mesma. A saída é o <strong>combinador de ponto fixo Y</strong>, que "entrega" a função para ela mesma:</p>
+<p><code>Y ≡ λf.(λx.f (x x)) (λx.f (x x))</code></p>
+<p>Só que o Y de livro, traduzido direto, trava o JavaScript: como a linguagem avalia os argumentos <strong>antes</strong> de chamar a função, <code>x(x)</code> tenta se expandir para sempre e estoura a pilha. A versão que funciona em linguagens estritas é o <strong>combinador Z</strong>, que adia a auto-aplicação embrulhando-a numa função <code>v =&gt; ...(v)</code>:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">Z</span> = f =&gt; (<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-title function_">x</span>(x)(v)))(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-title function_">x</span>(x)(v)))
+</code></pre>
+<p>Pelo mesmo motivo, os ramos de um "if" recursivo precisam ser preguiçosos. Senão o ramo recursivo é avaliado mesmo quando a resposta já é o caso base. Embrulhamos cada ramo numa função sem argumentos (um <em>thunk</em>) e só chamamos a escolhida, com o <code>()</code> do final:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FACT</span> = <span class="hljs-title function_">Z</span>(<span class="hljs-function"><span class="hljs-params">fact</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span>
+  <span class="hljs-title function_">IS_ZERO</span>(n)
+    (<span class="hljs-function">() =&gt;</span> <span class="hljs-variable constant_">ONE</span>)
+    (<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">MULT</span>(n)(<span class="hljs-title function_">fact</span>(<span class="hljs-title function_">PRED</span>(n))))
+  ()
+)
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">FIB</span> = <span class="hljs-title function_">Z</span>(<span class="hljs-function"><span class="hljs-params">fib</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span>
+  <span class="hljs-title function_">LEQ</span>(n)(<span class="hljs-variable constant_">ONE</span>)
+    (<span class="hljs-function">() =&gt;</span> n)
+    (<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">ADD</span>(<span class="hljs-title function_">fib</span>(<span class="hljs-title function_">PRED</span>(n)))(<span class="hljs-title function_">fib</span>(<span class="hljs-title function_">PRED</span>(<span class="hljs-title function_">PRED</span>(n)))))
+  ()
+)
+
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">FACT</span>(<span class="hljs-variable constant_">FOUR</span>))          <span class="hljs-comment">// 24</span>
+<span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">FIB</span>(<span class="hljs-title function_">MULT</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FIVE</span>))) <span class="hljs-comment">// 55</span>
+</code></pre>
+<p>Pronto: booleanos, números, aritmética, comparação e recursão, sem usar <strong>nada</strong> além de funções de um argumento. É isso que significa dizer que o cálculo lambda é Turing-completo. O <a href="../12-combinators/12-combinators.html">capítulo de Combinators</a> volta a essas funções-sem-nome com um olhar mais prático.</p>
+<blockquote>
+<p>Esta seção nasceu do gist <a href="https://gist.github.com/anabastos/a79a860f39bd4d884e3dd036f1445259" target="_blank">meus churchezinhos</a>.</p>
+</blockquote>
 <p>TODO:</p>
 <ul>
 <li><input disabled="" type="checkbox"> História</li>
@@ -725,7 +804,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-11T21:25:20.969Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-11T21:25:32.195Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-13T22:07:16.914Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-13T22:08:14.789Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         

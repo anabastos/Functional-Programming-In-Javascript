@@ -198,3 +198,8 @@ Arquitetura, em escala maior, é isso: funções puras no centro, dependências 
 - Efeitos como dados (`OrderPlaced`, `CardCharged`) dão replay, auditoria e testes triviais.
 - Erros como `Result`/`Maybe` mantêm o fluxo explícito; `try/catch` só para o excepcional.
 - Testar fácil não é o objetivo — é o sintoma de que o desenho está certo.
+
+## Pra ir além
+
+- [Solid is FP](https://gist.github.com/anabastos/d32741ed49305169a73ee85792ebdc03), de Luiz Stangarlin — passa pelos cinco princípios SOLID com um exemplo em C# e outro em F# para cada um, e argumenta que FP cumpre SOLID de forma mais natural que OO com classes. Combina com a seção "Design patterns que sobrevivem"
+- [Functional Core, Imperative Shell](https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell) — o screencast do Gary Bernhardt que deu nome ao padrão "núcleo puro, casca imperativa"

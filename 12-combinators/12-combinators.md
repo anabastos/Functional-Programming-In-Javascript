@@ -169,6 +169,50 @@ totalEmEstoque([{ estoque: 2, preco: 10 }]); // 10
 
 `R.filter(pred)` devolve `lista => listaFiltrada`, uma função esperando a lista — é ela que o `pipe` acumula. `R.prop('preco')` já é uma função de objeto, então entra direto no `map`, sem `p => p.preco`. E `R.add` é curried e binário, então serve de reducer: recebe `(acc, x)` e soma. O dado aparece uma única vez, no final. Se um pipe ficar difícil de ler, o problema quase nunca é o pipe — é alguma etapa que deveria ter nome próprio.
 
+## O aviário: combinadores com nome de pássaro
+
+No livro *To Mock a Mockingbird*, o lógico Raymond Smullyan apresentou os combinadores como pássaros de uma floresta encantada: você "chama" um pássaro com o nome de outro e ele responde com um terceiro. Os nomes pegaram, e hoje aparecem em bibliotecas e palestras. Vale conhecer o aviário básico, porque quase toda função utilitária que você usa no dia a dia é um deles disfarçado.
+
+| Letra | Pássaro | Lambda | JavaScript | No Ramda |
+|---|---|---|---|---|
+| I | Idiot (identidade) | `λx.x` | `x => x` | `identity` |
+| K | Kestrel | `λxy.x` | `x => y => x` | `always` |
+| KI | Kite | `λxy.y` | `x => y => y` | — |
+| B | Bluebird | `λfgx.f(gx)` | `f => g => x => f(g(x))` | `compose` (com duas funções) |
+| C | Cardinal | `λfxy.fyx` | `f => x => y => f(y)(x)` | `flip` |
+| T | Thrush | `λxf.fx` | `x => f => f(x)` | `applyTo` |
+| W | Warbler | `λfx.fxx` | `f => x => f(x)(x)` | `chain(f, identity)` |
+| M | Mockingbird | `λf.ff` | `f => f(f)` | — |
+| S | Starling | `λfgx.fx(gx)` | `f => g => x => f(x)(g(x))` | `ap(f, g)` |
+| V | Vireo | `λxyf.fxy` | `x => y => f => f(x)(y)` | — |
+| B1 | Blackbird | `λfgxy.f(gxy)` | `f => g => x => y => f(g(x)(y))` | `compose(f, g)` com `g` binária |
+| Φ | Phoenix | `λfghx.f(gx)(hx)` | `f => g => h => x => f(g(x))(h(x))` | `converge(f, [g, h])` |
+| Ψ | Psi | `λfgxy.f(gx)(gy)` | `f => g => x => y => f(g(x))(g(y))` | `useWith(f, [g, g])` |
+
+Alguns já são velhos conhecidos de outros capítulos. **Kestrel** e **Kite** são exatamente o `TRUE` e o `FALSE` do [capítulo de cálculo lambda](../01-λ-calculus/01-λ-calculus.md#fazendo-mais-churches-), e o **Vireo** é o `PAIR` de lá: um par que guarda dois valores e espera uma função pra entregá-los. O **Mockingbird** aplica uma função a ela mesma e é a semente do combinador **Y**, o "Why bird", que dá recursão a funções sem nome. A versão que funciona em JavaScript (o Z) está no mesmo capítulo.
+
+Dois pássaros merecem destaque porque resolvem problemas que aparecem toda hora.
+
+O **Phoenix** (Φ, `converge` no Ramda) calcula duas coisas a partir do mesmo valor e junta os resultados. A média é o exemplo clássico: soma dividida pelo tamanho.
+
+```js
+const media = R.converge(R.divide, [R.sum, R.length]);
+media([1, 2, 3, 4]); // 2.5
+```
+
+O **Psi** (Ψ, `useWith` no Ramda, `on` em Haskell) aplica a mesma transformação nos dois argumentos antes de combiná-los. É o "compare por":
+
+```js
+const Psi = f => g => x => y => f(g(x))(g(y));
+const mesmaIdade = Psi(a => b => a === b)(pessoa => pessoa.idade);
+
+mesmaIdade({ nome: 'Ana', idade: 30 })({ nome: 'Bia', idade: 30 }); // true
+```
+
+E o **Warbler** (W) usa o mesmo argumento duas vezes, o que transforma uma função binária numa unária: `W(a => b => a + b)(5)` dá `10`, e `W(a => b => a * b)` é o quadrado.
+
+> A tabela completa, com uns 45 pássaros, está no gist [combinators.js](https://gist.github.com/anabastos/6671c4221018e1ffcef8953f426d169d).
+
 ## Resumo
 
 * Combinador é uma função fechada, sem variáveis livres: só combina os argumentos que recebe.
@@ -176,6 +220,7 @@ totalEmEstoque([{ estoque: 2, preco: 10 }]); // 10
 * **B** é a composição; `compose` e `pipe` são a mesma ideia, mudando só a ordem de leitura.
 * **curry** transforma N argumentos em N funções de um argumento e **uncurry** desfaz; **alt** fica com o primeiro resultado verdadeiro; **flip** inverte os dois primeiros argumentos; **tap** espia o fluxo sem alterá-lo.
 * **ap** (o **S** do SKI) combina dois resultados do mesmo valor, e `lift2` é a versão que você vai usar de fato.
+* Os combinadores têm nomes de pássaro (Kestrel, Bluebird, Cardinal, Starling…). **Phoenix** (`converge`) junta dois cálculos sobre o mesmo valor e **Psi** (`useWith`) compara dois valores pela mesma chave.
 * Bibliotecas como Ramda são, em boa parte, esses combinadores com nomes bonitos. Ler `R.pipe(...)` é seguir o valor de cima pra baixo, sabendo que cada etapa recebe o anterior como último argumento.
 
 ## Pra ir além

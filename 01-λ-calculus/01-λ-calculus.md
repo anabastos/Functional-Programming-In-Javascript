@@ -46,8 +46,8 @@ Considere x + y, ela pode ser formalizada na notação matematica casualmente at
 Em javascript:
 
 ```javascript
-const f =  x -> x + y
-const g = y -> x + y
+const f = x => x + y
+const g = y => x + y
 ```
 
 Exemplo:
@@ -102,7 +102,7 @@ E aplicando o par "a" e "b" temos:
 
  Em javascript podemos representar a aplicação parcial de argumentos usando o curry da biblioteca *RamdaJS*, lembrando que vamos ver mais profundamente sobre currying e ramda com o passar do livro:
 ```javascript
-const h =  curry((x, y) -> x + y)
+const h =  curry((x, y) => x + y)
 h(a)(b) // a + b
 ```
 
@@ -135,7 +135,7 @@ No nosso exemplo, um booleano é uma função, mas como fariamos uma negação?
 NOT é uma função que recebe um booleano e retorna a aplicação do booleano nos parametros F e T.
 
 ```javascript
-const not = x => x(F, T)
+const not = x => x(f, t)
 
 display(not(t))
 ```
@@ -345,31 +345,147 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 
 ### Fazendo mais churches :)
 
-``` javascript
-const id = x => x
+Até aqui usamos o `curry` do Ramda para escrever funções de dois argumentos. Daqui pra frente vamos ser mais puristas: **só funções de um argumento**, exatamente como no cálculo lambda, e nomes em maiúsculas, como aparecem na literatura. Esse jeito de representar dados usando apenas funções se chama **Church encoding**, em homenagem a Alonzo Church.
 
-const zero = f => x => x
-const one = f => x => f(x)
-const two = f => x => f(f(x))
-const three = f => x => f(f(f(x)))
-const four = f => x => f(f(f(f(x))))
-const four2 => f => x => succ(three)
+Todo o código desta seção está em [`church.js`](church.js), com testes em [`church.test.js`](church.test.js). Rode `npm test` na raiz do repositório para conferir que tudo funciona.
 
-// recursao => explicar bem pq eu apanhei p/ entender
-const Y = f => (x => x(x))(y => f(x => y(y)(x)));
+#### Booleanos, de novo
 
-const succ = n => f => x => f(n(f)(x))
-const pred = n => n(p => z => z(succ(p(TRUE)))(p(TRUE)))(z => z(ZERO)(ZERO))(FALSE)
-// const succ_pair = p => pair(SECOND(p))(succ(SECOND(p)))
-// const pred = n => FIRST(n(succ_pair)(pair(ZERO)(ZERO)))
+Os mesmos booleanos de antes, agora sem `curry`:
 
-const add = n => m => m(succ)(n)
-const sub = n => m => m(pred)(n)
-const mult = n => m => m(add(n))(ZERO)
-const exp = n => m => m(n)
-const FIVE = add(TWO)(THREE)
+```javascript
+const TRUE = a => b => a
+const FALSE = a => b => b
+const IF = cond => then => otherwise => cond(then)(otherwise)
 
+const NOT = p => p(FALSE)(TRUE)
+const AND = p => q => p(q)(p)
+const OR = p => q => p(p)(q)
+
+const toBool = p => p(true)(false)
+
+toBool(AND(TRUE)(NOT(FALSE))) // true
+IF(OR(FALSE)(TRUE))('sim')('não') // 'sim'
 ```
+
+Repare que o `IF` nem precisava existir: o booleano **já é** a escolha entre dois caminhos. `IF` só deixa isso mais legível.
+
+#### Numerais de Church
+
+Se não temos números, como contamos? A ideia de Church é que o número *n* é **"aplicar uma função *n* vezes"**:
+
+`0 ≡ λf.λx.x`
+`1 ≡ λf.λx.f x`
+`2 ≡ λf.λx.f (f x)`
+
+```javascript
+const ZERO = f => x => x
+const SUCC = n => f => x => f(n(f)(x))
+
+const ONE = SUCC(ZERO)
+const TWO = SUCC(ONE)
+const THREE = SUCC(TWO)
+const FOUR = SUCC(THREE)
+```
+
+O sucessor `SUCC` recebe um número `n`, aplica `f` as `n` vezes e depois aplica **mais uma**. Para enxergar o resultado, basta escolher um `f` e um `x` de JavaScript: "somar 1", começando do 0.
+
+```javascript
+const toInt = n => n(x => x + 1)(0)
+
+toInt(THREE) // 3
+```
+
+#### Aritmética
+
+Com números sendo "repetições", as operações aparecem quase de graça:
+
+```javascript
+const ADD = m => n => f => x => m(f)(n(f)(x)) // aplica f n vezes, depois mais m vezes
+const MULT = m => n => f => m(n(f))           // repete "aplicar f n vezes", m vezes
+const EXP = m => n => n(m)                    // aplica "multiplicar por m", n vezes
+
+const FIVE = ADD(TWO)(THREE)
+
+toInt(FIVE)             // 5
+toInt(MULT(TWO)(FOUR))  // 8
+toInt(EXP(TWO)(THREE))  // 8
+```
+
+#### Pares e o predecessor
+
+Somar é fácil, mas **subtrair** é surpreendentemente difícil: um numeral só sabe aplicar `f` mais vezes, nunca "desaplicar". O próprio Church levou um tempo nesse problema, e quem resolveu foi seu aluno Stephen Kleene, no dentista, segundo a lenda.
+
+O truque é usar um **par** como memória. Primeiro, pares também são funções:
+
+```javascript
+const PAIR = a => b => f => f(a)(b)
+const FIRST = p => p(TRUE)
+const SECOND = p => p(FALSE)
+```
+
+Agora, começamos com o par `(0, 0)` e aplicamos *n* vezes um passo que transforma `(a, b)` em `(b, b + 1)`. Depois de *n* passos o par vale `(n - 1, n)`, e o primeiro elemento é o predecessor:
+
+```javascript
+const SHIFT = p => PAIR(SECOND(p))(SUCC(SECOND(p)))
+const PRED = n => FIRST(n(SHIFT)(PAIR(ZERO)(ZERO)))
+
+const SUB = m => n => n(PRED)(m) // aplica PRED em m, n vezes
+
+toInt(PRED(FIVE))        // 4
+toInt(SUB(FIVE)(TWO))    // 3
+toInt(SUB(TWO)(FIVE))    // 0: não existem negativos, a subtração para no zero
+```
+
+#### Comparações
+
+Com subtração "travada no zero", comparar vira perguntar se sobrou alguma coisa:
+
+```javascript
+const IS_ZERO = n => n(_ => FALSE)(TRUE) // qualquer aplicação de f vira FALSE
+const LEQ = m => n => IS_ZERO(SUB(m)(n)) // m <= n se m - n == 0
+const EQ = m => n => AND(LEQ(m)(n))(LEQ(n)(m))
+
+toBool(LEQ(TWO)(FOUR)) // true
+toBool(EQ(TWO)(FOUR))  // false
+```
+
+#### Recursão sem nome: o combinador Y
+
+Falta uma peça: no cálculo lambda as funções não têm nome, então uma função não pode chamar a si mesma. A saída é o **combinador de ponto fixo Y**, que "entrega" a função para ela mesma:
+
+`Y ≡ λf.(λx.f (x x)) (λx.f (x x))`
+
+Só que o Y de livro, traduzido direto, trava o JavaScript: como a linguagem avalia os argumentos **antes** de chamar a função, `x(x)` tenta se expandir para sempre e estoura a pilha. A versão que funciona em linguagens estritas é o **combinador Z**, que adia a auto-aplicação embrulhando-a numa função `v => ...(v)`:
+
+```javascript
+const Z = f => (x => f(v => x(x)(v)))(x => f(v => x(x)(v)))
+```
+
+Pelo mesmo motivo, os ramos de um "if" recursivo precisam ser preguiçosos. Senão o ramo recursivo é avaliado mesmo quando a resposta já é o caso base. Embrulhamos cada ramo numa função sem argumentos (um *thunk*) e só chamamos a escolhida, com o `()` do final:
+
+```javascript
+const FACT = Z(fact => n =>
+  IS_ZERO(n)
+    (() => ONE)
+    (() => MULT(n)(fact(PRED(n))))
+  ()
+)
+
+const FIB = Z(fib => n =>
+  LEQ(n)(ONE)
+    (() => n)
+    (() => ADD(fib(PRED(n)))(fib(PRED(PRED(n)))))
+  ()
+)
+
+toInt(FACT(FOUR))          // 24
+toInt(FIB(MULT(TWO)(FIVE))) // 55
+```
+
+Pronto: booleanos, números, aritmética, comparação e recursão, sem usar **nada** além de funções de um argumento. É isso que significa dizer que o cálculo lambda é Turing-completo. O [capítulo de Combinators](../12-combinators/12-combinators.md) volta a essas funções-sem-nome com um olhar mais prático.
+
+> Esta seção nasceu do gist [meus churchezinhos](https://gist.github.com/anabastos/a79a860f39bd4d884e3dd036f1445259).
 
 TODO:
 - [ ] História
