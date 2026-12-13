@@ -539,6 +539,126 @@
 <span class="hljs-title function_">totalEmEstoque</span>([{ <span class="hljs-attr">estoque</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">preco</span>: <span class="hljs-number">10</span> }]); <span class="hljs-comment">// 10</span>
 </code></pre>
 <p><code>R.filter(pred)</code> devolve <code>lista =&gt; listaFiltrada</code>, uma função esperando a lista — é ela que o <code>pipe</code> acumula. <code>R.prop('preco')</code> já é uma função de objeto, então entra direto no <code>map</code>, sem <code>p =&gt; p.preco</code>. E <code>R.add</code> é curried e binário, então serve de reducer: recebe <code>(acc, x)</code> e soma. O dado aparece uma única vez, no final. Se um pipe ficar difícil de ler, o problema quase nunca é o pipe — é alguma etapa que deveria ter nome próprio.</p>
+<h2 id="o-aviário-combinadores-com-nome-de-pássaro">O aviário: combinadores com nome de pássaro</h2>
+<p>No livro <em>To Mock a Mockingbird</em>, o lógico Raymond Smullyan apresentou os combinadores como pássaros de uma floresta encantada: você "chama" um pássaro com o nome de outro e ele responde com um terceiro. Os nomes pegaram, e hoje aparecem em bibliotecas e palestras. Vale conhecer o aviário básico, porque quase toda função utilitária que você usa no dia a dia é um deles disfarçado.</p>
+<table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Pássaro</th>
+<th>Lambda</th>
+<th>JavaScript</th>
+<th>No Ramda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I</td>
+<td>Idiot (identidade)</td>
+<td><code>λx.x</code></td>
+<td><code>x =&gt; x</code></td>
+<td><code>identity</code></td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kestrel</td>
+<td><code>λxy.x</code></td>
+<td><code>x =&gt; y =&gt; x</code></td>
+<td><code>always</code></td>
+</tr>
+<tr>
+<td>KI</td>
+<td>Kite</td>
+<td><code>λxy.y</code></td>
+<td><code>x =&gt; y =&gt; y</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Bluebird</td>
+<td><code>λfgx.f(gx)</code></td>
+<td><code>f =&gt; g =&gt; x =&gt; f(g(x))</code></td>
+<td><code>compose</code> (com duas funções)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cardinal</td>
+<td><code>λfxy.fyx</code></td>
+<td><code>f =&gt; x =&gt; y =&gt; f(y)(x)</code></td>
+<td><code>flip</code></td>
+</tr>
+<tr>
+<td>T</td>
+<td>Thrush</td>
+<td><code>λxf.fx</code></td>
+<td><code>x =&gt; f =&gt; f(x)</code></td>
+<td><code>applyTo</code></td>
+</tr>
+<tr>
+<td>W</td>
+<td>Warbler</td>
+<td><code>λfx.fxx</code></td>
+<td><code>f =&gt; x =&gt; f(x)(x)</code></td>
+<td><code>chain(f, identity)</code></td>
+</tr>
+<tr>
+<td>M</td>
+<td>Mockingbird</td>
+<td><code>λf.ff</code></td>
+<td><code>f =&gt; f(f)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Starling</td>
+<td><code>λfgx.fx(gx)</code></td>
+<td><code>f =&gt; g =&gt; x =&gt; f(x)(g(x))</code></td>
+<td><code>ap(f, g)</code></td>
+</tr>
+<tr>
+<td>V</td>
+<td>Vireo</td>
+<td><code>λxyf.fxy</code></td>
+<td><code>x =&gt; y =&gt; f =&gt; f(x)(y)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Blackbird</td>
+<td><code>λfgxy.f(gxy)</code></td>
+<td><code>f =&gt; g =&gt; x =&gt; y =&gt; f(g(x)(y))</code></td>
+<td><code>compose(f, g)</code> com <code>g</code> binária</td>
+</tr>
+<tr>
+<td>Φ</td>
+<td>Phoenix</td>
+<td><code>λfghx.f(gx)(hx)</code></td>
+<td><code>f =&gt; g =&gt; h =&gt; x =&gt; f(g(x))(h(x))</code></td>
+<td><code>converge(f, [g, h])</code></td>
+</tr>
+<tr>
+<td>Ψ</td>
+<td>Psi</td>
+<td><code>λfgxy.f(gx)(gy)</code></td>
+<td><code>f =&gt; g =&gt; x =&gt; y =&gt; f(g(x))(g(y))</code></td>
+<td><code>useWith(f, [g, g])</code></td>
+</tr>
+</tbody></table>
+<p>Alguns já são velhos conhecidos de outros capítulos. <strong>Kestrel</strong> e <strong>Kite</strong> são exatamente o <code>TRUE</code> e o <code>FALSE</code> do <a href="../01-%CE%BB-calculus/01-%CE%BB-calculus.html#fazendo-mais-churches-">capítulo de cálculo lambda</a>, e o <strong>Vireo</strong> é o <code>PAIR</code> de lá: um par que guarda dois valores e espera uma função pra entregá-los. O <strong>Mockingbird</strong> aplica uma função a ela mesma e é a semente do combinador <strong>Y</strong>, o "Why bird", que dá recursão a funções sem nome. A versão que funciona em JavaScript (o Z) está no mesmo capítulo.</p>
+<p>Dois pássaros merecem destaque porque resolvem problemas que aparecem toda hora.</p>
+<p>O <strong>Phoenix</strong> (Φ, <code>converge</code> no Ramda) calcula duas coisas a partir do mesmo valor e junta os resultados. A média é o exemplo clássico: soma dividida pelo tamanho.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> media = R.<span class="hljs-title function_">converge</span>(R.<span class="hljs-property">divide</span>, [R.<span class="hljs-property">sum</span>, R.<span class="hljs-property">length</span>]);
+<span class="hljs-title function_">media</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>]); <span class="hljs-comment">// 2.5</span>
+</code></pre>
+<p>O <strong>Psi</strong> (Ψ, <code>useWith</code> no Ramda, <code>on</code> em Haskell) aplica a mesma transformação nos dois argumentos antes de combiná-los. É o "compare por":</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">Psi</span> = f =&gt; <span class="hljs-function"><span class="hljs-params">g</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-title function_">g</span>(x))(<span class="hljs-title function_">g</span>(y));
+<span class="hljs-keyword">const</span> mesmaIdade = <span class="hljs-title class_">Psi</span>(<span class="hljs-function"><span class="hljs-params">a</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> a === b)(<span class="hljs-function"><span class="hljs-params">pessoa</span> =&gt;</span> pessoa.<span class="hljs-property">idade</span>);
+
+<span class="hljs-title function_">mesmaIdade</span>({ <span class="hljs-attr">nome</span>: <span class="hljs-string">'Ana'</span>, <span class="hljs-attr">idade</span>: <span class="hljs-number">30</span> })({ <span class="hljs-attr">nome</span>: <span class="hljs-string">'Bia'</span>, <span class="hljs-attr">idade</span>: <span class="hljs-number">30</span> }); <span class="hljs-comment">// true</span>
+</code></pre>
+<p>E o <strong>Warbler</strong> (W) usa o mesmo argumento duas vezes, o que transforma uma função binária numa unária: <code>W(a =&gt; b =&gt; a + b)(5)</code> dá <code>10</code>, e <code>W(a =&gt; b =&gt; a * b)</code> é o quadrado.</p>
+<blockquote>
+<p>A tabela completa, com uns 45 pássaros, está no gist <a href="https://gist.github.com/anabastos/6671c4221018e1ffcef8953f426d169d" target="_blank">combinators.js</a>.</p>
+</blockquote>
 <h2 id="resumo">Resumo</h2>
 <ul>
 <li>Combinador é uma função fechada, sem variáveis livres: só combina os argumentos que recebe.</li>
@@ -546,6 +666,7 @@
 <li><strong>B</strong> é a composição; <code>compose</code> e <code>pipe</code> são a mesma ideia, mudando só a ordem de leitura.</li>
 <li><strong>curry</strong> transforma N argumentos em N funções de um argumento e <strong>uncurry</strong> desfaz; <strong>alt</strong> fica com o primeiro resultado verdadeiro; <strong>flip</strong> inverte os dois primeiros argumentos; <strong>tap</strong> espia o fluxo sem alterá-lo.</li>
 <li><strong>ap</strong> (o <strong>S</strong> do SKI) combina dois resultados do mesmo valor, e <code>lift2</code> é a versão que você vai usar de fato.</li>
+<li>Os combinadores têm nomes de pássaro (Kestrel, Bluebird, Cardinal, Starling…). <strong>Phoenix</strong> (<code>converge</code>) junta dois cálculos sobre o mesmo valor e <strong>Psi</strong> (<code>useWith</code>) compara dois valores pela mesma chave.</li>
 <li>Bibliotecas como Ramda são, em boa parte, esses combinadores com nomes bonitos. Ler <code>R.pipe(...)</code> é seguir o valor de cima pra baixo, sabendo que cada etapa recebe o anterior como último argumento.</li>
 </ul>
 <h2 id="pra-ir-além">Pra ir além</h2>
@@ -596,7 +717,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Combinators","level":"3.5","depth":1,"next":{"title":"Módulos, async, contratos e erros","level":"4.1","depth":1,"path":"09-modules-and-async/09-modules-and-async.md","ref":"09-modules-and-async/09-modules-and-async.md","articles":[]},"previous":{"title":"Programação tácita (point-free)","level":"3.4","depth":1,"path":"11-tacit/11-tacit.md","ref":"11-tacit/11-tacit.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"12-combinators/12-combinators.md","mtime":"2026-12-11T21:25:20.971Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-11T21:25:32.195Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Combinators","level":"3.5","depth":1,"next":{"title":"Módulos, async, contratos e erros","level":"4.1","depth":1,"path":"09-modules-and-async/09-modules-and-async.md","ref":"09-modules-and-async/09-modules-and-async.md","articles":[]},"previous":{"title":"Programação tácita (point-free)","level":"3.4","depth":1,"path":"11-tacit/11-tacit.md","ref":"11-tacit/11-tacit.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"12-combinators/12-combinators.md","mtime":"2026-12-13T22:08:02.594Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-13T22:08:14.789Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
