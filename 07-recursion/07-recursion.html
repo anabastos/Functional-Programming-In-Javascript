@@ -401,6 +401,10 @@ que o problema fique pequeno o bastante para ser respondido sem recursão.</p>
 variáveis mutáveis, a única forma de fazer algo <em>n</em> vezes é descrever o caso <em>n</em> em termos do
 caso <em>n - 1</em>. É o irmão da indução matemática: provamos o caso base e, assumindo o caso
 <code>n - 1</code>, provamos o caso <code>n</code>.</p>
+<blockquote>
+<p>Parte deste capítulo (tipos de recursão, pilha, TCO e recursão assíncrona) vem do artigo
+<a href="https://blog.anabastos.me/manual-da-recursao-javascript-and-tail-call-optimization" target="_blank">Manual da Recursão JavaScript &amp; Tail Call Optimization</a>.</p>
+</blockquote>
 <h2 id="caso-base-e-passo-recursivo">Caso base e passo recursivo</h2>
 <p>Toda função recursiva que termina tem duas partes:</p>
 <ol>
@@ -419,6 +423,39 @@ basta, não precisamos de <code>return</code> espalhado.</p>
 </code></pre>
 <p>Regra prática: <strong>cada chamada precisa diminuir a distância até o caso base</strong>. Se o argumento
 não encolhe, a recursão é um laço infinito que consome pilha em vez de tempo de CPU.</p>
+<h2 id="tipos-de-recursão">Tipos de recursão</h2>
+<ul>
+<li><p><strong>Direta:</strong> a função chama a si mesma, como o <code>fatorial</code> acima.</p>
+</li>
+<li><p><strong>Indireta (ou mútua):</strong> a função chama outra, que eventualmente chama a primeira de volta.
+Pode ser um par, como <code>isEven</code> e <code>isOdd</code> (veja <a href="#recurs%C3%A3o-m%C3%BAtua">Recursão mútua</a>), ou um
+ciclo maior:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">A</span> = n =&gt; n &lt;= <span class="hljs-number">0</span> ? <span class="hljs-string">'fim'</span> : <span class="hljs-title function_">B</span>(n - <span class="hljs-number">1</span>);
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">B</span> = n =&gt; <span class="hljs-title function_">C</span>(n);
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">C</span> = n =&gt; <span class="hljs-title function_">A</span>(n);
+
+<span class="hljs-title function_">A</span>(<span class="hljs-number">3</span>); <span class="hljs-comment">// 'fim', depois de passar por A → B → C → A → … três vezes</span>
+</code></pre>
+</li>
+<li><p><strong>De cauda (tail recursion):</strong> a chamada recursiva é a <strong>última</strong> coisa que a função faz, sem
+nenhuma operação pendente depois dela. Vale para recursão direta ou indireta, e é o que
+decide se a pilha cresce ou não (veja <a href="#recurs%C3%A3o-de-cauda-tail-call">Recursão de cauda</a>).</p>
+</li>
+</ul>
+<h2 id="como-a-pilha-funciona">Como a pilha funciona</h2>
+<p>Toda vez que uma função é chamada, o motor de JavaScript empilha um <strong>frame</strong> na <em>call stack</em>.
+O frame guarda o que aquela chamada precisa para continuar depois: os parâmetros, as variáveis
+locais e o <strong>endereço de retorno</strong>, ou seja, o ponto onde a execução volta quando a função
+terminar. Quando a função retorna, o frame é desempilhado.</p>
+<p>Numa recursão, os frames se acumulam até o caso base. Para <code>fatorial(3)</code>:</p>
+<pre><code>fatorial(1)  → devolve 1                      ← topo: caso base
+fatorial(2)  → espera fatorial(1) para fazer 2 * _
+fatorial(3)  → espera fatorial(2) para fazer 3 * _
+(programa)   → espera fatorial(3)
+</code></pre>
+<p>Só quando o caso base responde é que a pilha começa a desmontar: <code>2 * 1</code>, depois <code>3 * 2</code>, até
+o resultado <code>6</code> chegar em quem chamou. A profundidade máxima da pilha é o número de chamadas
+pendentes ao mesmo tempo, e ela tem um limite. Ultrapassá-lo é o <code>RangeError: Maximum call stack size exceeded</code>.</p>
 <h2 id="recursão-em-listas-head-e-tail">Recursão em listas: head e tail</h2>
 <p>Listas funcionais são pensadas como <code>head</code> (o primeiro elemento) e <code>tail</code> (o resto). Em
 JavaScript, um array já nos dá isso: <code>xs[0]</code> é a cabeça e <code>xs.slice(1)</code> é a cauda. Percorrer
@@ -446,13 +483,70 @@ pequenas, didaticamente perfeito; para 100 mil itens, faz o navegador engasgar.<
 resultado da chamada <strong>é</strong> o resultado da função: nada resta a fazer depois, então o frame
 atual poderia ser descartado antes de chamar o próximo. Isso é uma <em>tail call</em>, e linguagens
 com <strong>TCO</strong> (Tail Call Optimization) transformam essa recursão em um laço de um único frame.</p>
-<p>A má notícia: <strong>JavaScript não garante TCO</strong>. A otimização entrou na especificação do ES2015
-(Proper Tail Calls), mas só o JavaScriptCore do Safari a implementou; o V8 — Node e Chrome —
-não. Na prática:</p>
+<p>Outra forma comum de escrever é esconder o acumulador numa função interna, para quem chama
+não precisar saber dele:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">fatorial2</span> = n =&gt; {
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">fact</span> = (<span class="hljs-params">n, acc</span>) =&gt; n &lt;= <span class="hljs-number">1</span> ? acc : <span class="hljs-title function_">fact</span>(n - <span class="hljs-number">1</span>, n * acc);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">fact</span>(n, <span class="hljs-number">1</span>);
+};
+
+<span class="hljs-title function_">fatorial2</span>(<span class="hljs-number">5</span>); <span class="hljs-comment">// 120</span>
+</code></pre>
+<p>A má notícia: <strong>JavaScript não garante TCO</strong>. O ES2015 especificou as <em>Proper Tail Calls</em>
+(PTC): em <strong>modo estrito</strong>, uma chamada em posição de cauda não pode criar um frame novo. Mas,
+dos grandes motores, só o JavaScriptCore do Safari implementou. No V8 (Node e Chrome) e no
+SpiderMonkey (Firefox):</p>
 <pre><code class="lang-js"><span class="hljs-title function_">fatorialTail</span>(<span class="hljs-number">100000</span>); <span class="hljs-comment">// RangeError: Maximum call stack size exceeded</span>
 </code></pre>
 <p>Estilo de cauda ajuda na clareza e em linguagens que otimizam, mas não compra pilha infinita
 em JS. O limite típico do V8 fica na casa de 10 mil chamadas e depende do tamanho dos frames.</p>
+<h3 id="por-que-os-motores-ignoraram-a-especificação">Por que os motores ignoraram a especificação?</h3>
+<p>A história é curiosa. O V8 chegou a implementar PTC por completo em 2016, mas desligou a
+funcionalidade e depois removeu o código. Os motivos mais citados:</p>
+<ul>
+<li><strong>Depuração.</strong> Se o frame é reaproveitado, ele some da pilha. O DevTools e o <code>error.stack</code>
+passam a mostrar uma pilha com buracos, e ferramentas de monitoramento que dependem do
+<code>stack</code> de um erro perdem informação.</li>
+<li><strong>Otimização invisível.</strong> Com PTC automático, você só descobre que uma chamada <em>não</em> estava
+em posição de cauda quando a pilha estoura em produção. Nada no código avisa.</li>
+<li><strong>Complexidade e prioridade.</strong> Mexer na convenção de chamadas de um motor com vários níveis
+de JIT é caro, e a demanda era baixa: quem escreve JavaScript usa laços.</li>
+<li><strong>Compatibilidade.</strong> Código que funciona no Safari pode estourar no Chrome. Uma otimização
+que só vale num navegador não dá pra usar de verdade.</li>
+</ul>
+<p>Para resolver o primeiro problema, o time do V8 propôs as <em>Syntactic Tail Calls</em>, em que você
+pede a otimização de forma explícita com <code>return continue f(x)</code>. A proposta não avançou no
+TC39 e está parada. O Safari continua com PTC em modo estrito, onde <code>fatorialTail(100000)</code>
+funciona.</p>
+<h2 id="trampoline">Trampoline</h2>
+<p>Já que não dá pra contar com TCO, existe um truque para ter recursão de cauda com pilha
+constante em qualquer motor: o <strong>trampoline</strong>. Em vez de chamar a si mesma, a função devolve
+<em>uma função que faria a próxima chamada</em> (um <em>thunk</em>), e um laço do lado de fora vai
+executando esses thunks até receber um valor que não é função:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">trampoline</span> = fn =&gt; <span class="hljs-function">(<span class="hljs-params">...args</span>) =&gt;</span> {
+  <span class="hljs-keyword">let</span> resultado = <span class="hljs-title function_">fn</span>(...args);
+  <span class="hljs-keyword">while</span> (<span class="hljs-keyword">typeof</span> resultado === <span class="hljs-string">'function'</span>) resultado = <span class="hljs-title function_">resultado</span>();
+  <span class="hljs-keyword">return</span> resultado;
+};
+
+<span class="hljs-keyword">const</span> somaAte = <span class="hljs-title function_">trampoline</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">soma</span>(<span class="hljs-params">n, acc = <span class="hljs-number">0</span></span>) {
+  <span class="hljs-keyword">return</span> n === <span class="hljs-number">0</span> ? acc : <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">soma</span>(n - <span class="hljs-number">1</span>, acc + n);
+});
+
+<span class="hljs-title function_">somaAte</span>(<span class="hljs-number">100000</span>);  <span class="hljs-comment">// 5000050000</span>
+<span class="hljs-title function_">somaAte</span>(<span class="hljs-number">1000000</span>); <span class="hljs-comment">// 500000500000</span>
+</code></pre>
+<p>Cada thunk retorna antes da próxima chamada acontecer, então a pilha nunca passa de dois ou
+três frames. É exatamente o que um compilador com TCO faria por baixo dos panos, só que escrito
+à mão. Funciona também para recursão mútua:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">par</span>   = n =&gt; n === <span class="hljs-number">0</span> ? <span class="hljs-literal">true</span>  : <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">impar</span>(n - <span class="hljs-number">1</span>);
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">impar</span> = n =&gt; n === <span class="hljs-number">0</span> ? <span class="hljs-literal">false</span> : <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">par</span>(n - <span class="hljs-number">1</span>);
+
+<span class="hljs-title function_">trampoline</span>(impar)(<span class="hljs-number">100001</span>); <span class="hljs-comment">// true, sem estourar a pilha</span>
+</code></pre>
+<p>O preço: uma alocação de função por passo, e a função passa a devolver "um valor ou um thunk",
+o que complica o tipo de retorno. Uma limitação: se o resultado final for uma função, o laço não
+sabe distinguir dos thunks.</p>
 <h2 id="stack-overflow-na-prática">Stack overflow na prática</h2>
 <p>Cada chamada pendente ocupa um frame. Uma função como</p>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">somaAte</span> = n =&gt; n === <span class="hljs-number">0</span> ? <span class="hljs-number">0</span> : n + <span class="hljs-title function_">somaAte</span>(n - <span class="hljs-number">1</span>);
@@ -475,7 +569,27 @@ existe, mas é paliativo perigoso, não design.</p>
 <code>isOdd</code> já existe. (Chamar antes da segunda declaração dá <code>ReferenceError</code> de TDZ, já que
 ambas são <code>const</code>.) Recursão mútua aparece de verdade em parsers descendentes: <code>expressao</code>
 chama <code>termo</code>, que chama <code>fator</code>, que pode voltar para <code>expressao</code> dentro de um parêntese.
-Sofre do mesmo problema de pilha: a profundidade é a soma das chamadas das duas funções.</p>
+Sofre do mesmo problema de pilha: a profundidade é a soma das chamadas das duas funções. Se ela
+puder ficar grande, o <a href="#trampoline">trampoline</a> resolve.</p>
+<h2 id="recursão-assíncrona">Recursão assíncrona</h2>
+<p>Existe um caso em que recursão profunda em JavaScript <strong>não</strong> estoura a pilha: quando cada
+passo espera algo assíncrono.</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">processaItens</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params">itens, i = <span class="hljs-number">0</span></span>) =&gt; {
+  <span class="hljs-keyword">if</span> (i &gt;= itens.<span class="hljs-property">length</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">'pronto'</span>;
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">processa</span>(itens[i]);
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">processaItens</span>(itens, i + <span class="hljs-number">1</span>);
+};
+
+<span class="hljs-title function_">processaItens</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>({ <span class="hljs-attr">length</span>: <span class="hljs-number">100000</span> }, <span class="hljs-function">(<span class="hljs-params">_, i</span>) =&gt;</span> i)); <span class="hljs-comment">// Promise → 'pronto'</span>
+</code></pre>
+<p>O segredo está no <code>await</code>. Quando a função chega nele, ela é suspensa e a pilha é esvaziada. A
+continuação, ou seja, o resto da função, entra na fila de microtarefas e roda depois, começando
+de uma pilha limpa. As chamadas nunca ficam empilhadas umas em cima das outras: cada passo
+começa do zero.</p>
+<p>Isso é ótimo para o caso de uso real, que é processar uma lista de itens com I/O no meio
+(requisições, leitura de arquivos, banco de dados), um de cada vez. Mas não é um truque para
+deixar recursão síncrona segura: cada passo vira uma microtarefa e uma Promise, o que é bem
+mais lento que um laço, e a memória ainda cresce com a cadeia de Promises pendentes.</p>
 <h2 id="quando-trocar-por-reduce-ou-laço">Quando trocar por <code>reduce</code> ou laço</h2>
 <p>Três sinais de que vale trocar:</p>
 <ul>
@@ -488,6 +602,34 @@ recursiva vai estourar; um <code>reduce</code> ou um <code>for</code> não.</li>
 <p>Recursão ganha quando <strong>a estrutura do dado é recursiva</strong>: árvore, JSON aninhado, AST, DOM,
 sistema de arquivos. Nesses casos, o laço equivalente precisa de uma pilha explícita — ou
 seja, você reimplementa a recursão com mais código e mais bugs.</p>
+<p>Em JavaScript, um laço também costuma ser mais rápido que a recursão equivalente, porque não
+paga o custo de criar e destruir um frame a cada passo. O <em>Eloquent JavaScript</em> resume bem:
+a versão recursiva costuma ser mais elegante, a versão com laço costuma ser mais barata, e na
+maioria dos programas a diferença só importa no trecho que roda milhões de vezes. Resumindo as
+opções práticas:</p>
+<ul>
+<li>lista plana ou profundidade grande → <code>for</code>, <code>while</code> ou <code>reduce</code>;</li>
+<li>estrutura recursiva com profundidade controlada → recursão, de preferência de cauda;</li>
+<li>recursão profunda que você quer manter → <a href="#trampoline">trampoline</a>;</li>
+<li>um passo assíncrono por item → <a href="#recurs%C3%A3o-ass%C3%ADncrona">recursão assíncrona</a>.</li>
+</ul>
+<h2 id="por-que-linguagens-funcionais-usam-tanta-recursão">Por que linguagens funcionais usam tanta recursão?</h2>
+<p>Se em JavaScript o conselho é "na dúvida, use um laço", por que Haskell, Elixir, Clojure e
+Scheme fazem quase tudo com recursão?</p>
+<p>Porque, para elas, laço não é uma alternativa. Um <code>for</code> depende de uma variável que muda a cada
+volta (<code>i++</code>), e em linguagens sem mutação isso simplesmente não existe. A repetição tem que
+ser descrita como "o caso <em>n</em> em termos do caso <em>n - 1</em>". O laço não substitui a recursão; ele
+é um caso particular dela, que só funciona quando você aceita mutar estado.</p>
+<p>E, nessas linguagens, a recursão de cauda é <strong>garantida</strong> pelo compilador ou pela máquina
+virtual, sem ser só uma otimização opcional. O padrão do Scheme exige <em>proper tail recursion</em>
+desde a primeira versão, a BEAM (a máquina virtual de Erlang e Elixir) transforma chamadas em
+posição de cauda em saltos, e o compilador do Haskell faz o mesmo com laços escritos como
+recursão. Uma função de cauda vira, no código de máquina, exatamente o laço que você escreveria
+à mão. Você ganha a clareza da recursão sem pagar em pilha. (O Scheme, aliás, é o avô do
+JavaScript; a história está no <a href="../01-%CE%BB-calculus/01-%CE%BB-calculus.html">capítulo de cálculo lambda</a>.)</p>
+<p>Em JavaScript não temos essa garantia, e por isso o capítulo inteiro tem esse tom de "cuidado".
+A forma de pensar recursiva continua valendo: é ela que você usa para entender árvores, <code>reduce</code>
+e boa parte do resto deste livro.</p>
 <h2 id="exemplos-reais">Exemplos reais</h2>
 <h3 id="árvore">Árvore</h3>
 <pre><code class="lang-js"><span class="hljs-keyword">const</span> arvore = {
@@ -525,23 +667,45 @@ nativo <code>xs.flat(Infinity)</code> faz o mesmo — e é o que você deveria u
 <p>Essa versão ignora <code>Date</code>, <code>Map</code>, <code>Set</code>, funções e referências circulares — e entra em loop
 infinito se o objeto tiver um ciclo. Para o caso geral existe <code>structuredClone(obj)</code>, nativo e
 resolvido em C++. O clone recursivo continua útil para entender o padrão.</p>
-<h3 id="memoization-e-trampoline">Memoization e trampoline</h3>
-<p>Duas técnicas que aparecem junto com recursão: <code>memoize</code> guarda resultados por argumento e
-evita recomputar subproblemas — no <code>fib</code> recursivo, derruba o custo exponencial para linear, e
-o Ramda já traz <code>R.memoize</code>. Já o <em>trampoline</em> contorna a falta de TCO: em vez de chamar a si
-mesma, a função devolve uma função que um laço externo executa, mantendo a pilha constante.</p>
+<h3 id="memoization">Memoization</h3>
+<p><code>memoize</code> guarda resultados por argumento e evita recomputar subproblemas. No <code>fib</code> recursivo,
+que recalcula os mesmos valores o tempo todo, isso derruba o custo exponencial para linear:</p>
+<pre><code class="lang-js"><span class="hljs-keyword">const</span> <span class="hljs-title function_">memoize</span> = fn =&gt; {
+  <span class="hljs-keyword">const</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> {
+    <span class="hljs-keyword">if</span> (!cache.<span class="hljs-title function_">has</span>(n)) cache.<span class="hljs-title function_">set</span>(n, <span class="hljs-title function_">fn</span>(n));
+    <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">get</span>(n);
+  };
+};
+
+<span class="hljs-keyword">const</span> fib = <span class="hljs-title function_">memoize</span>(<span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> n &lt; <span class="hljs-number">2</span> ? n : <span class="hljs-title function_">fib</span>(n - <span class="hljs-number">1</span>) + <span class="hljs-title function_">fib</span>(n - <span class="hljs-number">2</span>));
+<span class="hljs-title function_">fib</span>(<span class="hljs-number">90</span>); <span class="hljs-comment">// 2880067194370816000, instantâneo</span>
+</code></pre>
+<p>O Ramda tem algo parecido em <code>R.memoizeWith</code>. Repare que a memoização resolve o problema de
+<strong>tempo</strong>, não o de pilha: o primeiro <code>fib(100000)</code> ainda estoura.</p>
 <h2 id="resumo">Resumo</h2>
 <ul>
 <li>Caso base primeiro, sempre; o passo precisa se aproximar dele.</li>
+<li>Recursão pode ser <strong>direta</strong>, <strong>indireta/mútua</strong> e <strong>de cauda</strong>.</li>
+<li>Cada chamada empilha um <strong>frame</strong> com parâmetros, variáveis locais e endereço de retorno; a
+pilha é finita, por volta de 10 mil frames no V8, e o erro é <code>RangeError</code>.</li>
 <li>Em listas, pense em <code>head</code> + <code>tail</code>; em JS, <code>xs[0]</code> e <code>xs.slice(1)</code>.</li>
-<li>Recursão de cauda é mais clara, mas <strong>JS não garante TCO</strong>.</li>
-<li>Pilha é finita: por volta de 10 mil frames no V8, e o erro é <code>RangeError</code>.</li>
+<li>Recursão de cauda é mais clara, mas <strong>JS não garante TCO</strong>: o ES2015 especificou, só o Safari
+implementou, e o V8 desistiu por causa de depuração e stack traces.</li>
+<li><strong>Trampoline</strong> dá pilha constante em qualquer motor; <strong>recursão assíncrona</strong> com <code>await</code>
+recomeça de uma pilha limpa a cada passo.</li>
 <li>Estrutura recursiva (árvore, JSON, AST) → recursão. Lista plana ou profundidade variável →
 <code>reduce</code> ou laço.</li>
-<li>Precisa de profundidade grande sem perder a elegância? Trampoline ou pilha explícita.</li>
+<li>Linguagens funcionais usam recursão porque não têm mutação, e garantem tail calls; em JS,
+na dúvida, laço.</li>
 </ul>
 <h2 id="pra-ir-além">Pra ir além</h2>
 <ul>
+<li><a href="https://blog.anabastos.me/manual-da-recursao-javascript-and-tail-call-optimization" target="_blank">Manual da Recursão JavaScript &amp; Tail Call Optimization</a> — o artigo que deu origem às seções de pilha, TCO e recursão assíncrona</li>
+<li><a href="https://webkit.org/blog/6240/ecmascript-6-proper-tail-calls-in-webkit/" target="_blank">ECMAScript 6 Proper Tail Calls in WebKit</a> — como o Safari implementou PTC e lida com a depuração</li>
+<li><a href="https://v8.dev/blog/modern-javascript" target="_blank">ES2015, ES2016, and beyond</a> — o post do V8 explicando por que desligou as proper tail calls</li>
+<li><a href="https://github.com/tc39/proposal-ptc-syntax" target="_blank">Syntactic Tail Calls</a> — a proposta de <code>return continue</code> no TC39</li>
+<li><a href="https://eloquentjavascript.net/03_functions.html" target="_blank">Eloquent JavaScript, cap. 3 — Funções</a> — recursão × laços e o custo de cada um</li>
 <li><a href="https://github.com/lambda-study-group/Functional-Light-JS/blob/master/manuscript/ch8.md" target="_blank">Functional-Light JS, cap. 8 — Recursão</a> — inclui trampolines e CPS</li>
 <li><a href="https://github.com/lambda-study-group/desafios" target="_blank">Desafios do λ study group</a> — reverse number e teste de primalidade são ótimos pra treinar recursão, e dá pra comparar soluções em JS, Clojure, Elixir e Haskell</li>
 <li><a href="https://github.com/lambda-study-group/hacker-rank" target="_blank">Trilha funcional do HackerRank</a> — resoluções do grupo em várias linguagens</li>
@@ -587,7 +751,7 @@ mesma, a função devolve uma função que um laço externo executa, mantendo a 
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Recursão","level":"3.2","depth":1,"next":{"title":"Composição e pipelines","level":"3.3","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"previous":{"title":"Funções de ordem superior","level":"3.1","depth":1,"path":"06-higher-order-functions/06-higher-order-functions.md","ref":"06-higher-order-functions/06-higher-order-functions.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"07-recursion/07-recursion.md","mtime":"2026-12-11T21:36:52.780Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-13T22:08:14.789Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Recursão","level":"3.2","depth":1,"next":{"title":"Composição e pipelines","level":"3.3","depth":1,"path":"08-composition-and-pipelines/08-composition-and-pipelines.md","ref":"08-composition-and-pipelines/08-composition-and-pipelines.md","articles":[]},"previous":{"title":"Funções de ordem superior","level":"3.1","depth":1,"path":"06-higher-order-functions/06-higher-order-functions.md","ref":"06-higher-order-functions/06-higher-order-functions.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"07-recursion/07-recursion.md","mtime":"2026-12-29T03:49:08.481Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T03:49:09.310Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
