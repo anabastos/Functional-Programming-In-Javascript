@@ -393,260 +393,547 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="calculo-lambda">Calculo Lambda</h1>
-<p>Calculo lambda é um sistema formal pra representar computações baseado na definicao e aplicacao de funções e nele:</p>
+                                <h1 id="cálculo-lambda">Cálculo Lambda</h1>
+<p>O cálculo lambda é um sistema formal que representa computação usando uma coisa só: <strong>funções</strong>. Nele:</p>
 <ul>
-<li>Todas as funcoes sao anonimas</li>
-<li>Todas as funções objetos de ordem elevada(ou <em>high order functions</em>), ou seja, funções podem ser passadas como argumentos de outras funções e também serem retorno de funções.</li>
-<li>Permite a combinação de operadores e funções básiacas na geração de operadores mais complexos;</li>
-<li>Pode ser tipada ou não</li>
+<li>todas as funções são anônimas;</li>
+<li>funções são valores: podem ser passadas como argumento e devolvidas como resultado (são <em>higher-order functions</em>);</li>
+<li>funções simples se combinam para formar operações mais complexas;</li>
+<li>pode ser tipado ou não. Neste capítulo usamos a versão não tipada.</li>
 </ul>
-<p>Alonzo Church inventou o calculo lambda nos anos 30 com o intuito de formalizar a matemática através da noção de funções ao invés da teoria de conjuntos sendo uma representação equivalente á maquina de Turing porém representando computacoes através funções ao inves de maquinas e teve um impacto forte na computação por ser a forma teoria de especificar e implementar linguagens de programação baseadas em funções, aka. linguagens funcionais.
-Em 1937 Alan Turing provou a equivalencia entre uma maquina de turing e o calculo lambda em termos de computabilidade, sendo assim, a ferramenta mais adequada para escrever linguagens de paradigma funcional. Nesse paradigma, a solução de um problema é a feita por meio de funções, usando nessa implementação um conjunto de primitivas e regras para construir essas primitivas.</p>
-<p>Dentre seus aspectos interessantes há facilidade sintatica para lidar com computações, e uma facilidade de escrever recursão
-<code>exemplo</code>
-A maioria das linguagens da programação funcional são semelhantes e diferem somente em aspectos sintaticos</p>
-<p>Sendo assim modelo matematico para</p>
+<p>Parece pouco, e é de propósito. Com só isso dá pra expressar <strong>qualquer</strong> computação, e é por isso que o cálculo lambda virou o modelo matemático por trás de:</p>
 <ul>
-<li>Especificacao e implementacao de linguagens funcionais(Haskell, Lisp, Orwell).</li>
-<li>Representacao de funções computaveis.</li>
-<li>Teoria da Computabilidade.</li>
-<li>Teoria dos tipos.</li>
-<li>Teoria das provas.</li>
+<li>especificação e implementação de linguagens funcionais (Lisp, Scheme, ML, Haskell…);</li>
+<li>representação de funções computáveis e teoria da computabilidade;</li>
+<li>teoria dos tipos;</li>
+<li>teoria das provas.</li>
 </ul>
+<p>E, como vamos ver na história, é dele que vem a ideia de que funções são valores, que o JavaScript herdou.</p>
+<h2 id="um-pouco-de-história">Um pouco de história</h2>
+<h3 id="a-pergunta-do-hilbert">A pergunta do Hilbert</h3>
+<p>Em 1928, os matemáticos David Hilbert e Wilhelm Ackermann formularam o <em>Entscheidungsproblem</em>, o "problema da decisão": existe um <strong>procedimento mecânico</strong> que, dada qualquer fórmula da lógica de primeira ordem, decida se ela é válida ou não?</p>
+<p>Hilbert esperava que sim. Só que, para provar que <strong>não</strong> existe um procedimento desses, alguém precisaria antes dizer com precisão o que é um "procedimento mecânico". Até então, essa ideia era só intuitiva: uma pessoa seguindo regras, com papel e lápis, sem precisar de criatividade. Formalizar essa intuição foi o que levou, quase ao mesmo tempo, ao cálculo lambda e à máquina de Turing.</p>
+<h3 id="church-e-o-cálculo-lambda-19321936">Church e o cálculo lambda (1932–1936)</h3>
+<p>Alonzo Church, professor em Princeton, apresentou o cálculo lambda em 1932–1933. A intenção original era maior: um sistema de lógica inteiro construído a partir de funções, como alternativa à teoria dos conjuntos. Em 1935, dois alunos dele, Stephen Kleene e J. Barkley Rosser, mostraram que esse sistema lógico era inconsistente (o paradoxo de Kleene–Rosser). Church então ficou só com a parte "pura", que tem apenas funções e aplicação de funções, e essa parte é consistente.</p>
+<p>Junto com Kleene, Church percebeu que esse sistema mínimo era surpreendentemente poderoso: números, soma, multiplicação e muitas funções da teoria dos números podiam ser escritos só com lambdas (os numerais de Church, que montamos no fim deste capítulo). Isso levou Church a propor que <em>"efetivamente calculável"</em> significa exatamente <em>"definível no cálculo lambda"</em>.</p>
+<p>Em abril de 1936, no artigo <em>An Unsolvable Problem of Elementary Number Theory</em>, Church usou essa definição para mostrar que existe um problema que nenhuma expressão lambda resolve: decidir se um termo qualquer tem forma normal, ou seja, se a computação dele termina. É, na prática, o primeiro "problema da parada". Logo depois, em <em>A Note on the Entscheidungsproblem</em>, ele concluiu que a resposta para Hilbert era <strong>não</strong>.</p>
+<h3 id="turing-e-a-máquina-1936">Turing e a máquina (1936)</h3>
+<p>Ao mesmo tempo, em Cambridge, Alan Turing, então com 23 anos, chegou à mesma resposta por outro caminho. No artigo <em>On Computable Numbers, with an Application to the Entscheidungsproblem</em>, ele imaginou uma máquina bem simples: uma fita infinita dividida em células, uma cabeça que lê e escreve um símbolo por vez e uma tabela de regras dizendo o que fazer em cada estado. Turing mostrou que existe uma <strong>máquina universal</strong>, capaz de simular qualquer outra a partir da descrição dela na fita (a ideia de um computador que roda programas), e que nenhuma máquina consegue decidir se outra vai parar.</p>
+<p>O artigo de Church saiu primeiro. Quando soube dele, Turing acrescentou um <strong>apêndice</strong> ao próprio artigo provando que as funções que as máquinas dele computam são exatamente as funções definíveis no cálculo lambda.</p>
+<h3 id="a-equivalência-provada-pelo-próprio-turing">A equivalência provada pelo próprio Turing</h3>
+<p>A história continua com Turing indo para Princeton fazer doutorado <strong>orientado pelo próprio Church</strong>. A tese dele, <em>Systems of Logic Based on Ordinals</em>, é de 1938.</p>
+<p>Em 1937, já em Princeton, Turing publicou no <em>Journal of Symbolic Logic</em> o artigo <a href="https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/computability-and-definability/FE8B4FC84276D7BACB8433BD578C6BFD" target="_blank"><em>Computability and λ-Definability</em></a>, com a prova completa: toda função definível no cálculo lambda pode ser computada por uma máquina de Turing. Somando isso ao resultado de Kleene, de que toda função recursiva geral é definível no cálculo lambda, as três definições de computação que tinham surgido de forma independente se mostraram equivalentes:</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Quem</th>
+<th>Ideia central</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cálculo lambda</td>
+<td>Church, Kleene (1932–1936)</td>
+<td>computar é <strong>reescrever expressões</strong> aplicando funções</td>
+</tr>
+<tr>
+<td>Funções recursivas gerais</td>
+<td>Gödel, Herbrand, Kleene (1934–1936)</td>
+<td>computar é definir funções a partir de outras, por recursão</td>
+</tr>
+<tr>
+<td>Máquina de Turing</td>
+<td>Turing (1936)</td>
+<td>computar é <strong>mudar estado</strong> passo a passo, lendo e escrevendo numa fita</td>
+</tr>
+</tbody></table>
+<p>Na resenha que escreveu sobre o artigo de Turing, o próprio Church reconheceu que se tratava da equivalência entre essas três noções, e que a máquina tinha a vantagem de deixar a ideia intuitiva mais evidente.</p>
+<h3 id="a-tese-de-churchturing">A tese de Church–Turing</h3>
+<p>Disso nasceu a <strong>tese de Church–Turing</strong>: tudo que é "efetivamente calculável", isto é, tudo que uma pessoa conseguiria calcular seguindo regras com papel e lápis, pode ser calculado por uma máquina de Turing ou, de forma equivalente, escrito no cálculo lambda.</p>
+<p>Repare que isso é uma <strong>tese</strong>, não um teorema. A equivalência entre os três modelos foi provada, mas "efetivamente calculável" é uma noção intuitiva, que não dá pra provar formalmente. O que temos é que, em quase noventa anos, ninguém encontrou um procedimento mecânico que esses modelos não consigam expressar.</p>
+<p>Para quem programa, isso tem uma consequência bem concreta: <strong>toda linguagem Turing-completa computa exatamente as mesmas coisas</strong>. JavaScript, Haskell, Assembly e o cálculo lambda puro têm o mesmo poder. O que muda é a forma de pensar:</p>
+<ul>
+<li>a máquina de Turing, com estado mutável e instruções em sequência, é a avó das linguagens <strong>imperativas</strong> e da arquitetura dos computadores que usamos;</li>
+<li>o cálculo lambda, com expressões e substituição, é o avô das linguagens <strong>funcionais</strong>.</li>
+</ul>
+<p>Em 1940, Church ainda criou uma versão <strong>tipada</strong> do cálculo lambda (o <em>simply typed lambda calculus</em>), que é a base dos sistemas de tipos de linguagens como ML e Haskell e da correspondência entre programas e provas (Curry–Howard).</p>
+<h3 id="do-papel-para-o-computador-lisp-1958">Do papel para o computador: LISP (1958)</h3>
+<p>Por vinte anos o cálculo lambda foi só matemática. Isso mudou em 1958, quando John McCarthy começou a criar o <strong>LISP</strong> no MIT, descrito no artigo <a href="https://www-formal.stanford.edu/jmc/recursive/recursive.html" target="_blank"><em>Recursive Functions of Symbolic Expressions and Their Computation by Machine</em></a>, de 1960. Para escrever funções como valores, McCarthy pegou emprestada a notação de Church, e é por isso que o LISP tem a palavra <code>lambda</code>:</p>
+<pre><code class="lang-scheme">((<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (x) (<span class="hljs-name"><span class="hljs-built_in">*</span></span> x x)) <span class="hljs-number">5</span>) <span class="hljs-comment">; 25</span>
+</code></pre>
+<p>McCarthy não pretendia implementar a teoria inteira. O LISP original tinha escopo dinâmico, então uma função não "lembrava" das variáveis do lugar onde foi criada, e nisso ele se comportava diferente do cálculo lambda. Mesmo assim, foi a primeira vez que funções anônimas viraram algo do dia a dia de quem programa.</p>
+<p>Nos anos 1960, Peter Landin foi mais longe: mostrou que construções de linguagens como o ALGOL podiam ser traduzidas para o cálculo lambda e, em <em>The Next 700 Programming Languages</em> (1966), descreveu a ISWIM, uma linguagem que nunca foi implementada mas é ancestral direta de ML e Haskell. Uma das ideias dele aparece neste capítulo: declarar uma variável é só açúcar sintático para aplicar uma função.</p>
+<h3 id="scheme-1975-o-lambda-levado-a-sério">Scheme (1975): o lambda levado a sério</h3>
+<p>Em 1975, Gerald Sussman e Guy Steele criaram no MIT o <strong>Scheme</strong>, um dialeto de LISP descrito no memorando <a href="https://research.scheme.org/lambda-papers/" target="_blank"><em>Scheme: An Interpreter for Extended Lambda Calculus</em></a>. O nome do artigo já diz tudo: a ideia era um LISP fiel ao cálculo lambda.</p>
+<p>A grande mudança foi o <strong>escopo léxico</strong>: no Scheme, toda função carrega o ambiente onde foi definida, e não o ambiente onde é chamada. Isso é uma <strong>closure</strong>, e é o que faz a substituição do cálculo lambda funcionar de verdade num programa. O Scheme também exigia <em>tail call optimization</em>, para que recursão pudesse substituir loops sem estourar a memória.</p>
+<p>Na série de memorandos que ficou conhecida como <em>Lambda Papers</em> (1975–1980), com títulos como <em>Lambda: The Ultimate Imperative</em> e <em>Lambda: The Ultimate Declarative</em>, Steele e Sussman mostraram que loops, <code>goto</code>, atribuição e até objetos podiam ser expressos com lambdas. Anos depois, o Scheme virou a linguagem do livro <em>Structure and Interpretation of Computer Programs</em> (SICP), usado por décadas no curso introdutório do MIT.</p>
+<h3 id="javascript-1995-scheme-com-roupa-de-java">JavaScript (1995): Scheme com roupa de Java</h3>
+<p>Em abril de 1995, a Netscape contratou Brendan Eich para criar uma linguagem de script para o navegador. Eich já tinha se encantado com o SICP, e conta que foi recrutado com a promessa de <a href="https://brendaneich.com/2008/04/popularity/" target="_blank">“doing Scheme” in the browser</a>, ou seja, de colocar Scheme no navegador.</p>
+<p>Só que, no meio do caminho, a Netscape fechou uma parceria com a Sun, que estava lançando o Java, e a gerência passou a exigir uma linguagem com cara de Java. Em cerca de dez dias, em maio de 1995, Eich escreveu a primeira versão do que se chamou Mocha, depois LiveScript e, em dezembro, <strong>JavaScript</strong>. O resultado ficou conhecido assim:</p>
+<ul>
+<li>a <strong>sintaxe</strong> do Java (chaves, <code>if</code>, <code>for</code>, <code>new</code>);</li>
+<li>os <strong>objetos com protótipos</strong> do Self;</li>
+<li>as <strong>funções de primeira classe</strong> e as <strong>closures</strong> do Scheme.</li>
+</ul>
+<p>É por isso que, desde o primeiro dia, JavaScript permite passar funções como argumento, devolver funções, criar funções anônimas e capturar variáveis do escopo onde a função nasceu, coisas que linguagens "irmãs" como o Java só ganharam décadas depois. (Curiosidade: a palavra-chave <code>function</code>, segundo o próprio Eich, veio do AWK.)</p>
+<p>Em 2015, o ES2015 trouxe as <em>arrow functions</em>, e a herança ficou ainda mais visível:</p>
+<pre><code>λx.x + 1
+ x =&gt; x + 1
+</code></pre>
+<p>Todo o código deste capítulo é, literalmente, cálculo lambda escrito em JavaScript.</p>
+<table>
+<thead>
+<tr>
+<th>Ano</th>
+<th>Marco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1928</td>
+<td>Hilbert e Ackermann formulam o <em>Entscheidungsproblem</em></td>
+</tr>
+<tr>
+<td>1932–1933</td>
+<td>Church apresenta o cálculo lambda</td>
+</tr>
+<tr>
+<td>1935</td>
+<td>Paradoxo de Kleene–Rosser; Church fica com a parte pura</td>
+</tr>
+<tr>
+<td>1936</td>
+<td>Church e Turing respondem Hilbert: não existe tal procedimento</td>
+</tr>
+<tr>
+<td>1937</td>
+<td>Turing prova a equivalência entre máquinas e cálculo lambda</td>
+</tr>
+<tr>
+<td>1940</td>
+<td>Church cria o cálculo lambda tipado</td>
+</tr>
+<tr>
+<td>1958</td>
+<td>McCarthy começa o LISP, com a notação <code>lambda</code></td>
+</tr>
+<tr>
+<td>1966</td>
+<td>Landin descreve a ISWIM</td>
+</tr>
+<tr>
+<td>1975</td>
+<td>Sussman e Steele criam o Scheme: escopo léxico e closures</td>
+</tr>
+<tr>
+<td>1995</td>
+<td>Brendan Eich cria o JavaScript, "Scheme com sintaxe de Java"</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>ES2015 traz as arrow functions</td>
+</tr>
+</tbody></table>
+<h2 id="definição">Definição</h2>
+<p>Um termo do cálculo lambda (também chamado de <em>λ-termo</em> ou <em>expressão lambda</em>) é uma de três coisas, e só isso:</p>
+<pre><code>M ::= x        variável
+    | λx.M     abstração (definição de uma função)
+    | M N      aplicação (chamada de uma função)
+</code></pre>
+<p>Em JavaScript, a correspondência é direta:</p>
+<table>
+<thead>
+<tr>
+<th>Cálculo lambda</th>
+<th>JavaScript</th>
+<th>Nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x</code></td>
+<td><code>x</code></td>
+<td>variável</td>
+</tr>
+<tr>
+<td><code>λx.M</code></td>
+<td><code>x =&gt; M</code></td>
+<td>abstração</td>
+</tr>
+<tr>
+<td><code>M N</code></td>
+<td><code>M(N)</code></td>
+<td>aplicação</td>
+</tr>
+</tbody></table>
+<p>Não existem números, <code>+</code>, <code>if</code> nem nomes de função. Tudo isso pode ser <strong>construído</strong> a partir das três regras, como fazemos na seção <a href="#fazendo-mais-churches-">Fazendo mais churches</a>. Nos exemplos a seguir usamos <code>x + 1</code> e números por conveniência, o que se chama de cálculo lambda "aplicado". Só não esqueça que, no cálculo puro, eles também seriam funções.</p>
 <h3 id="sintaxe">Sintaxe</h3>
 <ul>
-<li>O símbolo λ define uma função.</li>
-<li>O símbolo . separa o a cabeça do corpo, sendo a cabeça uma representação do parâmetro e da expressão.</li>
-<li>Precedencia e esquerda, ou seja ((MN)L) pode ser escrita MNL.</li>
-<li>Letras diferentes designam variaveis diferentes</li>
+<li>O símbolo <code>λ</code> define uma função.</li>
+<li>O <code>.</code> separa a <strong>cabeça</strong>, que é o parâmetro, do <strong>corpo</strong>, que é a expressão.</li>
+<li>Letras diferentes designam variáveis diferentes.</li>
+<li>A aplicação associa <strong>à esquerda</strong>: <code>M N L</code> é o mesmo que <code>((M N) L)</code>. Em JavaScript, <code>M(N)(L)</code>.</li>
+<li>O corpo de um λ vai o mais longe possível <strong>à direita</strong>: <code>λx.M N</code> é <code>λx.(M N)</code>, e não <code>(λx.M) N</code>.</li>
+<li>Vários parâmetros são abreviados: <code>λxy.M</code> é o mesmo que <code>λx.λy.M</code>.</li>
 </ul>
 <p>Temos então:</p>
-<pre><code>  λx   .   x + 1   (a)
-(head)    (body)  (outra expressao)
-         expressão
+<pre><code>  λx   .   x + 1      (a)
+(cabeça)  (corpo)   (argumento)
+      abstração
 </code></pre>
-<p>Sendo a cabeça <code>λx</code> consistindo no lambda, definindo a função, os seus parametros formais(<code>x</code>) e o corpo a expressão <code>x + y</code>
-Tal exeplo pode ser lido como "Função que recebe <code>x</code> a qual adiciona x a 1".</p>
-<p>Uma expressão lambda representa um programa, um algoritmo, um proedimento para produzir um resultado
-Considere x + y, ela pode ser formalizada na notação matematica casualmente atravez de funcoes de um unico paramento</p>
+<p>A cabeça <code>λx</code> define a função e o parâmetro formal <code>x</code>, e o corpo é a expressão <code>x + 1</code>. Esse exemplo pode ser lido como "função que recebe <code>x</code> e soma 1 a ele". Escrever <code>(a)</code> depois aplica essa função ao argumento <code>a</code>.</p>
+<p>Uma expressão lambda representa um programa: um algoritmo, um procedimento para produzir um resultado.</p>
+<h2 id="aplicação-de-função">Aplicação de função</h2>
+<p>Considere a expressão <code>x + y</code>. Na notação matemática, podemos transformá-la em funções de um único parâmetro escolhendo qual variável é a entrada:</p>
 <p><code>f(x) = x + y</code> ou
 <code>g(y) = x + y</code></p>
-<p>Em javascript:</p>
+<p>Em JavaScript:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">f</span> = x =&gt; x + y
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">g</span> = y =&gt; x + y
 </code></pre>
 <p>Exemplo:</p>
-<p><code>f(0): 0 + y</code>
-<code>f(1): 1 + y</code></p>
-<p>Representacao dessas funcoes na linguagem lambda:</p>
+<p><code>f(0) = 0 + y</code>
+<code>f(1) = 1 + y</code></p>
+<p>Na linguagem lambda:</p>
 <p><code>f = λx.x + y</code>
 <code>g = λy.x + y</code></p>
-<p>Sendo assim, <code>λx.x + y</code> é equivalenta a função identidade <code>f(x)=x + y</code></p>
+<p><code>λx.x + y</code> é a função que recebe <code>x</code> e soma <code>y</code> a ele. O <code>y</code> não é parâmetro: é uma variável livre, que precisa vir de fora (voltamos a isso em <a href="#vari%C3%A1veis-livres-e-ligadas">Variáveis livres e ligadas</a>).</p>
 <p>E sua aplicação:</p>
-<p><code>(λx.x + y)(0) = 0 + y</code> ou
-<code>(λx.x + y)(1) = 1 + y.</code></p>
-<p>Aplicando λx.x + y no número 0 obtemos <code>(λx.x + y)(0)</code> (também escrito como λx.x 0), que resulta na substituição de x para 0 e assim retornando 0 + y, ou y.  </p>
-<p>Funcoes de multiplos paramentos podem ser representados em linguagem lambda como:</p>
-<p><code>h(x, y) = x + y</code> ou
-<code>k(y, x) = x + y</code></p>
-<p>E sua aplicação:</p>
-<p><code>h = λxy.x + y</code> ou
-<code>k = λyx.x + y.</code></p>
-<p>Porém essas funcoes podem ser representadas como funções que retornam outras funções como valores, ja que todo 
-calculo lambda recebe apenas um único parametro.</p>
+<p><code>(λx.x + y) 0 = 0 + y</code>
+<code>(λx.x + y) 1 = 1 + y</code></p>
+<p>Aplicar <code>λx.x + y</code> ao número <code>0</code> significa substituir <code>x</code> por <code>0</code> no corpo, o que dá <code>0 + y</code>, ou seja, <code>y</code>. Essa substituição é a única "operação" do cálculo lambda, e tem nome: <strong>redução β</strong>, que vemos com calma mais adiante.</p>
+<p>Funções de múltiplos parâmetros seriam escritas assim:</p>
+<p><code>h(x, y) = x + y</code>
+<code>h = λxy.x + y</code></p>
+<p>Só que, no cálculo lambda, <strong>toda função recebe exatamente um parâmetro</strong>. <code>λxy.x + y</code> é só uma abreviação de uma função que recebe <code>x</code> e <strong>devolve outra função</strong>, que recebe <code>y</code>:</p>
 <p><code>h = λx.(λy.(x + y))</code></p>
-<p>Em que ao aplicamos "a" temos:</p>
-<pre><code>h(a) = (λx.(λy.(x + y))(a) 
-     = λy.(a + y)
+<p>Aplicando <code>a</code>:</p>
+<pre><code>h a = (λx.(λy.(x + y))) a
+    = λy.(a + y)
 </code></pre>
-<p>E aplicando o par "a" e "b" temos:</p>
-<pre><code>(h(a))(b) = ((λx.(λy.(x + y))(a))(b)
-          = (λy.(a + y))(b)
-          = a − b
+<p>E aplicando <code>a</code> e depois <code>b</code>:</p>
+<pre><code>(h a) b = ((λx.(λy.(x + y))) a) b
+        = (λy.(a + y)) b
+        = a + b
 </code></pre>
-<p> Em javascript podemos representar a aplicação parcial de argumentos usando o curry da biblioteca <em>RamdaJS</em>, lembrando que vamos ver mais profundamente sobre currying e ramda com o passar do livro:</p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> h =  <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">x, y</span>) =&gt;</span> x + y)
-<span class="hljs-title function_">h</span>(a)(b) <span class="hljs-comment">// a + b</span>
+<p>Isso é <strong>currying</strong>, e o nome vem do lógico Haskell Curry, que também homenageia a linguagem Haskell. Em JavaScript dá pra escrever direto com arrow functions, ou usar o <code>curry</code> da biblioteca <em>Ramda</em> para transformar uma função de vários argumentos. Vemos isso a fundo no <a href="../03-currying-vs-partial-application/03-currying-vs-partial-application.html">capítulo de currying</a>:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">h</span> = x =&gt; <span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> x + y
+<span class="hljs-title function_">h</span>(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) <span class="hljs-comment">// 3</span>
+
+<span class="hljs-keyword">const</span> h2 = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">x, y</span>) =&gt;</span> x + y)
+<span class="hljs-title function_">h2</span>(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) <span class="hljs-comment">// 3</span>
 </code></pre>
-<h3 id="exemplo">Exemplo</h3>
-<p>Para exemplificar vamos definir duas funções representando True e False, em que a T retorna o seu primeiro valor e F retorna o seu segundo valor</p>
+<h3 id="exemplo-verdadeiro-e-falso">Exemplo: verdadeiro e falso</h3>
+<p>Para mostrar como dá pra construir coisas só com funções, vamos definir duas funções que representam verdadeiro e falso: <code>T</code> devolve o primeiro valor que recebe, e <code>F</code> devolve o segundo.</p>
 <p><code>T ≡ λab.a   F ≡ λab.b</code></p>
-<p>Sendo aplicada parcialmente:</p>
+<p>Sem a abreviação:</p>
 <p><code>T ≡ λa.λb.a</code></p>
-<p>Em javascript:</p>
+<p>Em JavaScript:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> t = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a)
 <span class="hljs-keyword">const</span> f = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> b)
-<span class="hljs-keyword">const</span> <span class="hljs-title function_">display</span> = (<span class="hljs-params">boleano</span>) =&gt; <span class="hljs-title function_">boleano</span>(<span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>)
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">display</span> = (<span class="hljs-params">booleano</span>) =&gt; <span class="hljs-title function_">booleano</span>(<span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>)
 
-<span class="hljs-title function_">display</span>(t) <span class="hljs-comment">//true</span>
-<span class="hljs-title function_">display</span>(f) <span class="hljs-comment">//false</span>
+<span class="hljs-title function_">display</span>(t) <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">display</span>(f) <span class="hljs-comment">// false</span>
 </code></pre>
-<p>Já conseguimos sinalizar se algo é verdadeiro ou falso a partir de calculo lambda apenas aplicando a função display(t) ou display(f).
-No nosso exemplo, um booleano é uma função, mas como fariamos uma negação?</p>
+<p>Já conseguimos representar verdadeiro e falso usando só cálculo lambda, e ver o resultado com <code>display(t)</code> ou <code>display(f)</code>. No nosso exemplo, um booleano é uma função. Mas como faríamos uma negação?</p>
 <p><code>NOT ≡ λx.xFT</code></p>
-<p>NOT é uma função que recebe um booleano e retorna a aplicação do booleano nos parametros F e T.</p>
+<p><code>NOT</code> é uma função que recebe um booleano e o aplica aos parâmetros <code>F</code> e <code>T</code>. Se <code>x</code> for <code>T</code>, ele escolhe o primeiro, <code>F</code>; se for <code>F</code>, escolhe o segundo, <code>T</code>.</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">not</span> = x =&gt; <span class="hljs-title function_">x</span>(f, t)
 
-<span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(t))
+<span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(t)) <span class="hljs-comment">// false</span>
 </code></pre>
-<p>O AND e OR recebem dois booleanos, o AND aplica o primeiro a em b e F(função false) e o or aplica o primeiro a em t(função true) e b.</p>
+<p><code>AND</code> e <code>OR</code> recebem dois booleanos. O <code>AND</code> aplica o primeiro em <code>b</code> e <code>F</code>; o <code>OR</code> aplica o primeiro em <code>T</code> e <code>b</code>.</p>
 <p><code>AND ≡ λab.abF</code>
-<code>OR ≡ λab.aTb.</code></p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> and = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> <span class="hljs-title function_">a</span>(b , f))
+<code>OR ≡ λab.aTb</code></p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> and = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> <span class="hljs-title function_">a</span>(b, f))
 <span class="hljs-keyword">const</span> or = <span class="hljs-title function_">curry</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> <span class="hljs-title function_">a</span>(t, b))
 
-<span class="hljs-title function_">display</span>(<span class="hljs-title function_">and</span>(t)(f)) <span class="hljs-comment">//false</span>
-<span class="hljs-title function_">display</span>(<span class="hljs-title function_">and</span>(t)(t)) <span class="hljs-comment">//true</span>
-<span class="hljs-title function_">display</span>(<span class="hljs-title function_">or</span>(t)(f)) <span class="hljs-comment">//true</span>
+<span class="hljs-title function_">display</span>(<span class="hljs-title function_">and</span>(t)(f)) <span class="hljs-comment">// false</span>
+<span class="hljs-title function_">display</span>(<span class="hljs-title function_">and</span>(t)(t)) <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">display</span>(<span class="hljs-title function_">or</span>(t)(f)) <span class="hljs-comment">// true</span>
 <span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(<span class="hljs-title function_">or</span>(t)(f))) <span class="hljs-comment">// false</span>
-<span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(<span class="hljs-title function_">and</span>(t)(<span class="hljs-title function_">or</span>(t)(f)))) <span class="hljs-comment">//false</span>
+<span class="hljs-title function_">display</span>(<span class="hljs-title function_">not</span>(<span class="hljs-title function_">and</span>(t)(<span class="hljs-title function_">or</span>(t)(f)))) <span class="hljs-comment">// false</span>
 </code></pre>
-<p>E em Scheme, o dialeto LISP criado por Guy Steele ficamos mais próximo ainda da sintaxe do cálculo lambda:</p>
+<p>E em Scheme, o dialeto de LISP criado por Sussman e Steele, ficamos mais próximos ainda da sintaxe do cálculo lambda:</p>
 <pre><code class="lang-scheme">(<span class="hljs-name"><span class="hljs-built_in">define</span></span> T (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (a b) a))
 (<span class="hljs-name"><span class="hljs-built_in">define</span></span> F (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (a b) b))
 (<span class="hljs-name"><span class="hljs-built_in">define</span></span> NOT (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (x) (<span class="hljs-name">x</span> F T)))
 (<span class="hljs-name"><span class="hljs-built_in">define</span></span> AND (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (b1 b2) (<span class="hljs-name">b1</span> b2 F)))
 (<span class="hljs-name"><span class="hljs-built_in">define</span></span> OR (<span class="hljs-name"><span class="hljs-built_in">lambda</span></span> (b1 b2) (<span class="hljs-name">b1</span> T b2)))
 </code></pre>
-<p>Exemplo sensacional pego <a href="http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/" target="_blank">daqui</a> e transformado em JS</p>
-<h2 id="funções-computáveis">Funções Computáveis</h2>
-<p>No Cálulo Lambda, diz-se que uma função F : N → N é computável se e somente se existir uma expressão-lambda f tal que:</p>
-<p><code>∀x, y ∈ N, F(x) = y ⇔ f x = β y</code></p>
-<p>β é chamada <em>igualdade beta</em>, serve para estabelecer a equivalênia entre termos de uma equação envolvendo termos lambda</p>
-<p>λ-termo ou expressão lambda é definida de forma indutiva sobre um conjunto de identificadores {x, y, z, u, v...}, sendo esses identificadores representações de variaveis:
-Sendo assim uma variável (também chamada <em>átomo</em>) é um λ-termo.</p>
-<p>A linguagem lambda é composta de todos os λ-termos que podem ser construídos sobre um certo conjunto de identificadores e trata-se de uma linguagem om apenas dois operadores ou comandos: <strong>aplicação de função
-à argumentos (chamada de função) e abstração (definição de função).</strong></p>
-<p><strong>Aplicação</strong>: Função é concebida como abstração</p>
-<p><code>f(x) = a</code> pode ser escrito como <code>λa</code></p>
-<p><code>g(x) = x</code> pode ser escrito como <code>λx</code></p>
-<p><strong>Abstração</strong>: Uma função composta é conhecida como aplicação</p>
-<p><code>f(3)</code> pode ser escrito como <code>λa(3)</code></p>
-<p><code>f(g(x))</code> pode ser escrito como <code>(λa)(λx)</code></p>
-<p><em>O símbolo ≡ é usado para denotar a equivalênia sintátia de λ-termos.</em></p>
+<p>Exemplo sensacional pego <a href="http://blog.caelum.com.br/comecando-com-o-calculo-lambda-e-a-programacao-funcional-de-verdade/" target="_blank">daqui</a> e transformado em JS.</p>
+<h2 id="funções-computáveis">Funções computáveis</h2>
+<p>No cálculo lambda, diz-se que uma função <code>F : N → N</code> é <strong>computável</strong> se e somente se existir uma expressão lambda <code>f</code> tal que:</p>
+<p><code>∀x, y ∈ N, F(x) = y ⇔ f x =β y</code></p>
+<p>Aqui <code>x</code> e <code>y</code> são números representados como termos (os numerais de Church), e <code>=β</code> é a <strong>igualdade beta</strong>: dois termos são β-iguais quando dá pra chegar de um no outro por uma sequência de reduções β (ou das reduções ao contrário). Em outras palavras, a função é computável se existe um programa que, aplicado à entrada, se reduz até a saída.</p>
+<p>Lembrando a <a href="#defini%C3%A7%C3%A3o">definição</a>: a linguagem lambda tem só duas operações além das variáveis:</p>
+<p><strong>Abstração</strong>, a definição de uma função:</p>
+<p><code>f(x) = x + 1</code> pode ser escrito como <code>λx.x + 1</code></p>
+<p><code>g(x) = x</code> pode ser escrito como <code>λx.x</code></p>
+<p><strong>Aplicação</strong>, a chamada de uma função a um argumento:</p>
+<p><code>f(3)</code> pode ser escrito como <code>(λx.x + 1) 3</code></p>
+<p><code>f(g(x))</code> pode ser escrito como <code>(λx.x + 1) ((λx.x) x)</code></p>
+<p><em>O símbolo <code>≡</code> é usado para denotar a equivalência sintática de λ-termos.</em> Com as convenções da <a href="#sintaxe">sintaxe</a>, estes pares são o mesmo termo, com e sem todos os parênteses:</p>
 <ul>
-<li>xyz(yx) ≡ (((xy)z)(yx))</li>
-<li>λx.(uxy) ≡ (λx.((ux)y))</li>
-<li>λu.u(λx.y) ≡ (λu.(u(λx.y)))</li>
-<li>(λu.vuu)zy ≡ (((λu.((vu)u))z)y)</li>
-<li>ux(yz)(λv.vy) ≡ (((ux)(yz))(λv.(vy)))</li>
-<li>(λxyz.xz(yz))uvw ≡ (λx.(λy.(λz.((xz)(yz)))))u)v)w)</li>
+<li><code>xyz(yx) ≡ (((xy)z)(yx))</code></li>
+<li><code>λx.(uxy) ≡ (λx.((ux)y))</code></li>
+<li><code>λu.u(λx.y) ≡ (λu.(u(λx.y)))</code></li>
+<li><code>(λu.vuu)zy ≡ (((λu.((vu)u))z)y)</code></li>
+<li><code>ux(yz)(λv.vy) ≡ (((ux)(yz))(λv.(vy)))</code></li>
+<li><code>(λxyz.xz(yz))uvw ≡ ((((λx.(λy.(λz.((xz)(yz)))))u)v)w)</code></li>
 </ul>
 <h3 id="exemplos">Exemplos</h3>
-<p>Dada uma função <code>λx.x*x*x</code>
-dizemos que <code>λx.x*x*x(2) é uma aplicação dessa função que reduz em 8</code></p>
-<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">cube</span> = x =&gt; x * x * x <span class="hljs-comment">//função</span>
-<span class="hljs-title function_">cube</span>(<span class="hljs-number">2</span>) <span class="hljs-comment">//aplicação da função para 2 a reduzindo em 8</span>
+<p>Dada a função <code>λx.x*x*x</code>, dizemos que <code>(λx.x*x*x) 2</code> é uma aplicação dessa função, que se reduz a <code>8</code>.</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">cube</span> = x =&gt; x * x * x <span class="hljs-comment">// função</span>
+<span class="hljs-title function_">cube</span>(<span class="hljs-number">2</span>) <span class="hljs-comment">// aplicação da função a 2, que se reduz a 8</span>
 </code></pre>
 <h3 id="comprimento">Comprimento</h3>
-<p>O comprimento de um λ-termo M (lgh(M)) é o número total de ocorrênias de átomos em M, em que, para todo átomo a, lgh(a) = 1;
-Se M ≡ x(λy.yux) então lgh(M) = 5</p>
-<p>lgh(MN) = lgh(M) + lgh(N);
- e lgh(λx.M) = 1 + lgh(M)</p>
-<h2 id="ocorrencia">Ocorrencia</h2>
-<p>Sejam P e Q dois λ-termos. A relação P ocorre em Q (ou ainda, P está
-contido em Q, Q contém P ou P é subtermo de Q) é definida de forma indutiva:</p>
+<p>O comprimento de um λ-termo <code>M</code>, escrito <code>lgh(M)</code>, é o número total de ocorrências de átomos (variáveis) em <code>M</code>:</p>
 <ul>
-<li>P ocorre em P ;</li>
-<li>Se P oorre em M ou em N , então P ocorre em (MN);</li>
-<li>Se P ocorre em M ou P ≡ x então P oorre em (λx.M).</li>
+<li><code>lgh(a) = 1</code> para todo átomo <code>a</code>;</li>
+<li><code>lgh(MN) = lgh(M) + lgh(N)</code>;</li>
+<li><code>lgh(λx.M) = 1 + lgh(M)</code>.</li>
 </ul>
-<h3 id="exemplo-1">Exemplo</h3>
-<p>No termo ((xy)(λx.(xy))) existem duas ocorrênias de (xy) e três de x.</p>
-<p>As ocorrênias de xy em λxy.xy são λxy.xy ≡ (λx.(λy.( xy ))).</p>
-<p>Para uma paticular ocorrênia de λx.M em P, a ocorrênia de M é chamada de escopo da ocorrênia de λx à esquerda.</p>
-<p>P ≡ (λy.yx(λx.y(λy.z)x))vw</p>
+<p>Se <code>M ≡ x(λy.yux)</code>, então <code>lgh(M) = 5</code>.</p>
+<h2 id="ocorrência">Ocorrência</h2>
+<p>Sejam <code>P</code> e <code>Q</code> dois λ-termos. A relação "P ocorre em Q" (ou "P está contido em Q", "Q contém P", "P é subtermo de Q") é definida de forma indutiva:</p>
 <ul>
-<li>O escopo do λy mais à esquerda é yx(λx.y(λy.z)x);</li>
-<li>O escopo do λx é y(λy.z)x;</li>
-<li>O escopo do λy mais à direita é z.</li>
+<li><code>P</code> ocorre em <code>P</code>;</li>
+<li>se <code>P</code> ocorre em <code>M</code> ou em <code>N</code>, então <code>P</code> ocorre em <code>(MN)</code>;</li>
+<li>se <code>P</code> ocorre em <code>M</code> ou <code>P ≡ x</code>, então <code>P</code> ocorre em <code>(λx.M)</code>.</li>
 </ul>
-<h2 id="variaveis-livre-e-ligadas">Variaveis Livre e Ligadas</h2>
-<p>A ocorrênia de uma variável x em um termo P é dita:</p>
-<ul>
-<li><p>Ligada se ela está no escopo de um λx em P ;</p>
-</li>
-<li><p>Ligada e ligadora se e somente se ela é o x em λx;</p>
-</li>
-<li><p>Livre caso contrário.</p>
-</li>
-<li><p>Se x tem pelo menos uma ocorrênia ligadora em P , x é chamada de variável ligada de P ;</p>
-</li>
-<li><p>Se x tem pelo menos uma ocorrênia livre em P , x é chamada variável livre de P ;</p>
-</li>
-<li><p>O conjunto de todas as variáveis livres de P chamado FV (P);</p>
-</li>
-<li><p>Um termo que não contém variáveis livres é chamado fechado.</p>
-</li>
-</ul>
-<h3 id="exemplo-2">Exemplo</h3>
-<p>Dada a expressão:</p>
-<p><code>(λx.x + y)(4)</code></p>
-<p>Para avalia-lá é necessário saber o valor de y, não é necessário se preocupar com o valor de x pois ele é um parametro formal da expressão. x ocorre ligado ao λx, e será substituido assim que o argumento 4 for aplicado ao argumento. Já o y, não é ligado a nada e assim fica livre na expressão.</p>
-<p><code>λx.(((ly.(λ + z) 7) + x)</code></p>
-<p>Nesse exemplo temos x e y ocorrendo ligados e z sendo livre.
-Agora considere o termo:</p>
+<h3 id="exemplo">Exemplo</h3>
+<p>No termo <code>((xy)(λx.(xy)))</code> existem duas ocorrências de <code>(xy)</code> e três de <code>x</code>.</p>
+<p>Para uma ocorrência particular de <code>λx.M</code> dentro de <code>P</code>, o termo <code>M</code> é chamado de <strong>escopo</strong> dessa ocorrência de <code>λx</code>.</p>
 <p><code>P ≡ (λy.yx(λx.y(λy.z)x))vw</code></p>
 <ul>
-<li>Todos os quatro y são ligados;</li>
-<li>Os y mais à esquerda e mais à direita são ligadores;</li>
-<li>O x mais à esquerda é livre;</li>
-<li>O x central é ligado e ligador;</li>
-<li>O x mais à direita é ligado mas não ligador;</li>
-<li>z, v e w são livres.</li>
-<li>Logo, F V (P) = {x, z, v, w}; x, nesse caso, é uma variável ligada e também livre de P .</li>
+<li>o escopo do <code>λy</code> mais à esquerda é <code>yx(λx.y(λy.z)x)</code>;</li>
+<li>o escopo do <code>λx</code> é <code>y(λy.z)x</code>;</li>
+<li>o escopo do <code>λy</code> mais à direita é <code>z</code>.</li>
 </ul>
-<p>Um exemplo de substituição seria: </p>
-<pre><code>[(λy.xy)/x](λy.x(λx.x))
-[(λy.(xy))/x](λy.(x(λx.x))) (Reescrita com todos os parênteses)
-λy.([λy.(xy)/x](x(λx.x))) (Aplicação da regra)
-λy.([λy.(xy)/x]x)([λy.(xy)/x](λx.x)) (Aplicação da regra)
-λy.(λy.(xy))([λy.(xy)/x](λx.x)) (Aplicação da regra)
-λy.((λy.(xy))(λx.x)) (Aplicação da regra)
-λy.(λy.xy)(λx.x) (Remoção dos parênteses desnecessários)
-</code></pre>
-<h3 id="conversão-α-renomeação">Conversão α (renomeação)</h3>
-<p>A conversão-a é o nome dado à operação de mudança de nome (consistente) de um parâmetro formal.</p>
-<p>Seja P um termo que contém uma ocorrênia de λx.M e suponha que y /∈ FV(M).<em>(/∈ = Simbolo de não contem)</em>
-A substituição de: λx.M por λy.[y/x]M é chamada de troca de variável livre, ou conversão alpha em P. Se P pode ser tranformado em Q por meio de uma série finita de conversões alpha, diz-se que P e Q são congruentes e então que P é α-conversível para Q</p>
-<pre><code>P = (λx.x + 1) 
-Q = (λx.y + 1)
-</code></pre>
-<p>As duas abstrações são equivalentes e a conversão α-conversão nos permite mudar o nome do parâmetro formal de uma abstração lambda.
-sendo denotado como:</p>
-<p><code>P ≡α Q</code></p>
-<pre><code>λxy.x(xy) ≡ λx.(λy.x(xy))
-          ≡ α λx.(λv.x(xv))
-          ≡ α λu.(λv.u(uv))
-          ≡ λuv.u(uv))
-</code></pre>
-<p>Para todos P, Q e R:</p>
+<h2 id="variáveis-livres-e-ligadas">Variáveis livres e ligadas</h2>
+<p>A ocorrência de uma variável <code>x</code> em um termo <code>P</code> é dita:</p>
 <ul>
-<li>(reflexividade) P ≡α P ;</li>
-<li>(transitividade) P ≡α Q, Q ≡α R ⇒ P ≡α R;</li>
-<li>(simetria) P ≡α Q ⇒ Q ≡α P .</li>
+<li><strong>ligada</strong>, se ela está no escopo de um <code>λx</code> em <code>P</code>;</li>
+<li><strong>ligada e ligadora</strong>, se e somente se ela é o <code>x</code> do próprio <code>λx</code>;</li>
+<li><strong>livre</strong>, caso contrário.</li>
 </ul>
-<p>[TODO: Deixar legivel]</p>
-<h3 id="redução-β-aplicação">Redução β (aplicação)</h3>
-<p>Representa uma computação, a passagem de um estado de um
-programa para o estado seguinte, dentro do processo de geração de
-um resultado. Podemos interpretar no javascript como a aplicação de um argumento em uma função.</p>
-<p>A aplicação de um argumento à uma abstração lambda implica na substituição das ocorrências das variáveis correspondentes ao argumento. Sendo que funções também podem ser passadas como argumentos. sendo exemplificado como:</p>
-<p><code>λx.y.((λx.x - 3)(y) + x)(5)(6)</code>
-<code>λy.((λx.x - 3)(y) + 5)(6)</code>
-<code>((λx.x - 3)(6) + 5)</code>
-<code>((6 - 3) + 5)</code>
-<code>8</code></p>
-<p>Observe que o x mais interno não foi substituido na primeira redução, pois estava protegido pelo seu x ligado, já o primeiro x substituiu por 6 apenas seu x ligado.</p>
-<h2 id="forma-normal">Forma Normal</h2>
-<p>Representa um resultado de uma computação, um valor que não é
-passível de novas simplificações ou elaborações. Um termo Q que não possui nenhuma redução-β é chamado de forma normal-β. Sendo similar ao valor já avaliado de funções.
-Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos até retornarem um valor então diz-se que Q é uma formal normal-β de P.</p>
-<h3 id="fazendo-mais-churches-">Fazendo mais churches :)</h3>
+<p>E, a partir disso:</p>
+<ul>
+<li>se <code>x</code> tem pelo menos uma ocorrência ligadora em <code>P</code>, <code>x</code> é uma <strong>variável ligada</strong> de <code>P</code>;</li>
+<li>se <code>x</code> tem pelo menos uma ocorrência livre em <code>P</code>, <code>x</code> é uma <strong>variável livre</strong> de <code>P</code>;</li>
+<li>o conjunto de todas as variáveis livres de <code>P</code> se chama <code>FV(P)</code>;</li>
+<li>um termo sem variáveis livres é chamado <strong>fechado</strong>, ou <strong>combinador</strong> (assunto do <a href="../12-combinators/12-combinators.html">capítulo 12</a>).</li>
+</ul>
+<p>Em JavaScript é a mesma ideia: em <code>x =&gt; x + y</code>, o <code>x</code> é parâmetro (ligado) e o <code>y</code> precisa vir do escopo de fora (livre). É exatamente o <code>y</code> que uma closure captura.</p>
+<h3 id="exemplo-1">Exemplo</h3>
+<p>Dada a expressão:</p>
+<p><code>(λx.x + y) 4</code></p>
+<p>Para avaliá-la, precisamos saber o valor de <code>y</code>. Não precisamos nos preocupar com <code>x</code>, porque ele é o parâmetro formal: <code>x</code> está ligado ao <code>λx</code> e será substituído assim que o argumento <code>4</code> for aplicado. Já o <code>y</code> não está ligado a nada, então fica livre na expressão.</p>
+<p><code>λx.(((λy.y + z) 7) + x)</code></p>
+<p>Nesse exemplo, <code>x</code> e <code>y</code> ocorrem ligados e <code>z</code> é livre.</p>
+<p>Agora considere o termo:</p>
+<p><code>P ≡ (λy.yx(λx.y(λy.z)x))vw</code></p>
+<ul>
+<li>todos os quatro <code>y</code> são ligados;</li>
+<li>os <code>y</code> mais à esquerda e mais à direita são ligadores;</li>
+<li>o <code>x</code> mais à esquerda é livre;</li>
+<li>o <code>x</code> central é ligado e ligador;</li>
+<li>o <code>x</code> mais à direita é ligado, mas não ligador;</li>
+<li><code>z</code>, <code>v</code> e <code>w</code> são livres.</li>
+</ul>
+<p>Logo, <code>FV(P) = {x, z, v, w}</code>. Repare que <code>x</code>, nesse caso, é ao mesmo tempo uma variável ligada e uma variável livre de <code>P</code>, porque aparece das duas formas.</p>
+<h2 id="substituição">Substituição</h2>
+<p>Antes de reduzir qualquer coisa, precisamos dizer o que é <strong>substituir</strong> uma variável por um termo. Escrevemos <code>[N/x]M</code> para "substituir as ocorrências livres de <code>x</code> em <code>M</code> por <code>N</code>". As regras são:</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[N/x]x</code></td>
+<td><code>N</code></td>
+</tr>
+<tr>
+<td><code>[N/x]y</code> (com <code>y ≠ x</code>)</td>
+<td><code>y</code></td>
+</tr>
+<tr>
+<td><code>[N/x](P Q)</code></td>
+<td><code>([N/x]P)([N/x]Q)</code></td>
+</tr>
+<tr>
+<td><code>[N/x](λx.P)</code></td>
+<td><code>λx.P</code>, porque aqui <code>x</code> está ligado e a substituição para</td>
+</tr>
+<tr>
+<td><code>[N/x](λy.P)</code> (com <code>y ≠ x</code> e <code>y ∉ FV(N)</code>)</td>
+<td><code>λy.[N/x]P</code></td>
+</tr>
+<tr>
+<td><code>[N/x](λy.P)</code> (com <code>y ∈ FV(N)</code>)</td>
+<td>primeiro renomeie <code>y</code> para uma variável nova (conversão α) e depois substitua</td>
+</tr>
+</tbody></table>
+<p>O último caso existe para evitar a <strong>captura de variável</strong>. Veja o que acontece se substituirmos sem cuidado:</p>
+<pre><code>[y/x](λy.x)  =  λy.y    ✗  o y livre foi "capturado" pelo λy e virou a identidade
+[y/x](λy.x)  =  λz.y    ✓  renomeamos o λy para λz antes
+</code></pre>
+<p><code>λy.x</code> é uma função que ignora o argumento e devolve <code>x</code>. Depois de colocar <code>y</code> no lugar de <code>x</code>, ela deveria ignorar o argumento e devolver <code>y</code>, e não virar a função identidade. Em JavaScript isso aparece como <em>shadowing</em>: dentro de <code>y =&gt; x</code>, se alguém renomear <code>x</code> para <code>y</code>, a variável de fora fica inacessível.</p>
+<p>Um exemplo completo, passo a passo:</p>
+<pre><code>[(λy.xy)/x](λy.x(λx.x))
+[(λy.(xy))/x](λy.(x(λx.x)))        reescrita com todos os parênteses
+λy.([λy.(xy)/x](x(λx.x)))          aplicação da regra (y não é livre em λy.(xy))
+λy.([λy.(xy)/x]x)([λy.(xy)/x](λx.x))  aplicação da regra
+λy.(λy.(xy))([λy.(xy)/x](λx.x))    aplicação da regra
+λy.((λy.(xy))(λx.x))               o λx.x protege o seu x: nada muda
+λy.(λy.xy)(λx.x)                   remoção dos parênteses desnecessários
+</code></pre>
+<h2 id="conversão-α-renomeação">Conversão α (renomeação)</h2>
+<p>O nome de um parâmetro não importa. <code>λx.x + 1</code> e <code>λy.y + 1</code> são a mesma função, do mesmo jeito que <code>x =&gt; x + 1</code> e <code>y =&gt; y + 1</code> são a mesma função em JavaScript. A <strong>conversão α</strong> é justamente a operação de trocar o nome de um parâmetro, de forma consistente:</p>
+<p><code>λx.M  ≡α  λy.[y/x]M</code>, desde que <code>y</code> não seja livre em <code>M</code>.</p>
+<p>Se um termo <code>P</code> pode ser transformado em <code>Q</code> por uma série de conversões α, dizemos que <code>P</code> e <code>Q</code> são <strong>α-equivalentes</strong> e escrevemos <code>P ≡α Q</code>.</p>
+<pre><code>P = λx.x + 1
+Q = λy.y + 1
+
+P ≡α Q
+</code></pre>
+<p>A condição "<code>y</code> não é livre em <code>M</code>" é importante. <code>λx.x + y</code> <strong>não</strong> é α-equivalente a <code>λy.y + y</code>: ao renomear <code>x</code> para <code>y</code>, o <code>y</code> que era livre (vinha de fora) seria capturado e a função passaria a dobrar o argumento.</p>
+<p>Um exemplo com dois parâmetros:</p>
+<pre><code>λxy.x(xy)  ≡   λx.(λy.x(xy))
+           ≡α  λx.(λv.x(xv))     renomeia y para v
+           ≡α  λu.(λv.u(uv))     renomeia x para u
+           ≡   λuv.u(uv)
+</code></pre>
+<p>Em JavaScript, <code>x =&gt; y =&gt; x(x(y))</code> e <code>u =&gt; v =&gt; u(u(v))</code> são a mesma função: aplicam o primeiro argumento duas vezes no segundo. (Guarde essa função, ela é o número 2 na seção de numerais de Church.)</p>
+<p>A α-equivalência se comporta como uma igualdade. Para todos <code>P</code>, <code>Q</code> e <code>R</code>:</p>
+<ul>
+<li><strong>reflexividade:</strong> <code>P ≡α P</code>;</li>
+<li><strong>transitividade:</strong> se <code>P ≡α Q</code> e <code>Q ≡α R</code>, então <code>P ≡α R</code>;</li>
+<li><strong>simetria:</strong> se <code>P ≡α Q</code>, então <code>Q ≡α P</code>.</li>
+</ul>
+<h2 id="redução-β-aplicação">Redução β (aplicação)</h2>
+<p>A redução β é a computação propriamente dita: a passagem de um estado do programa para o seguinte. Em JavaScript, é o que acontece quando chamamos uma função: o argumento entra no lugar do parâmetro dentro do corpo.</p>
+<p>A regra é uma só:</p>
+<p><code>(λx.M) N  →β  [N/x]M</code></p>
+<p>Um termo da forma <code>(λx.M) N</code>, uma função aplicada a um argumento, é chamado de <strong>redex</strong> (de <em>reducible expression</em>). Reduzir é escolher um redex e trocá-lo pelo corpo da função com o argumento substituído. Como funções também podem ser argumentos, o resultado pode criar novos redexes, e o processo continua.</p>
+<p>Um exemplo com uma função dentro da outra:</p>
+<pre><code>(λx.λy.(((λx.x − 3) y) + x)) 5 6
+→β  (λy.(((λx.x − 3) y) + 5)) 6     x := 5
+→β  ((λx.x − 3) 6) + 5              y := 6
+→β  (6 − 3) + 5                     x := 6, na função de dentro
+→   8
+</code></pre>
+<p>Observe que, no primeiro passo, só o <code>x</code> de fora virou <code>5</code>. O <code>x</code> da função de dentro estava protegido pelo seu próprio <code>λx</code>, e só foi substituído no terceiro passo, quando aquela função recebeu o <code>6</code>. Em JavaScript:</p>
+<pre><code class="lang-javascript">(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> ((<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x - <span class="hljs-number">3</span>)(y)) + x)(<span class="hljs-number">5</span>)(<span class="hljs-number">6</span>) <span class="hljs-comment">// 8</span>
+</code></pre>
+<p>Agora com os booleanos do começo do capítulo. Lembrando que <code>T ≡ λa.λb.a</code>, <code>F ≡ λa.λb.b</code> e <code>NOT ≡ λx.x F T</code>:</p>
+<pre><code>NOT T
+≡   (λx.x F T) T
+→β  T F T                  x := T
+≡   (λa.λb.a) F T
+→β  (λb.F) T               a := F
+→β  F                      b := T, que é ignorado
+</code></pre>
+<p>E <code>AND T F</code>, com <code>AND ≡ λa.λb.a b F</code>:</p>
+<pre><code>(λa.λb.a b F) T F
+→β  (λb.T b F) F           a := T
+→β  T F F                  b := F
+≡   (λa.λb.a) F F
+→β  (λb.F) F
+→β  F
+</code></pre>
+<p>Sem <code>if</code>, sem tabela verdade: só substituição.</p>
+<h2 id="estratégias-de-avaliação">Estratégias de avaliação</h2>
+<p>Um termo pode ter mais de um redex ao mesmo tempo. Qual reduzir primeiro? As duas estratégias clássicas são:</p>
+<ul>
+<li><strong>ordem aplicativa</strong> (<em>call-by-value</em>): reduz primeiro os argumentos e só depois aplica a função;</li>
+<li><strong>ordem normal</strong> (<em>call-by-name</em>): reduz primeiro o redex mais externo e mais à esquerda, ou seja, aplica a função antes de avaliar os argumentos.</li>
+</ul>
+<p>Na maior parte das vezes, as duas chegam ao mesmo lugar:</p>
+<pre><code>Ordem aplicativa                     Ordem normal
+(λx.x + x) ((λy.y * 2) 3)            (λx.x + x) ((λy.y * 2) 3)
+→β (λx.x + x) 6                      →β ((λy.y * 2) 3) + ((λy.y * 2) 3)
+→β 6 + 6                             →β 6 + ((λy.y * 2) 3)
+→  12                                →β 6 + 6
+                                     →  12
+</code></pre>
+<p>A ordem normal fez trabalho repetido, porque copiou o argumento sem avaliar e depois avaliou duas vezes. Mas ela tem uma vantagem importante: <strong>nunca avalia o que não vai usar</strong>. Veja o termo <code>Ω</code> ("ômega"), que aplica uma função que se auto-aplica a ela mesma:</p>
+<p><code>Ω ≡ (λx.x x)(λx.x x)</code></p>
+<p>Reduzir <code>Ω</code> dá… <code>Ω</code> de novo, para sempre. Agora considere <code>(λx.λy.y) Ω</code>, uma função que ignora o primeiro argumento:</p>
+<ul>
+<li>na <strong>ordem normal</strong>, aplicamos a função primeiro, o <code>Ω</code> é descartado, e o resultado é <code>λy.y</code>;</li>
+<li>na <strong>ordem aplicativa</strong>, tentamos reduzir o argumento <code>Ω</code> primeiro e nunca terminamos.</li>
+</ul>
+<p>Existe um teorema que garante: <strong>se um termo tem forma normal, a ordem normal sempre a encontra.</strong> A ordem aplicativa pode se perder no caminho.</p>
+<p>JavaScript usa a <strong>ordem aplicativa</strong>: todos os argumentos são avaliados antes de a função ser chamada. Dá pra ver isso acontecendo:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">omega</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">w</span> = x =&gt; <span class="hljs-title function_">x</span>(x)
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">w</span>(w)
+}
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">ignoraOPrimeiro</span> = x =&gt; <span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> y
+
+<span class="hljs-title function_">ignoraOPrimeiro</span>(<span class="hljs-title function_">omega</span>())     <span class="hljs-comment">// RangeError: Maximum call stack size exceeded</span>
+<span class="hljs-title function_">ignoraOPrimeiro</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">omega</span>()) <span class="hljs-comment">// y =&gt; y, porque o ômega nunca é chamado</span>
+</code></pre>
+<p>Para simular a ordem normal em JavaScript, embrulhamos o argumento numa função sem parâmetros, um <em>thunk</em>, e só chamamos se precisar. É a mesma técnica que usamos na seção de numerais de Church para o combinador Z e para os ramos do "if" recursivo. As únicas construções preguiçosas que o JavaScript tem por padrão são <code>&amp;&amp;</code>, <code>||</code>, <code>??</code> e o ternário <code>? :</code>, que só avaliam o lado que vão usar.</p>
+<p>Haskell faz o contrário: é <strong>preguiçoso</strong> (<em>call-by-need</em>), uma ordem normal que guarda o resultado de cada argumento para não calcular duas vezes.</p>
+<h2 id="forma-normal">Forma normal</h2>
+<p>A forma normal representa o resultado de uma computação: um valor que não pode mais ser simplificado. Um termo que não tem nenhum redex está em <strong>forma normal β</strong>. Se um termo <code>P</code> se reduz a um termo <code>Q</code> em forma normal, dizemos que <code>Q</code> é a forma normal de <code>P</code>, assim como o valor já calculado de uma expressão.</p>
+<ul>
+<li><code>λx.x</code> já está em forma normal.</li>
+<li><code>(λx.x) y</code> não está: tem um redex, e se reduz a <code>y</code>, que está.</li>
+<li><code>λx.(λy.y) x</code> não está: o redex fica dentro do corpo, e se reduz a <code>λx.x</code>.</li>
+<li><code>Ω</code> <strong>não tem</strong> forma normal: toda redução devolve <code>Ω</code> de novo. É o equivalente a um loop infinito, ou, em JavaScript, a um estouro de pilha.</li>
+</ul>
+<p>Duas perguntas naturais: a ordem em que reduzimos muda a resposta? E dá pra saber se um termo tem forma normal?</p>
+<p>A primeira resposta é o <strong>teorema de Church–Rosser</strong> (1936): se um termo <code>M</code> pode ser reduzido a <code>N₁</code> e também a <code>N₂</code>, sempre existe um termo <code>P</code> ao qual <code>N₁</code> e <code>N₂</code> se reduzem. Consequência: <strong>se a forma normal existe, ela é única</strong> (a menos de renomear variáveis). A ordem de avaliação muda se você chega lá, como vimos com o <code>Ω</code>, mas nunca muda onde você chega.</p>
+<p>A segunda resposta é <strong>não</strong>, e foi exatamente isso que Church provou em 1936, como contamos na <a href="#um-pouco-de-hist%C3%B3ria">história</a>: não existe um termo lambda capaz de decidir se outro termo tem forma normal. É o mesmo resultado que, com máquinas, ficou conhecido como <strong>problema da parada</strong>.</p>
+<h2 id="funções-anônimas">Funções anônimas</h2>
+<p>No cálculo lambda, nenhuma função tem nome. Quando escrevemos <code>NOT ≡ λx.x F T</code>, o <code>NOT</code> é só um apelido para nós, leitores: daria pra trocar cada <code>NOT</code> pelo termo inteiro, como uma macro, e nada mudaria.</p>
+<p>Em JavaScript, funções anônimas estão por toda parte:</p>
+<pre><code class="lang-javascript">[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x * <span class="hljs-number">2</span>)              <span class="hljs-comment">// callback</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">'oi'</span>), <span class="hljs-number">1000</span>)
+<span class="hljs-title function_">fetch</span>(url).<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">resposta</span> =&gt;</span> resposta.<span class="hljs-title function_">json</span>())
+
+<span class="hljs-comment">// antes do ES2015, a mesma ideia era escrita assim:</span>
+[<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>].<span class="hljs-title function_">map</span>(<span class="hljs-keyword">function</span> (<span class="hljs-params">x</span>) { <span class="hljs-keyword">return</span> x * <span class="hljs-number">2</span> })
+</code></pre>
+<p>Uma função anônima chamada na hora é, literalmente, um redex. Essa forma ficou conhecida como IIFE (<em>Immediately Invoked Function Expression</em>):</p>
+<pre><code class="lang-javascript">(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> x * <span class="hljs-number">2</span>)(<span class="hljs-number">21</span>) <span class="hljs-comment">// 42, que é (λx.x * 2) 21 →β 42</span>
+</code></pre>
+<p>Antes do <code>let</code> e dos módulos, a IIFE era o jeito de criar um escopo privado em JavaScript:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> contador = (<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> total = <span class="hljs-number">0</span>           <span class="hljs-comment">// ninguém de fora acessa</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> ++total
+})()
+
+<span class="hljs-title function_">contador</span>() <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">contador</span>() <span class="hljs-comment">// 2</span>
+</code></pre>
+<p>Isso também mostra a ideia do Landin que comentamos na história: <strong>declarar uma variável é aplicar uma função</strong>. Estes dois trechos são equivalentes:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> x = <span class="hljs-number">5</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x * <span class="hljs-number">2</span>)
+
+;(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(x * <span class="hljs-number">2</span>))(<span class="hljs-number">5</span>)
+</code></pre>
+<p>Quando escrevemos <code>const dobro = x =&gt; x * 2</code>, a função continua anônima. O que tem nome é a variável que guarda a função (o JavaScript até usa esse nome para preencher <code>dobro.name</code>, mas isso é conveniência da linguagem).</p>
+<p>O problema aparece na <strong>recursão</strong>. Para uma função chamar a si mesma, ela precisa de um nome:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">fact</span> = n =&gt; n === <span class="hljs-number">0</span> ? <span class="hljs-number">1</span> : n * <span class="hljs-title function_">fact</span>(n - <span class="hljs-number">1</span>)
+<span class="hljs-comment">//                                  ^^^^ o corpo usa o nome "fact"</span>
+</code></pre>
+<p>No cálculo lambda isso é impossível, porque não existe <code>fact</code> dentro do corpo. A solução é deixar que alguém de fora entregue a função para ela mesma, como argumento. É isso que os <strong>combinadores de ponto fixo</strong>, Y e Z, fazem:</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">Z</span> = f =&gt; (<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-title function_">x</span>(x)(v)))(<span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-title function_">x</span>(x)(v)))
+
+<span class="hljs-keyword">const</span> fact = <span class="hljs-title function_">Z</span>(<span class="hljs-function"><span class="hljs-params">self</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> n === <span class="hljs-number">0</span> ? <span class="hljs-number">1</span> : n * <span class="hljs-title function_">self</span>(n - <span class="hljs-number">1</span>))
+<span class="hljs-title function_">fact</span>(<span class="hljs-number">5</span>) <span class="hljs-comment">// 120</span>
+</code></pre>
+<p>Aqui o nome <code>fact</code> existe só para <em>nós</em> chamarmos a função no final. O corpo nunca se refere a <code>fact</code>: ele recebe a si mesmo no parâmetro <code>self</code>. A seção a seguir monta o Z do zero e explica por que o Y "de livro" não funciona em JavaScript (spoiler: é a ordem aplicativa que vimos em <a href="#estrat%C3%A9gias-de-avalia%C3%A7%C3%A3o">estratégias de avaliação</a>).</p>
+<h2 id="fazendo-mais-churches-">Fazendo mais churches :)</h2>
 <p>Até aqui usamos o <code>curry</code> do Ramda para escrever funções de dois argumentos. Daqui pra frente vamos ser mais puristas: <strong>só funções de um argumento</strong>, exatamente como no cálculo lambda, e nomes em maiúsculas, como aparecem na literatura. Esse jeito de representar dados usando apenas funções se chama <strong>Church encoding</strong>, em homenagem a Alonzo Church.</p>
 <p>Todo o código desta seção está em <a href="church.js"><code>church.js</code></a>, com testes em <a href="church.test.js"><code>church.test.js</code></a>. Rode <code>npm test</code> na raiz do repositório para conferir que tudo funciona.</p>
-<h4 id="booleanos-de-novo">Booleanos, de novo</h4>
+<h3 id="booleanos-de-novo">Booleanos, de novo</h3>
 <p>Os mesmos booleanos de antes, agora sem <code>curry</code>:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">TRUE</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> a
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">FALSE</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> b
@@ -662,7 +949,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <span class="hljs-title function_">IF</span>(<span class="hljs-title function_">OR</span>(<span class="hljs-variable constant_">FALSE</span>)(<span class="hljs-variable constant_">TRUE</span>))(<span class="hljs-string">'sim'</span>)(<span class="hljs-string">'não'</span>) <span class="hljs-comment">// 'sim'</span>
 </code></pre>
 <p>Repare que o <code>IF</code> nem precisava existir: o booleano <strong>já é</strong> a escolha entre dois caminhos. <code>IF</code> só deixa isso mais legível.</p>
-<h4 id="numerais-de-church">Numerais de Church</h4>
+<h3 id="numerais-de-church">Numerais de Church</h3>
 <p>Se não temos números, como contamos? A ideia de Church é que o número <em>n</em> é <strong>"aplicar uma função <em>n</em> vezes"</strong>:</p>
 <p><code>0 ≡ λf.λx.x</code>
 <code>1 ≡ λf.λx.f x</code>
@@ -680,7 +967,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 
 <span class="hljs-title function_">toInt</span>(<span class="hljs-variable constant_">THREE</span>) <span class="hljs-comment">// 3</span>
 </code></pre>
-<h4 id="aritmética">Aritmética</h4>
+<h3 id="aritmética">Aritmética</h3>
 <p>Com números sendo "repetições", as operações aparecem quase de graça:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">ADD</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">x</span> =&gt;</span> <span class="hljs-title function_">m</span>(f)(<span class="hljs-title function_">n</span>(f)(x)) <span class="hljs-comment">// aplica f n vezes, depois mais m vezes</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">MULT</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-title function_">m</span>(<span class="hljs-title function_">n</span>(f))           <span class="hljs-comment">// repete "aplicar f n vezes", m vezes</span>
@@ -692,7 +979,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">MULT</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>))  <span class="hljs-comment">// 8</span>
 <span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">EXP</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">THREE</span>))  <span class="hljs-comment">// 8</span>
 </code></pre>
-<h4 id="pares-e-o-predecessor">Pares e o predecessor</h4>
+<h3 id="pares-e-o-predecessor">Pares e o predecessor</h3>
 <p>Somar é fácil, mas <strong>subtrair</strong> é surpreendentemente difícil: um numeral só sabe aplicar <code>f</code> mais vezes, nunca "desaplicar". O próprio Church levou um tempo nesse problema, e quem resolveu foi seu aluno Stephen Kleene, no dentista, segundo a lenda.</p>
 <p>O truque é usar um <strong>par</strong> como memória. Primeiro, pares também são funções:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">PAIR</span> = a =&gt; <span class="hljs-function"><span class="hljs-params">b</span> =&gt;</span> <span class="hljs-function"><span class="hljs-params">f</span> =&gt;</span> <span class="hljs-title function_">f</span>(a)(b)
@@ -709,7 +996,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">SUB</span>(<span class="hljs-variable constant_">FIVE</span>)(<span class="hljs-variable constant_">TWO</span>))    <span class="hljs-comment">// 3</span>
 <span class="hljs-title function_">toInt</span>(<span class="hljs-title function_">SUB</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FIVE</span>))    <span class="hljs-comment">// 0: não existem negativos, a subtração para no zero</span>
 </code></pre>
-<h4 id="comparações">Comparações</h4>
+<h3 id="comparações">Comparações</h3>
 <p>Com subtração "travada no zero", comparar vira perguntar se sobrou alguma coisa:</p>
 <pre><code class="lang-javascript"><span class="hljs-keyword">const</span> <span class="hljs-title function_">IS_ZERO</span> = n =&gt; <span class="hljs-title function_">n</span>(<span class="hljs-function"><span class="hljs-params">_</span> =&gt;</span> <span class="hljs-variable constant_">FALSE</span>)(<span class="hljs-variable constant_">TRUE</span>) <span class="hljs-comment">// qualquer aplicação de f vira FALSE</span>
 <span class="hljs-keyword">const</span> <span class="hljs-title function_">LEQ</span> = m =&gt; <span class="hljs-function"><span class="hljs-params">n</span> =&gt;</span> <span class="hljs-title function_">IS_ZERO</span>(<span class="hljs-title function_">SUB</span>(m)(n)) <span class="hljs-comment">// m &lt;= n se m - n == 0</span>
@@ -718,7 +1005,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <span class="hljs-title function_">toBool</span>(<span class="hljs-title function_">LEQ</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>)) <span class="hljs-comment">// true</span>
 <span class="hljs-title function_">toBool</span>(<span class="hljs-title function_">EQ</span>(<span class="hljs-variable constant_">TWO</span>)(<span class="hljs-variable constant_">FOUR</span>))  <span class="hljs-comment">// false</span>
 </code></pre>
-<h4 id="recursão-sem-nome-o-combinador-y">Recursão sem nome: o combinador Y</h4>
+<h3 id="recursão-sem-nome-o-combinador-y">Recursão sem nome: o combinador Y</h3>
 <p>Falta uma peça: no cálculo lambda as funções não têm nome, então uma função não pode chamar a si mesma. A saída é o <strong>combinador de ponto fixo Y</strong>, que "entrega" a função para ela mesma:</p>
 <p><code>Y ≡ λf.(λx.f (x x)) (λx.f (x x))</code></p>
 <p>Só que o Y de livro, traduzido direto, trava o JavaScript: como a linguagem avalia os argumentos <strong>antes</strong> de chamar a função, <code>x(x)</code> tenta se expandir para sempre e estoura a pilha. A versão que funciona em linguagens estritas é o <strong>combinador Z</strong>, que adia a auto-aplicação embrulhando-a numa função <code>v =&gt; ...(v)</code>:</p>
@@ -746,14 +1033,82 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <blockquote>
 <p>Esta seção nasceu do gist <a href="https://gist.github.com/anabastos/a79a860f39bd4d884e3dd036f1445259" target="_blank">meus churchezinhos</a>.</p>
 </blockquote>
-<p>TODO:</p>
+<h2 id="a-família-do-λ-linguagens-funcionais">A família do λ: linguagens funcionais</h2>
+<p>Toda linguagem funcional é, de algum jeito, o cálculo lambda com mais coisas por cima: tipos, estruturas de dados, efeitos, sintaxe confortável. A árvore genealógica resumida:</p>
+<table>
+<thead>
+<tr>
+<th>Linguagem</th>
+<th>Ano</th>
+<th>O que levou do cálculo lambda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LISP</td>
+<td>1958</td>
+<td>a notação <code>lambda</code> para funções anônimas e a ideia de código como dados</td>
+</tr>
+<tr>
+<td>ISWIM</td>
+<td>1966</td>
+<td>uma linguagem "no papel" (Landin) que traduz tudo para λ; ancestral de ML e Haskell</td>
+</tr>
+<tr>
+<td>ML</td>
+<td>1973</td>
+<td>o cálculo lambda <strong>tipado</strong>, com inferência de tipos (Hindley–Milner)</td>
+</tr>
+<tr>
+<td>Scheme</td>
+<td>1975</td>
+<td>escopo léxico, closures e <em>tail calls</em>: o λ levado ao pé da letra</td>
+</tr>
+<tr>
+<td>Haskell</td>
+<td>1990</td>
+<td>pureza total e avaliação preguiçosa, a ordem normal na prática</td>
+</tr>
+<tr>
+<td>Erlang / Elixir</td>
+<td>1986 / 2012</td>
+<td>funções puras e imutabilidade para sistemas concorrentes</td>
+</tr>
+<tr>
+<td>OCaml / F#</td>
+<td>1996 / 2005</td>
+<td>herdeiras do ML, com objetos e interoperabilidade</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>1995</td>
+<td>funções de primeira classe e closures, herdadas do Scheme</td>
+</tr>
+<tr>
+<td>Clojure</td>
+<td>2007</td>
+<td>um LISP moderno na JVM; o ClojureScript compila para JavaScript</td>
+</tr>
+<tr>
+<td>Elm, PureScript, ReScript</td>
+<td>2012 em diante</td>
+<td>linguagens funcionais tipadas que compilam para JavaScript</td>
+</tr>
+</tbody></table>
+<p>As linguagens da última linha, e outras que também compilam para JS, aparecem no <a href="../15-langs/15-langs.html">capítulo 15</a>.</p>
+<p>Com o tempo, até as linguagens que nasceram imperativas adotaram a ideia, e muitas usam o próprio nome do Church: Python tem <code>lambda x: x + 1</code>, Java ganhou <em>lambda expressions</em> em 2014, C# em 2007, e C++ em 2011. Noventa anos depois, a notação de um artigo de lógica matemática virou uma palavra-chave que milhões de pessoas digitam todo dia.</p>
+<h2 id="resumo">Resumo</h2>
 <ul>
-<li><input disabled="" type="checkbox"> História</li>
-<li><input disabled="" type="checkbox"> Definição</li>
-<li><input disabled="" type="checkbox"> Aplicação de função</li>
-<li><input disabled="" type="checkbox"> Redução beta</li>
-<li><input disabled="" type="checkbox"> Anonymous functions</li>
-<li><input disabled="" type="checkbox"> Langs FP</li>
+<li>O cálculo lambda é um sistema formal com só três construções: <strong>variável</strong>, <strong>abstração</strong> (<code>λx.M</code>, ou <code>x =&gt; M</code>) e <strong>aplicação</strong> (<code>M N</code>, ou <code>M(N)</code>).</li>
+<li>Ele nasceu da pergunta do Hilbert sobre o que é um procedimento mecânico. Church (1936) e Turing (1936) responderam que não existe um procedimento que decida tudo, e o próprio Turing provou (1937) que máquinas de Turing e cálculo lambda computam exatamente as mesmas funções.</li>
+<li>A <strong>tese de Church–Turing</strong> diz que tudo que é efetivamente calculável cabe nesses modelos. Toda linguagem Turing-completa tem o mesmo poder; muda a forma de pensar.</li>
+<li>Do papel ao navegador: LISP (1958) trouxe a notação <code>lambda</code>, o Scheme (1975) trouxe escopo léxico e closures, e o JavaScript (1995) herdou do Scheme as funções de primeira classe.</li>
+<li>Toda função recebe <strong>um</strong> parâmetro; várias são simuladas com <strong>currying</strong>.</li>
+<li>Variáveis são <strong>livres</strong> ou <strong>ligadas</strong>; a <strong>substituição</strong> precisa evitar a captura de variáveis livres.</li>
+<li><strong>Conversão α</strong>: renomear parâmetros não muda a função. <strong>Redução β</strong>: <code>(λx.M) N → [N/x]M</code>, a única forma de computar.</li>
+<li><strong>Ordem aplicativa</strong> avalia os argumentos antes (como o JavaScript); <strong>ordem normal</strong> aplica a função antes e sempre encontra a forma normal, se ela existir. <em>Thunks</em> simulam a ordem normal em JS.</li>
+<li><strong>Forma normal</strong> é o resultado final. Pelo teorema de Church–Rosser ela é única, mas nem todo termo tem uma (<code>Ω</code>), e não dá para decidir quais têm.</li>
+<li>No cálculo lambda não há nomes. <strong>Recursão</strong> sem nome exige um combinador de ponto fixo: Y na teoria, Z em JavaScript.</li>
+<li>Só com funções dá para construir booleanos, números, aritmética e recursão: é o <strong>Church encoding</strong>.</li>
 </ul>
 <h2 id="pra-ir-além">Pra ir além</h2>
 <ul>
@@ -762,6 +1117,11 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
 <li><a href="http://rubymanor.org/3/videos/programming_with_nothing/" target="_blank">Programming With Nothing</a> — Tom Stuart constrói FizzBuzz só com lambdas</li>
 <li><a href="https://github.com/benji6/church" target="_blank">church</a> — Church encoding em JavaScript, pra brincar com o que este capítulo mostra</li>
 <li><a href="https://github.com/lambda-study-group/sicp" target="_blank">SICP em várias linguagens</a> — o grupo resolvendo os exercícios do SICP, com links pro livro e as aulas do MIT</li>
+<li><a href="https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/computability-and-definability/FE8B4FC84276D7BACB8433BD578C6BFD" target="_blank">Computability and λ-Definability</a> — o artigo de 1937 em que o Turing prova a equivalência entre máquinas e cálculo lambda</li>
+<li><a href="https://www-formal.stanford.edu/jmc/recursive/recursive.html" target="_blank">Recursive Functions of Symbolic Expressions</a> — o artigo do McCarthy que apresenta o LISP</li>
+<li><a href="https://research.scheme.org/lambda-papers/" target="_blank">The Lambda Papers</a> — os memorandos de Steele e Sussman que criaram o Scheme</li>
+<li><a href="https://brendaneich.com/2008/04/popularity/" target="_blank">Popularity</a> — o post em que Brendan Eich conta que foi contratado para "fazer Scheme" no navegador</li>
+<li><a href="https://iep.utm.edu/lambda-calculi/" target="_blank">Lambda Calculi, na Internet Encyclopedia of Philosophy</a> — história, sintaxe, tese de Church–Turing e tipos, num texto só</li>
 </ul>
 
                                 
@@ -804,7 +1164,7 @@ Se um termo P reduz-β para um termo Q na forma normal-β, ou avalia os termos a
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-13T22:07:16.914Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-13T22:08:14.789Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Lambda calculus","level":"2.1","depth":1,"next":{"title":"Funções puras","level":"2.2","depth":1,"path":"02-pure-functions/02-pure-functions.md","ref":"02-pure-functions/02-pure-functions.md","articles":[]},"previous":{"title":"Introdução","level":"1.2","depth":1,"path":"00-introduction/00-introduction.md","ref":"00-introduction/00-introduction.md","articles":[]},"dir":"ltr"},"config":{"plugins":[],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"gitbook":"*"},"file":{"path":"01-λ-calculus/01-λ-calculus.md","mtime":"2026-12-29T03:46:10.132Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T03:46:31.723Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
